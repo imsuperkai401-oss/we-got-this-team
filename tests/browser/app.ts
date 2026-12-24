@@ -14,7 +14,7 @@ try { playwright = createRequire(import.meta.url)('playwright') } catch { consol
 const shots = resolve('data/screens'); mkdirSync(shots, { recursive: true })
 const browser = await playwright.chromium.launch()
 const serve = async (o: { fixtures: boolean; drafts: boolean }, timing: Partial<Timing> = {}) => {
-  const content = new ContentStore(o), app = await startServer({ host: '0.0.0.0', port: 0, database: ':memory:', production: false, ...o, origins: [], trustProxy: false, maxRooms: 10, webRoot: resolve('apps/web/public'), timing: { ...defaultTiming, ...timing } }, content)
+  const content = new ContentStore(o), app = await startServer({ host: '0.0.0.0', port: 0, database: ':memory:', production: false, password: null, ...o, origins: [], trustProxy: false, maxRooms: 10, webRoot: resolve('apps/web/public'), timing: { ...defaultTiming, ...timing } }, content)
   return { ...app, url: `http://127.0.0.1:${app.port}` }
 }
 const open = async (url: string, phone: boolean) => {
@@ -38,7 +38,9 @@ const playing = (p: P) => p.page.waitForFunction(() => /^\d+\.\d{3}s/.test(docum
 const friends = async () => {
   const app = await serve({ fixtures: false, drafts: true })
   try {
-    if (app.content.stats().drafts !== 3) return 'SKIPPED the invited-friend match: put the three preview pictures in content/packs/ghibli-places/originals and ingest them'
+    // This scripted match is written around the three landmark pictures, whatever else is installed.
+    const all = app.content.current.questions; all.splice(0, all.length, ...all.filter(q => q.id.startsWith('gp-')))
+    if (all.length !== 3) return 'SKIPPED the invited-friend match: put the three preview pictures in content/packs/ghibli-places/originals and ingest them'
     const a = await open(app.url, true), shot = (p: P, n: string) => p.page.screenshot({ path: `${shots}/${n}.png` })
     assert.equal(await a.page.evaluate(() => 'randomUUID' in crypto), false)
     await a.page.waitForTimeout(500); await shot(a, 'home-phone')

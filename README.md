@@ -2,7 +2,7 @@
 
 Real-time, picture-only anime quiz. This repository holds the server, shared contract, client adapter, search, content tools and tests. The web app in `apps/web` was designed by ChatGPT and is connected to the live server.
 
-**There are 0 playable pictures.** Three Studio Ghibli stills came with the frontend. They are drafts: they need a person to approve the usage and the crops, and they are not stored in this public repository. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
+**There are 0 pictures approved for a public launch.** For private play, `content/packs/anime-wide` lists 1,684 pictures from 484 shows. They belong to their rights holders, so this repository stores only their addresses; `npm run content:friends` downloads and prepares them (about 2 minutes). An AI assistant checked them on contact sheets for titles, subtitles and unsuitable images. Difficulty comes from each show's popularity rank, not from testing with players. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
 
 ## Run
 
@@ -21,7 +21,8 @@ This serves http://localhost:8787 with test fixtures. `npm start` runs without t
 | Command | What it does |
 |---|---|
 | `npm run check` | Type check, tests, content validation |
-| `npm run preview` | Play with unapproved draft pictures. Refused in production. Needs the originals in `content/packs/ghibli-places/originals` |
+| `npm run content:friends` | Downloads and prepares the pictures for private play |
+| `npm run preview` | The same, then starts the game with them on this computer |
 | `npm run test:app` | Plays the real web app in two browsers (needs Playwright with Chromium) |
 | `npm run test:browser` | Two-browser harness (needs Playwright with Chromium) |
 | `npm run transcript` | Re-records the two-player transcript and example events |
@@ -67,6 +68,20 @@ server: { proxy: { '/api': 'http://localhost:8787', '/assets': 'http://localhost
 If the dev proxy rewrites the Host header, set `ANIQ_ORIGINS=http://localhost:5173`. Set Vite's `build.assetsDir` to something other than `assets`, because `/assets/<hash>.webp` belongs to game pictures.
 
 **Two devices.** Run the server on a computer, then open `http://<computer's LAN address>:<port>` on both. Do not set `NODE_ENV=production` on plain HTTP, because production cookies need HTTPS.
+
+## Private game for friends
+
+Prepare the pictures, then start the server with a shared password. Nothing except the health check is served without it.
+
+```bash
+npm ci && npm run build && npm run content:friends
+```
+
+```bash
+NODE_ENV=production ANIQ_DRAFTS=1 ANIQ_PASSWORD='choose-one' node apps/server/src/main.ts
+```
+
+In production, draft pictures are refused unless a password is set. Changing the password signs every device out. Behind a host's proxy, also set `ANIQ_TRUST_PROXY=1`, so the limit on wrong passwords counts each visitor separately. With Docker, build with `--build-arg FRIENDS=1`.
 
 ## Deploy
 

@@ -31,7 +31,7 @@ function App() {
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
         <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
         <button className="glass daily" disabled={busy || empty} onClick={() => { ping(); void quickMatch() }}><span><small>Quick match</small>Find a rival</span><ArrowRight /></button>
-        <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Preview · ${content.drafts} unapproved pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
+        <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Private game · ${content.drafts.toLocaleString()} pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
       : <section className="panel"><div className="row"><h2>{page}</h2>{close}</div>
         {page === 'Play Versus' && <><p>Challenge a friend. Create a room and share its link, or enter their code. You both see the same pictures; type a title and press Enter as often as you like in 20 seconds.</p>
           <button className="primary" disabled={busy || empty} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" disabled={busy || empty} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>

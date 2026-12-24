@@ -67,7 +67,7 @@ test('draft pictures are off by default and never count as playable', () => {
   assert.equal(normal.current.questions.filter(q => q.draft).length, 0)
   assert.equal(normal.stats().drafts, 0)
   assert.deepEqual(draft.stats().playable, normal.stats().playable)
-  const env = { ...process.env, NODE_ENV: 'production', ANIQ_DRAFTS: '1', ANIQ_DB: ':memory:', PORT: '0' }
+  const env = { ...process.env, NODE_ENV: 'production', ANIQ_DRAFTS: '1', ANIQ_PASSWORD: '', ANIQ_DB: ':memory:', PORT: '0' }
   const run = spawnSync(process.execPath, ['apps/server/src/main.ts'], { env, encoding: 'utf8', timeout: 10_000 })
   assert.notEqual(run.status, 0); assert.match(run.stderr, /cannot be enabled in production/)
 })

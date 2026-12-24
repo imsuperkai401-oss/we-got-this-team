@@ -3,5 +3,5 @@ data
 .git
 .env
 *.tar.gz
-content/build/test-fixtures
+content/build
 content/packs/*/originals

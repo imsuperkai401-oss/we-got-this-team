@@ -57,6 +57,10 @@ The contract file in the frontend ZIP matches the shared one exactly. The colour
 
 New screens (lobby, search for a rival, wager) reuse the existing panel styles and have not been reviewed by the designer. Party rooms, custom rules, daily quiz, spoiler settings and device linking work on the server but have no screens yet.
 
+## Private games
+
+With `ANIQ_PASSWORD` set, every page, picture, API call and socket needs a cookie from `POST /api/v1/enter` `{ password }`. Visitors without it get a small password page. The shared contract is unchanged. A normal duel now rises in difficulty (3 easy, 3 medium, 2 hard) when difficulty is `mixed`.
+
 ## Proposed for v2 (not implemented)
 
 1. A private `award` in the guess `ack`, instead of deriving it from `serverAt`.

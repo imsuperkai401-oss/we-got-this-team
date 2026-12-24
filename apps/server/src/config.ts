@@ -21,14 +21,17 @@ export const loadConfig = () => {
   const production = process.env.NODE_ENV === 'production'
   const fixtures = process.env.ANIQ_FIXTURES === '1'
   const drafts = process.env.ANIQ_DRAFTS === '1'
+  /** Shared password for a private game among friends. Everything except the health check needs it. */
+  const password = process.env.ANIQ_PASSWORD || null
+  if (password && password.length < 6) throw new Error('ANIQ_PASSWORD must have at least 6 characters')
   if (production && fixtures) throw new Error('Test fixtures cannot be enabled in production')
-  if (production && drafts) throw new Error('Unapproved draft pictures cannot be enabled in production')
+  if (production && drafts && !password) throw new Error('Unapproved draft pictures cannot be enabled in production without ANIQ_PASSWORD')
   const web = resolve(import.meta.dirname, '../../web/public')
   return {
     host: process.env.HOST || '0.0.0.0',
     port: n('PORT', 8787),
     database: process.env.ANIQ_DB || 'data/aniq.sqlite',
-    production, fixtures, drafts,
+    production, fixtures, drafts, password,
     /** Extra browser origins allowed to open the socket, comma separated. Same-origin is always allowed. */
     origins: (process.env.ANIQ_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean),
     trustProxy: process.env.ANIQ_TRUST_PROXY === '1',

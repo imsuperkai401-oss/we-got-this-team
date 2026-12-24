@@ -106,7 +106,7 @@ const typing = async () => {
 const zoom = async () => {
   const content = new ContentStore({ fixtures: true })
   content.current = { ...content.current, questions: content.current.questions.filter(q => q.category === 'places' && q.target === 'anime').map(q => ({ ...q, presentations: q.presentations.filter(p => p.kind === 'zoom') })) }
-  const app = await startServer({ host: '127.0.0.1', port: 0, database: ':memory:', production: false, fixtures: true, drafts: false, origins: [], trustProxy: false, maxRooms: 10, webRoot: out, timing: { ...defaultTiming, leadMs: 300, revealMs: 60 } }, content)
+  const app = await startServer({ host: '127.0.0.1', port: 0, database: ':memory:', production: false, fixtures: true, drafts: false, password: null, origins: [], trustProxy: false, maxRooms: 10, webRoot: out, timing: { ...defaultTiming, leadMs: 300, revealMs: 60 } }, content)
   try {
     const [a, b] = await versus(`http://127.0.0.1:${app.port}`, { ...duel, count: 1 })
     await a.until("room.phase === 'active'")

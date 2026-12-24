@@ -11,6 +11,7 @@ import { systemClock } from './clock.ts'
 import type { Config } from './config.ts'
 import { ContentStore } from './content.ts'
 import { Hub, maxMessageBytes } from './hub.ts'
+import { createGate, gatePage } from './gate.ts'
 import { CommandError, checkRules } from './room.ts'
 import type { Guest } from './room.ts'
 import { Store } from './store.ts'
@@ -39,6 +40,7 @@ const cleanName = (v: unknown) => {
 export const startServer = async (config: Config, content = new ContentStore({ fixtures: config.fixtures, drafts: config.drafts })) => {
   const store = new Store(config.database)
   const hub = new Hub({ clock: systemClock, timing: config.timing, store, content, maxRooms: config.maxRooms })
+  const gate = config.password ? createGate(config.password, config.production) : null
   const arrivals = new Map<string, { count: number; reset: number }>()
   const address = (req: IncomingMessage) => (config.trustProxy && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim()) || req.socket.remoteAddress || ''
   const throttle = (req: IncomingMessage, kind: string, max: number) => {
@@ -74,10 +76,23 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     const method = req.method === 'HEAD' ? 'GET' : req.method ?? 'GET', on = `${method} ${path}`
     if (method !== 'GET' && !sameOrigin(req)) throw new HttpError(403, 'bad_origin', 'Cross-site request refused')
 
+    if (gate && on !== 'GET /api/v1/health' && !gate.allowed(req)) {
+      if (on === 'POST /api/v1/enter') {
+        throttle(req, 'enter', 10)
+        const attempt = await readJson(req) as { password?: unknown }
+        if (!gate.matches(attempt?.password)) throw new HttpError(403, 'wrong_password', 'That password is not right')
+        return reply(res, { status: 'ok' }, { 'set-cookie': gate.cookie })
+      }
+      if (method === 'GET' && !extname(path) && !path.startsWith('/api/')) {
+        res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' })
+        res.end(req.method === 'HEAD' ? undefined : gatePage); return
+      }
+      throw new HttpError(401, 'password_required', 'This is a private game')
+    }
     const image = /^\/assets\/([0-9a-f]{32})(?:\/(\d{2,4}))?\.webp$/.exec(path)
     if (image && method === 'GET') {
       const at = content.file(image[1]!, image[2] ? Number(image[2]) : undefined)
-      if (at && await file(req, res, at, 'public, max-age=31536000, immutable')) return
+      if (at && await file(req, res, at, gate ? 'private, max-age=31536000, immutable' : 'public, max-age=31536000, immutable')) return
       throw new HttpError(404, 'not_found', 'No such image')
     }
     if (!path.startsWith('/api/')) {
@@ -204,6 +219,7 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     socket.on('error', () => {})
     if (new URL(req.url ?? '/', 'http://aniq').pathname !== '/ws') return refuse('404 Not Found')
     if (!sameOrigin(req)) return refuse('403 Forbidden')
+    if (gate && !gate.allowed(req)) return refuse('401 Unauthorized')
     if (!req.headers['sec-websocket-protocol']?.split(',').some(p => p.trim() === protocol)) return refuse('400 Bad Request')
     const guest = guestOf(req)
     if (!guest) return refuse('401 Unauthorized')

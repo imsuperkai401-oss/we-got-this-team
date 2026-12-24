@@ -33,7 +33,7 @@
   "questions": [
     {
       "id": "gp-q-spirited-away",
-      "category": "places",
+      "category": "scenes",
       "target": "anime",
       "acceptedIds": [
         "spirited-away"
@@ -124,7 +124,7 @@
     },
     {
       "id": "gp-q-howls-moving-castle",
-      "category": "places",
+      "category": "scenes",
       "target": "anime",
       "acceptedIds": [
         "howls-moving-castle"
@@ -215,7 +215,7 @@
     },
     {
       "id": "gp-q-castle-in-the-sky",
-      "category": "places",
+      "category": "scenes",
       "target": "anime",
       "acceptedIds": [
         "castle-in-the-sky"
