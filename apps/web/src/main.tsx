@@ -1,3 +1,4 @@
+import { ModeIcon } from './ModeIcon.tsx'
 // AniQ production screens. Visual design by ChatGPT (Lunar Glass); live data from the AniQ server.
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -23,7 +24,7 @@ function App() {
   const on = !!room?.question, active = !!room || queue !== 'idle', home = !active && page === 'Play'
   const empty = !!content && !content.playable.questions && !content.fixtures && !content.drafts
   const close = <button aria-label="Home" className="circle" onClick={() => go('Play')}><X size={18} /></button>
-  const chooser = <button className="glass level" onClick={() => { from(page); go('Game modes') }}><span><small className="over">Game mode</small>{modes[user.mode].name}{modeInfo(user.mode).fixed || user.difficulty === 'mixed' ? '' : ` · ${user.difficulty}`}</span><ChevronRight className="end" /></button>
+  const chooser = <button className="glass level" onClick={() => { from(page); go('Game modes') }}><ModeIcon mode={user.mode} /><span><small className="over">Game mode</small>{modes[user.mode].name}{modeInfo(user.mode).fixed || user.difficulty === 'mixed' ? '' : ` · ${user.difficulty}`}</span><ChevronRight className="end" /></button>
   return <div className={(active ? 'playing ' : '') + (compact && on ? 'compact' : '')} style={compact && on ? { top: visualViewport?.offsetTop } : undefined}>
     <div className={'scene ' + (!home ? 'dim' : '')}>{stars}</div>
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting…'}</div>}
@@ -32,7 +33,7 @@ function App() {
       : queue !== 'idle' ? <section className="panel"><h2>Finding a rival</h2><p role="status">Waiting for another player to search for a match. This only pairs you with real people, so it can take a while.</p><button className="primary" disabled={busy} onClick={() => { ping(); void playBot('normal') }}><Bot />Play a bot instead</button><button className="glass" onClick={leave}>Cancel</button></section>
       : home ? <section className="menu"><Brand /><div className="tag">Every frame counts.</div>
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
-        <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><Bot size={19} />Play a Bot</button>
+        <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><img className="bot-mini" src="/bot.webp" alt="" />Play a Bot</button>
         <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
         <button className="glass daily" disabled={busy || empty} onClick={() => { ping(); void quickMatch() }}><span><small>Quick match</small>Find a rival</span><ArrowRight /></button>
         <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Private game · ${content.draftPictures.toLocaleString()} pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
@@ -40,11 +41,11 @@ function App() {
         {page === 'Play Versus' && <><p>Challenge a friend. Create a room and share its link, or enter their code. You both see the same pictures; type a title and press Enter as often as you like in 20 seconds.</p>{chooser}
           <button className="primary" disabled={busy || empty} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" hidden={!modeInfo(user.mode).still} disabled={busy || empty} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
           <form onSubmit={e => { e.preventDefault(); void joinRoom(new FormData(e.currentTarget).get('code') as string) }}><input name="code" className="join" aria-label="Room code" placeholder="Code" maxLength={6} minLength={6} required autoComplete="off" autoCapitalize="characters" /><button className="primary" aria-label="Join room" disabled={busy}><ArrowRight /></button></form></>}
-        {page === 'Play a Bot' && <><p>No friends online? Play a full match against the computer. Same pictures, clock and scoring.</p>{chooser}
+        {page === 'Play a Bot' && <><div className="bot-intro"><img src="/bot.webp" alt="" /><p>Choose your rival’s skill level. Same pictures, clock and scoring.</p></div>{chooser}
           {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
         {page === 'Game modes' && <><p>{modeInfo(user.mode).fixed ? `${modes[user.mode].name} sets its own difficulty.` : 'Choose a difficulty, then a mode.'}</p>
           {!modeInfo(user.mode).fixed && <div className="segments" role="group" aria-label="Difficulty">{difficulties.map(d => <button key={d} aria-pressed={user.difficulty === d} onClick={() => save({ difficulty: d })}>{d}</button>)}</div>}
-          {(Object.keys(modes) as PlayMode[]).map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><span><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
+          {(Object.keys(modes) as PlayMode[]).map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
         {page === 'Profile' && <><p>Your player name</p><form onSubmit={e => { e.preventDefault(); save({ name: String(new FormData(e.currentTarget).get('player')).trim().slice(0, 12) || user.name }); go('Play') }}><input name="player" aria-label="Player name" defaultValue={user.name} maxLength={12} /><button className="primary" aria-label="Save"><Check /></button></form></>}
         {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button></>}
         {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}</>}

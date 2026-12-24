@@ -28,3 +28,22 @@ button:disabled{opacity:.5;cursor:default}
 .segments{display:flex;gap:6px;margin:4px 0 10px}.segments button{flex:1;padding:12px 4px;border:var(--line);border-radius:12px;font-size:13px;text-transform:capitalize}.segments [aria-pressed=true]{background:#a1f5ff;color:#0a192a;font-weight:bold}
 .item.mode{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}.item.mode small{display:block;text-transform:none;letter-spacing:0;margin-top:4px;font-size:12px}.item.mode.on{color:#a1f5ff}
 .lives{display:block;font-size:14px;letter-spacing:2px;color:#ff8f8f}.lives i{font-style:normal;opacity:.25}
+
+/* AniQ · Lunar Glass mode picker */
+.mode-icon {
+  flex:0 0 39px; height:39px; display:grid; place-items:center;
+  border-radius:13px; border:1px solid #96e8ff36;
+  background:linear-gradient(145deg,#70cfff2b,#22507a33);
+  box-shadow:inset 0 1px #c9f6ff12; transition:background .16s, border-color .16s;
+}
+.mode-label{flex:1; min-width:0; line-height:1.25}
+.item.mode{padding:12px 8px; border:1px solid transparent; border-bottom-color:#a9e2ff1f}
+.item.mode.on{border-radius:15px; border-color:#95f4ff50; background:linear-gradient(110deg,#57c6ff1e,#418ec408)}
+.item.mode:is(.on,:hover,:focus-visible) .mode-icon{border-color:#a1f5ff8c;background-color:#2b73994d}
+.level:has(.mode-icon){padding-block:8px;text-align:left}
+.bot-mini,.bot-intro img{width:32px;aspect-ratio:1;border-radius:50%;border:1px solid #ffc399aa}
+.bot-intro{display:flex;gap:16px;align-items:center;margin:20px 0}
+.bot-intro img{width:72px;box-shadow:0 0 22px #64dfff35}
+.bot-intro p{margin:0;font-size:15px}
+@media(max-width:370px){.mode-icon{flex-basis:34px;height:34px}.item.mode{gap:8px;padding-inline:5px}.segments button{font-size:11px}}
+@media(max-width:760px){body:has(.item.mode) nav{display:none}main:has(.item.mode){padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
