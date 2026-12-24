@@ -695,6 +695,16 @@ export class Room {
     const live = this.match?.live
     return this.phase === 'active' && live?.players.has(id) ? live.card.question.acceptedIds[0] : undefined
   }
+  standings() {
+    const m = this.match, log = m?.log ?? []
+    const players = this.present().map(({ id, name, avatarId }) => {
+      let streak = 0, bestStreak = 0
+      for (const s of log) { const r = s.reveal.outcomes.find(o => o.playerId === id)?.result; if (!r || r === 'skip') continue; streak = r === 'correct' ? streak + 1 : 0; bestStreak = Math.max(bestStreak, streak) }
+      return { id, name, avatarId, streak, bestStreak, correct: m?.players.get(id)?.correct ?? 0 }
+    })
+    const [a, b] = [...m?.players.values() ?? []].filter(p => !p.forfeited).sort((x, y) => y.score - x.score), margin = a ? a.score - (b?.score ?? 0) : 0
+    return { matchId: m?.id ?? null, leaderId: margin > 0 ? a!.id : null, margin, players }
+  }
   members() { return this.present().map(s => s.id) }
   /** Maps a public instance back to authored content for a report. */
   questionId(matchId: string, instanceId: string) {

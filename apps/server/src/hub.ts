@@ -2,17 +2,20 @@
 import { randomInt } from 'node:crypto'
 import { WebSocket } from 'ws'
 import { isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
-import type { ClientMessage, Command, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
+import type { ClientMessage, Command, LiveMatch, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
 import { BotPlayer, isBot } from './bot.ts'
 import type { BotLevel } from './bot.ts'
 import type { Clock } from './clock.ts'
 import type { Timing } from './config.ts'
 import type { ContentStore } from './content.ts'
 import { eligible } from './deck.ts'
+import { emptyProfile, levelOf } from '../../../packages/rules/progression.ts'
+import { lookOf } from './progress.ts'
 import { CommandError, Room, checkRules } from './room.ts'
 import type { Guest, RoomHooks } from './room.ts'
 import type { Store } from './store.ts'
 
+const botLevel = (name: string) => name.startsWith('Hard') ? 20 : name.startsWith('Normal') ? 10 : 1
 type Conn = { socket: WebSocket; guest: Guest; tokens: number; refilled: number; rtt: number; trips: number[]; pingAt: number; alive: boolean; strikes: number }
 type Waiting = { guest: Guest; rules: Rules; key: string; since: number; seen: number; skill: number }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
@@ -46,7 +49,7 @@ export class Hub {
       excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), // A bot has no history, so Revenge against one uses the person's own misses.
       misses: id => o.store.misses(isBot(id) ? this.roomOf(id)?.members().find(m => !isBot(m)) ?? id : id),
       towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids.filter(id => !isBot(id))),
-      settled: s => this.persist(() => o.store.settled(s)), finished: (r, f) => this.persist(() => o.store.finished(r, f)),
+      settled: s => this.persist(() => o.store.settled(s)), finished: (r, f) => this.persist(() => o.store.finished(r, f, id => o.content.current.anime.get(id)?.genres ?? [])),
       released: id => { this.homes.delete(id); queueMicrotask(() => this.sweep()) }
     }
     this.beat = setInterval(() => this.heartbeat(), 5_000)
@@ -200,6 +203,17 @@ export class Hub {
   }
   exclusionsChanged(id: string) { const r = this.roomOf(id); if (r) { r.refreshPool(); r.settleClock() } }
   guestChanged(guest: Guest) { const c = this.conns.get(guest.id); if (c) c.guest = guest }
+
+  /** Who is in the caller's room, how they look, and the standings that snapshots leave out. */
+  liveMatch(id: string): LiveMatch {
+    const room = this.roomOf(id)
+    if (!room) return { code: null, matchId: null, leaderId: null, margin: 0, players: [] }
+    const { players, ...rest } = room.standings()
+    return { code: room.code, ...rest, players: players.map(p => {
+      const bot = isBot(p.id), profile = bot ? emptyProfile() : this.store.profile(p.id)
+      return { ...p, bot, level: bot ? botLevel(p.name) : levelOf(profile.xp).level, equipped: lookOf(profile) }
+    }) }
+  }
 
   // ---- computer rival ----
   /** Seats the player and a bot in a two-player duel that starts once the player is ready. */

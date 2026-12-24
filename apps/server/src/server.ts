@@ -16,6 +16,8 @@ import { Hub, maxMessageBytes } from './hub.ts'
 import { createGate, gatePage } from './gate.ts'
 import { CommandError, checkRules } from './room.ts'
 import type { Guest } from './room.ts'
+import { equip, inventoryView, progressView } from './progress.ts'
+import { createSaves, maxSaveBytes } from './save.ts'
 import { Store } from './store.ts'
 
 class HttpError extends Error {
@@ -30,11 +32,11 @@ const packed = new Map<string, Buffer>()
 const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 
 const tokenOf = (req: IncomingMessage) => req.headers.cookie?.split(';').map(c => c.trim()).find(c => c.startsWith(cookieName + '='))?.slice(cookieName.length + 1)
-const readJson = async (req: IncomingMessage): Promise<any> => {
+const readJson = async (req: IncomingMessage, max = 65_536): Promise<any> => {
   if (!req.headers['content-type']?.startsWith('application/json')) throw new HttpError(415, 'json_required', 'Send application/json')
   const parts: Buffer[] = []
   let size = 0
-  for await (const p of req) { size += (p as Buffer).length; if (size > 65_536) throw new HttpError(413, 'too_large', 'Request is too large'); parts.push(p as Buffer) }
+  for await (const p of req) { size += (p as Buffer).length; if (size > max) throw new HttpError(413, 'too_large', 'Request is too large'); parts.push(p as Buffer) }
   try { return JSON.parse(Buffer.concat(parts).toString('utf8')) } catch { throw new HttpError(400, 'bad_json', 'Invalid JSON') }
 }
 const cleanName = (v: unknown) => {
@@ -46,6 +48,7 @@ const cleanName = (v: unknown) => {
 export const startServer = async (config: Config, content = new ContentStore({ fixtures: config.fixtures, drafts: config.drafts })) => {
   const store = new Store(config.database)
   const hub = new Hub({ clock: systemClock, timing: config.timing, store, content, maxRooms: config.maxRooms })
+  const saves = config.saveKey ? createSaves(config.saveKey) : null
   const gate = config.password ? createGate(config.password, config.production) : null
   const arrivals = new Map<string, { count: number; reset: number }>()
   const address = (req: IncomingMessage) => (config.trustProxy && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim()) || req.socket.remoteAddress || ''
@@ -132,15 +135,21 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       return reply(res, c, { 'cache-control': 'public, max-age=31536000, immutable' })
     }
     if (on === 'POST /api/v1/guest') {
-      const body = await readJson(req), name = cleanName(body?.name), avatarId = body?.avatarId
-      if (typeof avatarId !== 'string' || !/^[\w-]{1,40}$/.test(avatarId)) throw new HttpError(400, 'bad_avatar', 'Invalid avatar')
       const known = guestOf(req)
+      if (!known) throttle(req, 'guest', config.production ? 30 : 10_000)
+      const body = await readJson(req, known ? undefined : maxSaveBytes + 1_000), name = cleanName(body?.name), avatarId = body?.avatarId
+      if (typeof avatarId !== 'string' || !/^[\w-]{1,40}$/.test(avatarId)) throw new HttpError(400, 'bad_avatar', 'Invalid avatar')
       if (known) {
         store.rename(known.id, name, avatarId)
         hub.guestChanged({ id: known.id, name, avatarId })
         return reply(res, { playerId: known.id, name, avatarId })
       }
-      throttle(req, 'guest', config.production ? 30 : 10_000)
+      const kept = saves?.open(body?.save)
+      if (kept) {
+        const back = store.importPlayer(kept)
+        store.rename(back.guest.id, name, avatarId)
+        return reply(res, { playerId: back.guest.id, name, avatarId }, cookie(back.token))
+      }
       const { guest, token } = store.createGuest(name, avatarId)
       return reply(res, { playerId: guest.id, name, avatarId }, cookie(token))
     }
@@ -155,6 +164,32 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     const me = need(req)
     if (on === 'POST /api/v1/me/link') return reply(res, store.createLink(me.id))
     if (on === 'GET /api/v1/me/collection') return reply(res, store.collection(me.id, content.current))
+    if (on === 'GET /api/v1/me/progress') return reply(res, progressView(me.id, store.profile(me.id), Date.now()))
+    if (on === 'GET /api/v1/me/inventory') return reply(res, inventoryView(store.profile(me.id)))
+    if (on === 'PUT /api/v1/me/equipped') {
+      const change = await readJson(req), profile = store.profile(me.id)
+      const wrong = typeof change === 'object' && change && !Array.isArray(change) ? equip(profile, change) : 'Send the slots to change'
+      if (wrong) throw new HttpError(400, 'bad_equip', wrong)
+      store.saveProfile(me.id, profile)
+      return reply(res, inventoryView(profile))
+    }
+    if (on === 'GET /api/v1/me/history') {
+      const limit = Number(url.searchParams.get('limit') ?? 20), before = Number(url.searchParams.get('before') ?? Number.MAX_SAFE_INTEGER)
+      if (!Number.isInteger(limit) || limit < 1 || limit > 100 || !Number.isSafeInteger(before)) throw new HttpError(400, 'bad_page', 'Ask for 1 to 100 matches')
+      return reply(res, { matches: store.history(me.id, limit, before) })
+    }
+    if (on === 'GET /api/v1/me/save') {
+      if (!saves) throw new HttpError(404, 'saves_off', 'This server does not sign saves')
+      throttle(req, 'save', 120)
+      return reply(res, { save: saves.pack(store.exportPlayer(me.id)), savedAt: Date.now() })
+    }
+    if (on === 'GET /api/v1/match/live') return reply(res, hub.liveMatch(me.id))
+    const earned = /^\/api\/v1\/matches\/([0-9a-f-]{36})\/rewards$/.exec(path)
+    if (earned && method === 'GET') {
+      const r = store.rewards(me.id, earned[1]!)
+      if (!r) throw new HttpError(404, 'not_found', 'No rewards of yours for that match')
+      return reply(res, r)
+    }
     if (on === 'GET /api/v1/me/spoilers') return reply(res, { excluded: store.excluded(me.id) })
     if (on === 'PUT /api/v1/me/spoilers') {
       const items = (await readJson(req))?.excluded, known = new Set([...content.current.anime.values()].flatMap(a => [a.id, a.franchise]))

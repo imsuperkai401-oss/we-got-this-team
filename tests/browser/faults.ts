@@ -15,7 +15,7 @@ const drafts = new ContentStore({ drafts: true }).current.questions.length > 100
 const content = new ContentStore(drafts ? { drafts: true } : { fixtures: true }), browser = await playwright.chromium.launch()
 mkdirSync('data', { recursive: true })
 const serve = async (timing: Partial<Timing> = {}, port = 0, database = ':memory:') => {
-  const app = await startServer({ host: '127.0.0.1', port, database, production: false, password: null, fixtures: !drafts, drafts, origins: [], trustProxy: false, maxRooms: 10, webRoot: resolve('apps/web/public'), timing: { ...defaultTiming, ...timing } }, content)
+  const app = await startServer({ host: '127.0.0.1', port, database, production: false, password: null, fixtures: !drafts, drafts, origins: [], trustProxy: false, maxRooms: 10, saveKey: 'browser-test', webRoot: resolve('apps/web/public'), timing: { ...defaultTiming, ...timing } }, content)
   return { ...app, url: `http://127.0.0.1:${app.port}` }
 }
 type Net = { latency: number; mbps: number }
@@ -77,12 +77,14 @@ const checks: Record<string, () => Promise<string>> = {
     const app = await serve({ revealMs: 900, questionMs: 4000 })
     try {
       const p = await open(app.url, { net: { latency: 300, mbps: 1.5 } }), began = Date.now()
+      // Every frame: if the clock is running, a fully loaded picture must be on screen in that same frame.
+      await p.page.evaluate(() => { const w = window as any; w.frames = 0; w.blank = 0; const look = () => { if (/^\d/.test(document.querySelector('.clock')?.textContent ?? '')) { w.frames++; const i = document.querySelector<HTMLImageElement>('.shot.on img'); if (!i || !i.complete || !i.naturalWidth) w.blank++ } requestAnimationFrame(look) }; look() })
       await bot(p); await running(p); const first = Date.now() - began, starts: number[] = []
       for (let i = 0; i < 4; i++) {
-        assert.ok(await visible(p), 'the picture is there when the clock starts')
-        const id = await p.page.locator('.shot.on img').getAttribute('src'), t = Date.now(); await pass(p)
+        const id = await p.page.locator('.shot.on img').getAttribute('src'), t = Date.now(); await pass(p).catch(() => {})
         await p.page.waitForFunction((old: string) => { const i = document.querySelector('.shot.on img'); return i && i.getAttribute('src') !== old && /^\d+\.\d{3}s/.test(document.querySelector('.clock')?.textContent ?? '') }, id); starts.push(Date.now() - t)
       }
+      const { frames, blank } = await p.page.evaluate(() => ({ frames: (window as any).frames, blank: (window as any).blank })); assert.ok(frames > 60); assert.equal(blank, 0, 'the clock never runs over an empty picture')
       return `300 ms delay each way, 1.5 Mbps: first picture ${(first / 1000).toFixed(1)} s after pressing Play; later ones ${(Math.min(...starts) / 1000).toFixed(1)}–${(Math.max(...starts) / 1000).toFixed(1)} s including the bot's turn and the reveal`
     } finally { await app.stop() }
   },
@@ -137,6 +139,17 @@ const checks: Record<string, () => Promise<string>> = {
       await app.stop(); await p.page.getByText('Reconnecting…').first().waitFor(); app = await serve({}, port)
       await p.page.getByText('The server restarted').waitFor(); await p.page.getByRole('button', { name: /^Easy/ }).click(); await running(p)
       return 'returned to the menu with an explanation, then started a new match'
+    } finally { await app.stop() }
+  },
+  /** Every deploy on a free host does this: the same address, with an empty disk. */
+  async 'progress survives a wiped server'() {
+    const quick = { questionMs: 1500, revealMs: 150, leadMs: 150 }; let app = await serve(quick); const { port } = app
+    try {
+      const p = await open(app.url), progress = () => p.page.evaluate(() => fetch('/api/v1/me/progress').then(r => r.json())); await bot(p)
+      await p.page.getByRole('button', { name: 'Rematch' }).waitFor({ timeout: 40_000 }); await p.page.waitForFunction(() => localStorage.getItem('aniqSave'))
+      const was = await progress(); assert.equal(was.record.played, 1)
+      await app.stop(); app = await serve(quick, port); await p.page.goto(app.url); await p.page.getByRole('button', { name: 'Match stats' }).click(); await p.page.waitForTimeout(500)
+      assert.deepEqual(await progress(), was); return 'same player, same record, on a server with an empty database'
     } finally { await app.stop() }
   },
   async 'Quick Match keeps the chosen mode'() {

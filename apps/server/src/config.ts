@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { saveKeyFrom } from './save.ts'
 
 const n = (name: string, fallback: number) => {
   const raw = process.env[name]
@@ -32,6 +33,8 @@ export const loadConfig = () => {
     port: n('PORT', 8787),
     database: process.env.ANIQ_DB || 'data/aniq.sqlite',
     production, fixtures, drafts, password,
+    /** Signs the saves that carry progress across a wiped disk. Must stay the same between deploys. */
+    saveKey: saveKeyFrom(process.env.ANIQ_SAVE_KEY || null, password),
     /** Extra browser origins allowed to open the socket, comma separated. Same-origin is always allowed. */
     origins: (process.env.ANIQ_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean),
     trustProxy: process.env.ANIQ_TRUST_PROXY === '1',
@@ -41,4 +44,4 @@ export const loadConfig = () => {
     timing: defaultTiming
   }
 }
-export type Config = ReturnType<typeof loadConfig>
+export type Config = Omit<ReturnType<typeof loadConfig>, 'saveKey'> & { saveKey?: string | null }

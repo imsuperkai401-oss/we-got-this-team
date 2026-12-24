@@ -17,5 +17,8 @@ services:
         value: "1"
       - key: ANIQ_TRUST_PROXY
         value: "1"
+      # Signs the progress each browser keeps, so it survives a deploy. Never change it.
+      - key: ANIQ_SAVE_KEY
+        generateValue: true
       - key: ANIQ_PASSWORD
         sync: false

@@ -1,7 +1,7 @@
 // Connects the screens to the real server. No scores, rivals or answers are invented here.
 import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
-import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room } from '../../../packages/contracts/index.ts'
+import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room, SaveReply } from '../../../packages/contracts/index.ts'
 import { warmSearch } from './load.ts'
 import { isPlayMode, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
@@ -37,7 +37,7 @@ const act = async (run: () => Promise<unknown>) => {
   try { await run() } catch (e) { patch({ error: explain(e) }) } finally { patch({ busy: false }) }
 }
 export const send = (c: Command) => client.send(c)
-const enter = async () => { await client.guest(state.user.name, state.user.avatarId); await client.connect() }
+const enter = async () => { await enterAgain(); await client.connect() }
 
 let startedFor = -1, reviewed = ''
 client.onStatus(status => {
@@ -47,7 +47,10 @@ client.onStatus(status => {
   if (status === 'offline') enterAgain().catch(() => {})
   if (status === 'online' && !client.room) { remember(null); patch({ room: null, review: null, error: 'The server restarted, so that match ended. Nothing was lost from your record.' }) }
 })
-const enterAgain = () => client.guest(state.user.name, state.user.avatarId)
+/** This player's signed progress. A server that lost its records gets it back the next time we introduce ourselves. */
+const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? undefined } catch { return undefined } }
+const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => localStorage.setItem('aniqSave', s.save)).catch(() => {})
+const enterAgain = () => client.guest(state.user.name, state.user.avatarId, savedPlayer())
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room
@@ -62,6 +65,7 @@ client.subscribe(m => {
     const me = room.players.find(p => p.id === m.selfId)
     if (room.phase === 'results' && me) save({ games: state.user.games + 1, best: Math.max(state.user.best, me.score) })
     client.get<MatchReview>(`/api/v1/matches/${room.matchId}/review`).then(review => patch({ review })).catch(() => {})
+    void keepPlayer()
   }
   if (room.phase === 'preparing' && state.review) patch({ review: null })
 })
@@ -122,6 +126,7 @@ export const loadCollection = () => { client.get<Collection>('/api/v1/me/collect
 /** Reload returns to the same seat; an invite link opens its room. */
 export const boot = async () => {
   void loadContent(); warmSearch().catch(() => {})
+  if (savedPlayer()) await enterAgain().catch(() => {}) // before anything asks for progress
   const invite = new URLSearchParams(location.search).get('room'), last = lastRoom()
   if (invite) history.replaceState(null, '', '/')
   if (last && last !== invite?.toUpperCase()) {
