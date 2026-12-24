@@ -1,0 +1,21 @@
+# One private AniQ server for friends. Render asks for ANIQ_PASSWORD during setup.
+services:
+  - type: web
+    name: aniq
+    runtime: node
+    plan: free
+    branch: claude/aniq-backend
+    buildCommand: npm ci --include=dev && npm run build && npm run content:friends
+    startCommand: node apps/server/src/main.ts
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: ANIQ_DRAFTS
+        value: "1"
+      - key: ANIQ_TRUST_PROXY
+        value: "1"
+      - key: ANIQ_PASSWORD
+        sync: false

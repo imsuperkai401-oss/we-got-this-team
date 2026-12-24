@@ -83,6 +83,8 @@ NODE_ENV=production ANIQ_DRAFTS=1 ANIQ_PASSWORD='choose-one' node apps/server/sr
 
 In production, draft pictures are refused unless a password is set. Changing the password signs every device out. Behind a host's proxy, also set `ANIQ_TRUST_PROXY=1`, so the limit on wrong passwords counts each visitor separately. With Docker, build with `--build-arg FRIENDS=1`.
 
+`render.yaml` sets all of this up on Render: [create the private server](https://render.com/deploy?repo=https://github.com/imsuperkai401-oss/we-got-this-team/tree/claude/aniq-backend). It uses the free plan, which has no permanent storage.
+
 ## Deploy
 
 Any host that runs one Node process with a persistent disk and WebSocket support, behind HTTPS. Install and build with `npm ci && npm run build`, start with `node apps/server/src/main.ts`, set `NODE_ENV=production`, and keep `ANIQ_DB` on the disk. The server finds the built web app by itself; `ANIQ_WEB_ROOT` overrides it. Run one instance only. Settings are in `.env.example`; a `Dockerfile` is included.
