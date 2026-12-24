@@ -41,6 +41,22 @@ Socket close codes: `4001` opened in another tab (do not reconnect), `1008` floo
 
 `GET /api/v1/content` also returns `drafts`: unapproved pictures loaded by `ANIQ_DRAFTS=1`. They are never counted in `playable`.
 
+## Fairness, search and storage (additive)
+
+- **Timing.** An answer counts from when it was sent: the server subtracts half the quickest of the last six round trips, at most 250 ms. A question starts only when every player has both the picture and the search list.
+- **Receipt.** The `ack` of a correct guess also carries `elapsedMs` and `points`. Proposal 1 below is therefore available without a v2.
+- **Broken pictures.** Four replacements in a row before a match is cancelled, and three preparation timeouts. Nobody loses points.
+- **Search order.** Exact title, exact alias or name, whole word, prefixes, initials, same sound, part of a word, typing mistakes. Ties follow popularity and never depend on the question.
+- **Adaptations.** `content/catalogue/equivalents.tsv` lists versions that accept each other's answer. Set `exact: true` on a question where only one is right.
+- **Progression** has its own file, `aniq-progress-v1.ts`, and [handoff](FRONTEND-HANDOFF.md).
+
+**Storage.** SQLite, migrated automatically at start (`user_version`; version 2 adds `profiles` and `history`). Adding a counter to a profile needs no migration. On a free host the disk is wiped on every deploy, so each browser keeps a signed copy of its player and sends it with `POST /api/v1/guest` when the server has lost it. It holds all totals, the last 50 matches and the last 3,000 answers.
+
+- `ANIQ_SAVE_KEY` signs the copies. Without one, a key derived from `ANIQ_PASSWORD` is used; without either, saves are off. Changing the key (or that password) makes old copies useless.
+- The copy lives in one browser. Clearing its data loses progress, and Safari may clear it after seven days without a visit.
+- After a wipe, an old copy restores the player as of that copy. Match reviews and reward breakdowns are not kept.
+- To remove these limits, use a paid disk (`ANIQ_DB` on it) or a hosted database. Existing players move over by themselves on their next visit.
+
 ## Connecting the web app: what changed from the frontend demo
 
 The contract file in the frontend ZIP matches the shared one exactly. The colours, layout, artwork and type are unchanged. These parts differ because the demo simulated them:

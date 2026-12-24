@@ -2,7 +2,7 @@
 
 Real-time, picture-only anime quiz. This repository holds the server, shared contract, client adapter, search, content tools and tests. The web app in `apps/web` was designed by ChatGPT and is connected to the live server.
 
-**There are 0 pictures approved for a public launch.** For private play, `content/packs/anime-wide` lists 1,684 pictures from 484 shows and `content/packs/anime-cast` lists 1,601 characters from 144 shows. They belong to their rights holders, so this repository stores only their addresses; `npm run content:friends` downloads and prepares them (a few minutes). An AI assistant checked them on contact sheets for titles, subtitles and unsuitable images. Difficulty comes from each show's popularity rank, not from testing with players. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
+**There are 0 pictures approved for a public launch.** For private play, `content/packs/anime-wide` lists 1,684 pictures from 484 shows and `content/packs/anime-cast` lists 2,639 characters from 285 shows. They belong to their rights holders, so this repository stores only their addresses; `npm run content:friends` downloads and prepares them (a few minutes). An AI assistant checked them on contact sheets for titles, subtitles and unsuitable images. Difficulty comes from each show's popularity rank, not from testing with players. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
 
 ## Run
 
@@ -44,6 +44,8 @@ This serves http://localhost:8787 with test fixtures. `npm start` runs without t
 
 ## Frontend integration
 
+Progression, match events and cosmetics are in the [frontend handoff](docs/FRONTEND-HANDOFF.md).
+
 ```ts
 import { createAniqClient } from '@aniq/client'
 import { duel } from '@aniq/contracts'
@@ -80,6 +82,10 @@ npm ci && npm run build && npm run content:friends
 ```bash
 NODE_ENV=production ANIQ_DRAFTS=1 ANIQ_PASSWORD='choose-one' node apps/server/src/main.ts
 ```
+
+Progress survives a wiped disk because each browser keeps a signed copy. Set `ANIQ_SAVE_KEY` to a long random value that never changes; without it, a key made from the password is used. See the storage section in `docs/CONTRACT-NOTES.md`.
+
+`npm run content:counts` shows how many pictures are candidates, downloaded, verified, playable and approved. `npm run content:difficulty -- <database>` compares difficulty with real results.
 
 In production, draft pictures are refused unless a password is set. Changing the password signs every device out. Behind a host's proxy, also set `ANIQ_TRUST_PROXY=1`, so the limit on wrong passwords counts each visitor separately. With Docker, build with `--build-arg FRIENDS=1`.
 
