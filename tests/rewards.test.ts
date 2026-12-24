@@ -119,11 +119,15 @@ test('live: progress, rewards, events and look, then a full return on a wiped se
   const was = await a.client.get<Progress>('/api/v1/me/progress'), { save } = await a.client.get<SaveReply>('/api/v1/me/save'), cards = await a.client.get('/api/v1/me/collection')
   await app.stop(); app = await serve({}, config)
   try {
-    const c = new Bot(app.url, 'Ada'); await c.client.guest('Ada', 'fox', save)
+    const c = new Bot(app.url, 'Ada'); await c.client.guest('Ada', 'fox', save!)
     const now = await c.client.get<Progress>('/api/v1/me/progress'); assert.deepEqual(now, was); assert.ok(now.level.xp > 0)
     assert.deepEqual(await c.client.get('/api/v1/me/collection'), cards); assert.equal((await c.client.get<{ matches: HistoryEntry[] }>('/api/v1/me/history?limit=5')).matches[0]!.matchId, id)
     await assert.rejects(c.client.get('/api/v1/me/history?limit=0'), /1 to 100/)
-    const thief = new Bot(app.url, 'Eve'); await thief.client.guest('Eve', 'fox', save.slice(0, -3) + 'abc'); assert.equal((await thief.client.get<Progress>('/api/v1/me/progress')).level.xp, 0)
-    const twice = new Bot(app.url, 'Ada'); assert.equal((await twice.client.guest('Ada', 'fox', save)).playerId, was.playerId, 'a second device with the save is the same player')
+    const thief = new Bot(app.url, 'Eve'); await thief.client.guest('Eve', 'fox', save!.slice(0, -3) + 'abc'); assert.equal((await thief.client.get<Progress>('/api/v1/me/progress')).level.xp, 0)
+    const twice = new Bot(app.url, 'Ada'); assert.equal((await twice.client.guest('Ada', 'fox', save!)).playerId, was.playerId, 'a second device with the save is the same player')
   } finally { await app.stop() }
+})
+test('difficulty suggestions only move clear cases', async () => {
+  const { suggest } = await import('../content/tools/difficulty.ts')
+  assert.deepEqual([suggest('hard', .9), suggest('easy', .2), suggest('easy', .65), suggest('easy', .5), suggest('hard', .45), suggest('hard', .6), suggest('medium', .5)], ['easy', 'hard', 'easy', 'medium', 'hard', 'medium', 'medium'])
 })

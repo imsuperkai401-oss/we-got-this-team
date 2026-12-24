@@ -179,9 +179,8 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       return reply(res, { matches: store.history(me.id, limit, before) })
     }
     if (on === 'GET /api/v1/me/save') {
-      if (!saves) throw new HttpError(404, 'saves_off', 'This server does not sign saves')
       throttle(req, 'save', 120)
-      return reply(res, { save: saves.pack(store.exportPlayer(me.id)), savedAt: Date.now() })
+      return reply(res, { save: saves?.pack(store.exportPlayer(me.id)) ?? null, savedAt: Date.now() })
     }
     if (on === 'GET /api/v1/match/live') return reply(res, hub.liveMatch(me.id))
     const earned = /^\/api\/v1\/matches\/([0-9a-f-]{36})\/rewards$/.exec(path)

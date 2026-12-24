@@ -60,7 +60,7 @@ export type LiveMatch = {
 }
 
 /** GET /api/v1/me/save. Opaque and signed. Send it with POST /api/v1/guest to bring the player back on a wiped server. */
-export type SaveReply = { save: string; savedAt: number }
+export type SaveReply = { /** null when this server has no key to sign with. */ save: string | null; savedAt: number }
 
 /** Derived on the device from ordinary snapshots by createMatchEvents(). Never sent over the wire. */
 export type MatchEvent =

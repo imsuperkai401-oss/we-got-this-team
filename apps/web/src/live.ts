@@ -49,7 +49,7 @@ client.onStatus(status => {
 })
 /** This player's signed progress. A server that lost its records gets it back the next time we introduce ourselves. */
 const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? undefined } catch { return undefined } }
-const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => localStorage.setItem('aniqSave', s.save)).catch(() => {})
+const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save) }).catch(() => {})
 const enterAgain = () => client.guest(state.user.name, state.user.avatarId, savedPlayer())
 client.subscribe(m => {
   if (m.type !== 'snapshot') return

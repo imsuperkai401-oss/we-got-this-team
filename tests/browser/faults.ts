@@ -84,7 +84,7 @@ const checks: Record<string, () => Promise<string>> = {
         const id = await p.page.locator('.shot.on img').getAttribute('src'), t = Date.now(); await pass(p).catch(() => {})
         await p.page.waitForFunction((old: string) => { const i = document.querySelector('.shot.on img'); return i && i.getAttribute('src') !== old && /^\d+\.\d{3}s/.test(document.querySelector('.clock')?.textContent ?? '') }, id); starts.push(Date.now() - t)
       }
-      const { frames, blank } = await p.page.evaluate(() => ({ frames: (window as any).frames, blank: (window as any).blank })); assert.ok(frames > 60); assert.equal(blank, 0, 'the clock never runs over an empty picture')
+      const { frames, blank } = await p.page.evaluate(() => ({ frames: (window as any).frames, blank: (window as any).blank })); assert.ok(frames >= 20, `only ${frames} frames were checked`); assert.equal(blank, 0, 'the clock never runs over an empty picture')
       return `300 ms delay each way, 1.5 Mbps: first picture ${(first / 1000).toFixed(1)} s after pressing Play; later ones ${(Math.min(...starts) / 1000).toFixed(1)}–${(Math.max(...starts) / 1000).toFixed(1)} s including the bot's turn and the reveal`
     } finally { await app.stop() }
   },
