@@ -49,6 +49,8 @@ export class World {
   inbox = new Map<string, ServerMessage[]>()
   bundle: Bundle
   broken = new Set<string>()
+  /** One-way delay per player, in ms. */
+  lags: Record<string, number> = {}
   overrides: { shift?: 'up' | 'down' | 'hold' } = {}
   constructor(ids: string[], rules: Partial<Rules> = {}, options: { timing?: Partial<Timing>; bundle?: Bundle; store?: Store } = {}) {
     this.bundle = options.bundle ?? fixtures().current
@@ -56,7 +58,7 @@ export class World {
     const store = this.store
     this.room = new Room('TESTAA', { ...duel, capacity: Math.max(2, ids.length), ...rules }, {
       clock: this.clock, timing: { ...defaultTiming, ...options.timing }, content: () => this.bundle, intact: h => !this.broken.has(h),
-      send: (id, m) => this.inbox.set(id, [...this.inbox.get(id) ?? [], m]), rtt: () => 0,
+      send: (id, m) => this.inbox.set(id, [...this.inbox.get(id) ?? [], m]), rtt: () => 0, lag: id => this.lags[id] ?? 0,
       excluded: id => store.excluded(id), recentFrames: id => store.recentFrames(id), misses: id => store.misses(id),
       towerCheckpoint: id => store.towerCheckpoint(id), adaptiveShift: ids => this.overrides.shift ?? store.adaptiveShift(ids),
       settled: s => store.settled(s), finished: (r, f) => store.finished(r, f), released: () => {}

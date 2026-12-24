@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import type { Command } from '../packages/contracts/index.ts'
 import { isServerMessage } from '../packages/contracts/index.ts'
 import { award } from '../packages/rules/index.ts'
-import { World } from './support/world.ts'
+import { fixtures, World } from './support/world.ts'
 
 const right = (at?: number) => ({ do: 'right' as const, ...(at === undefined ? {} : { at }) })
 const wrong = { do: 'wrong' as const }, pass = { do: 'pass' as const }
@@ -125,7 +125,7 @@ test('live fault: one player cannot void, a majority or a broken file can; time 
 })
 test('repeated technical faults end the match without a contest', () => {
   const w = new World(['a', 'b']); w.start()
-  for (let i = 0; i < 4; i++) for (let n = 0; n < 2; n++) w.send('a', { type: 'fault', reason: 'decode', ...w.target })
+  for (let i = 0; i < 5; i++) for (let n = 0; n < 2; n++) w.send('a', { type: 'fault', reason: 'decode', ...w.target })
   assert.deepEqual([w.state.phase, w.state.reason, w.state.winnerIds.length], ['cancelled', 'technical_fault', 0])
 })
 test('unready participant: reserve, then back to the lobby', () => {
@@ -133,7 +133,7 @@ test('unready participant: reserve, then back to the lobby', () => {
   const first = w.state.question!.instanceId
   w.prepare(['a']); w.clock.advance(12_000)
   assert.notEqual(w.state.question!.instanceId, first)
-  w.prepare(['a']); w.clock.advance(12_000)
+  for (let i = 0; i < 2; i++) { assert.equal(w.state.phase, 'preparing'); w.prepare(['a']); w.clock.advance(12_000) }
   assert.deepEqual([w.state.phase, w.state.reason], ['lobby', 'prepare_timeout'])
 })
 test('drop and rejoin: clock keeps running, lock survives, room holds between questions', () => {
@@ -273,4 +273,47 @@ test('upcoming exposes only opaque images for the next two questions', () => {
   const w = new World(['a', 'b']); w.start(); const u = w.room.upcoming()
   assert.ok(u.assets.length >= 2); assert.deepEqual(Object.keys(u.assets[0]!).sort(), ['hash', 'height', 'id', 'url', 'width'])
   w.round({ a: pass, b: pass }); w.next(); assert.ok(w.state.question!.assets.every(a => u.assets.some(x => x.hash === a.hash)))
+})
+
+test('an answer is judged when it was sent, not when a slow connection delivered it', () => {
+  const w = new World(['a', 'b']); w.start(); w.lags = { b: 200 }; w.open()
+  const start = w.state.startAt!, end = w.state.endAt!
+  w.clock.t = start + 5000; assert.equal(w.answer('a', 'right'), 'locked')
+  w.clock.t = start + 5200; assert.equal(w.answer('b', 'right'), 'locked')
+  assert.deepEqual([w.outcome('a')!.elapsedMs, w.outcome('b')!.elapsedMs], [5000, 5000])
+  assert.equal(w.outcome('a')!.delta, w.outcome('b')!.delta)
+  w.next(); w.open(); const e2 = w.state.endAt!
+  w.clock.advance(e2 + 199 - w.clock.now()); assert.equal(w.answer('b', 'right'), 'locked', 'sent before the deadline')
+  assert.equal(w.answer('a', 'right'), 'late', 'no allowance for a quick connection')
+  w.next(); w.open(); w.clock.advance(w.state.endAt! + 200 - w.clock.now())
+  assert.equal(w.state.phase, 'reveal', 'the allowance is bounded'); assert.ok(end)
+})
+test('the delay allowance uses the quickest recent trip and is capped', async () => {
+  const { lagOf } = await import('../apps/server/src/hub.ts')
+  assert.deepEqual([lagOf([]), lagOf([80]), lagOf([900, 80, 100]), lagOf([5000, 4000])], [0, 40, 40, 250])
+})
+test('the private receipt equals the points awarded at the reveal, stakes included', () => {
+  const w = new World(['a', 'b'], { count: 2, boss: true }); w.start()
+  for (let i = 0; i < 2; i++) { w.open(); w.clock.advance(1234.5 + i * 7000); w.answer('a', 'right'); const r = w.room.receipt('a')!; assert.equal(w.room.receipt('b'), undefined); w.answer('b', 'pass'); assert.equal(r.points.total, w.outcome('a')!.delta); assert.equal(r.elapsedMs, w.outcome('a')!.elapsedMs); w.next() }
+  w.send('a', { type: 'wager', matchId: w.state.matchId!, amount: 5 }); w.send('b', { type: 'wager', matchId: w.state.matchId!, amount: 0 })
+  w.open(); w.clock.advance(3000); w.answer('a', 'right'); const r = w.room.receipt('a')!; w.answer('b', 'pass')
+  assert.equal(r.points.stake, 5); assert.equal(r.points.total, w.outcome('a')!.delta)
+})
+test('faults spread across a match never end it; only a run of them does', () => {
+  const w = new World(['a', 'b'], { count: 8 }); w.start()
+  for (let i = 0; i < 6; i++) { for (let n = 0; n < 2; n++) w.send('a', { type: 'fault', reason: 'load', ...w.target }); assert.equal(w.state.phase, 'preparing'); w.round({ a: right(1000), b: right(1000) }); w.next() }
+  assert.equal(w.state.phase, 'preparing'); assert.equal(w.state.players[0]!.score > 0, true)
+})
+test('either adaptation answers a franchise question, and only the shown one answers an exact question', async () => {
+  const { loadEquivalents } = await import('../apps/server/src/content.ts')
+  const base = fixtures().current, equal = loadEquivalents()
+  for (const g of new Set(equal.values())) for (const id of g) assert.ok(base.anime.has(id), `${id} is in the catalogue`)
+  const q = base.questions.find(q => q.target === 'anime' && !q.options && equal.has(q.animeId))!
+  assert.deepEqual(new Set(q.acceptedIds), new Set(equal.get(q.animeId)))
+  assert.equal(q.acceptedIds[0], q.animeId)
+  const other = q.acceptedIds[1]!, play = (accepted: string[]) => {
+    const w = new World(['a', 'b'], { count: 1, seriesId: q.animeId }, { bundle: { ...base, questions: base.questions.filter(x => x.id === q.id).map(x => ({ ...x, acceptedIds: accepted })) } }); w.start(); w.open()
+    return w.send('a', { type: 'guess', selectedId: other, ...w.target })
+  }
+  assert.deepEqual([play(q.acceptedIds), play([q.animeId])], ['locked', 'retry'])
 })

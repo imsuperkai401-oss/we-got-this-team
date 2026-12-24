@@ -4,7 +4,7 @@ naruto	Naruto	2002	naruto	action	ナルト|NARUTO -ナルト-
 naruto-shippuden	Naruto Shippuden	2007	naruto	action	Naruto: Shippuuden|ナルト 疾風伝
 boruto	Boruto: Naruto Next Generations	2017	naruto	action	ボルト
 jujutsu-kaisen	Jujutsu Kaisen	2020	jujutsu-kaisen	action,fantasy	JJK|呪術廻戦|Sorcery Fight
-demon-slayer	Demon Slayer: Kimetsu no Yaiba	2019	demon-slayer	action,fantasy	Demon Slayer|Kimetsu no Yaiba|鬼滅の刃|KnY
+demon-slayer	Demon Slayer: Kimetsu no Yaiba	2019	demon-slayer	action,fantasy	Demon Slayer|Kimetsu no Yaiba|鬼滅の刃|KnY|DS
 one-piece	One Piece	1999	one-piece	action,comedy	ワンピース|OP
 bleach	Bleach	2004	bleach	action,fantasy	ブリーチ
 dragon-ball	Dragon Ball	1986	dragon-ball	action,classics	ドラゴンボール|DB
@@ -18,11 +18,11 @@ death-note	Death Note	2006	death-note	mystery	デスノート|DN
 chainsaw-man	Chainsaw Man	2022	chainsaw-man	action,fantasy	チェンソーマン|CSM
 one-punch-man	One-Punch Man	2015	one-punch-man	action,comedy	ワンパンマン|OPM
 mob-psycho-100	Mob Psycho 100	2016	mob-psycho-100	action,comedy	モブサイコ100|MP100
-tokyo-ghoul	Tokyo Ghoul	2014	tokyo-ghoul	action,mystery	東京喰種|Tokyo Kushu
+tokyo-ghoul	Tokyo Ghoul	2014	tokyo-ghoul	action,mystery	東京喰種|Tokyo Kushu|TG
 sword-art-online	Sword Art Online	2012	sword-art-online	action,fantasy,sci-fi	SAO|ソードアート・オンライン
-code-geass	Code Geass: Lelouch of the Rebellion	2006	code-geass	action,sci-fi	Code Geass|コードギアス 反逆のルルーシュ
+code-geass	Code Geass: Lelouch of the Rebellion	2006	code-geass	action,sci-fi	Code Geass|コードギアス 反逆のルルーシュ|CG
 neon-genesis-evangelion	Neon Genesis Evangelion	1995	evangelion	sci-fi,classics	NGE|Eva|Evangelion|新世紀エヴァンゲリオン|Shin Seiki Evangelion
-cowboy-bebop	Cowboy Bebop	1998	cowboy-bebop	sci-fi,classics,action	カウボーイビバップ
+cowboy-bebop	Cowboy Bebop	1998	cowboy-bebop	sci-fi,classics,action	カウボーイビバップ|CB|Bebop
 trigun	Trigun	1998	trigun	sci-fi,classics,action	トライガン
 trigun-stampede	Trigun Stampede	2023	trigun	sci-fi,action	トライガン・スタンピード
 steins-gate	Steins;Gate	2011	steins-gate	sci-fi,mystery	シュタインズ・ゲート
@@ -46,19 +46,19 @@ spy-x-family	Spy x Family	2022	spy-x-family	comedy,action	スパイファミリ�
 frieren	Frieren: Beyond Journey's End	2023	frieren	fantasy	Frieren|Sousou no Frieren|葬送のフリーレン
 delicious-in-dungeon	Delicious in Dungeon	2024	delicious-in-dungeon	fantasy,comedy	Dungeon Meshi|ダンジョン飯
 apothecary-diaries	The Apothecary Diaries	2023	apothecary-diaries	mystery	Kusuriya no Hitorigoto|薬屋のひとりごと|Apothecary Diaries
-oshi-no-ko	Oshi no Ko	2023	oshi-no-ko	mystery	【推しの子】|推しの子|My Star
-vinland-saga	Vinland Saga	2019	vinland-saga	action	ヴィンランド・サガ
+oshi-no-ko	Oshi no Ko	2023	oshi-no-ko	mystery	【推しの子】|推しの子|My Star|ONK
+vinland-saga	Vinland Saga	2019	vinland-saga	action	ヴィンランド・サガ|VS
 made-in-abyss	Made in Abyss	2017	made-in-abyss	fantasy	メイドインアビス|MiA
-re-zero	Re:Zero - Starting Life in Another World	2016	re-zero	fantasy	Re:Zero|Re:ゼロから始める異世界生活|Re:Zero kara Hajimeru Isekai Seikatsu
+re-zero	Re:Zero - Starting Life in Another World	2016	re-zero	fantasy	Re:Zero|Re:ゼロから始める異世界生活|Re:Zero kara Hajimeru Isekai Seikatsu|ReZero
 konosuba	KonoSuba: God's Blessing on This Wonderful World!	2016	konosuba	fantasy,comedy	KonoSuba|この素晴らしい世界に祝福を!
 that-time-i-got-reincarnated-as-a-slime	That Time I Got Reincarnated as a Slime	2018	tensura	fantasy	TenSura|Slime|Tensei Shitara Slime Datta Ken|転生したらスライムだった件
 overlord	Overlord	2015	overlord	fantasy	オーバーロード
-black-clover	Black Clover	2017	black-clover	action,fantasy	ブラッククローバー
+black-clover	Black Clover	2017	black-clover	action,fantasy	ブラッククローバー|BC
 fairy-tail	Fairy Tail	2009	fairy-tail	action,fantasy	フェアリーテイル|FT
-soul-eater	Soul Eater	2008	soul-eater	action,fantasy	ソウルイーター
-fire-force	Fire Force	2019	fire-force	action,fantasy	Enen no Shouboutai|炎炎ノ消防隊
+soul-eater	Soul Eater	2008	soul-eater	action,fantasy	ソウルイーター|SE
+fire-force	Fire Force	2019	fire-force	action,fantasy	Enen no Shouboutai|炎炎ノ消防隊|FF
 dr-stone	Dr. Stone	2019	dr-stone	sci-fi	ドクターストーン
-haikyu	Haikyu!!	2014	haikyu	sports	Haikyuu|ハイキュー!!
+haikyu	Haikyu!!	2014	haikyu	sports	Haikyuu|ハイキュー!!|HQ|HQ!!
 kurokos-basketball	Kuroko's Basketball	2012	kurokos-basketball	sports	Kuroko no Basket|黒子のバスケ|KnB
 slam-dunk	Slam Dunk	1993	slam-dunk	sports,classics	スラムダンク
 blue-lock	Blue Lock	2022	blue-lock	sports	ブルーロック
@@ -71,7 +71,7 @@ fruits-basket-2019	Fruits Basket	2019	fruits-basket	romance,comedy	フルーツ�
 toradora	Toradora!	2008	toradora	romance,comedy	とらドラ!
 clannad	Clannad	2007	clannad	romance,slice of life	クラナド
 kaguya-sama	Kaguya-sama: Love Is War	2019	kaguya-sama	romance,comedy	Love Is War|Kaguya-sama wa Kokurasetai|かぐや様は告らせたい
-your-lie-in-april	Your Lie in April	2014	your-lie-in-april	romance	Shigatsu wa Kimi no Uso|四月は君の嘘
+your-lie-in-april	Your Lie in April	2014	your-lie-in-april	romance	Shigatsu wa Kimi no Uso|四月は君の嘘|YLIA|KimiUso|Shigatsu
 horimiya	Horimiya	2021	horimiya	romance,slice of life	ホリミヤ
 nana	Nana	2006	nana	romance,slice of life	ナナ
 ouran-high-school-host-club	Ouran High School Host Club	2006	ouran	romance,comedy	桜蘭高校ホスト部|Ouran Koukou Host Club|OHSHC
@@ -79,7 +79,7 @@ sailor-moon	Sailor Moon	1992	sailor-moon	romance,fantasy,classics	Bishoujo Sensh
 cardcaptor-sakura	Cardcaptor Sakura	1998	cardcaptor-sakura	fantasy,classics	カードキャプターさくら|CCS
 madoka-magica	Puella Magi Madoka Magica	2011	madoka-magica	fantasy,mystery	Madoka Magica|魔法少女まどか☆マギカ|PMMM
 k-on	K-On!	2009	k-on	slice of life,comedy	けいおん!
-bocchi-the-rock	Bocchi the Rock!	2022	bocchi-the-rock	slice of life,comedy	ぼっち・ざ・ろっく!
+bocchi-the-rock	Bocchi the Rock!	2022	bocchi-the-rock	slice of life,comedy	ぼっち・ざ・ろっく!|BTR
 nichijou	Nichijou - My Ordinary Life	2011	nichijou	comedy,slice of life	Nichijou|日常|My Ordinary Life
 azumanga-daioh	Azumanga Daioh	2002	azumanga-daioh	comedy,slice of life	あずまんが大王
 lucky-star	Lucky Star	2007	lucky-star	comedy,slice of life	らき☆すた|Raki Suta
@@ -87,10 +87,10 @@ laid-back-camp	Laid-Back Camp	2018	laid-back-camp	slice of life	Yuru Camp|ゆる
 barakamon	Barakamon	2014	barakamon	slice of life,comedy	ばらかもん
 mushishi	Mushishi	2005	mushishi	mystery,fantasy,slice of life	蟲師|Mushi-Shi
 gintama	Gintama	2006	gintama	comedy,action	銀魂
-assassination-classroom	Assassination Classroom	2015	assassination-classroom	action,comedy	Ansatsu Kyoushitsu|暗殺教室
+assassination-classroom	Assassination Classroom	2015	assassination-classroom	action,comedy	Ansatsu Kyoushitsu|暗殺教室|AC|AssClass
 food-wars	Food Wars! Shokugeki no Soma	2015	food-wars	comedy	Food Wars|Shokugeki no Soma|食戟のソーマ|SnS
 the-promised-neverland	The Promised Neverland	2019	promised-neverland	mystery,fantasy	Yakusoku no Neverland|約束のネバーランド|TPN
-erased	Erased	2016	erased	mystery	Boku dake ga Inai Machi|僕だけがいない街
+erased	Erased	2016	erased	mystery	Boku dake ga Inai Machi|僕だけがいない街|Bokumachi
 monster	Monster	2004	monster	mystery	モンスター
 paranoia-agent	Paranoia Agent	2004	paranoia-agent	mystery	Mousou Dairinin|妄想代理人
 serial-experiments-lain	Serial Experiments Lain	1998	lain	sci-fi,mystery,classics	Lain
@@ -102,9 +102,9 @@ kill-la-kill	Kill la Kill	2013	kill-la-kill	action,comedy	キルラキル|KLK
 mobile-suit-gundam	Mobile Suit Gundam	1979	gundam	sci-fi,classics	Kidou Senshi Gundam|機動戦士ガンダム|Gundam 0079
 gundam-witch-from-mercury	Mobile Suit Gundam: The Witch from Mercury	2022	gundam	sci-fi	Witch from Mercury|G-Witch|機動戦士ガンダム 水星の魔女
 cyberpunk-edgerunners	Cyberpunk: Edgerunners	2022	cyberpunk-edgerunners	sci-fi,action	Edgerunners|サイバーパンク エッジランナーズ
-jojos-bizarre-adventure	JoJo's Bizarre Adventure	2012	jojo	action	JoJo no Kimyou na Bouken|ジョジョの奇妙な冒険|JJBA
+jojos-bizarre-adventure	JoJo's Bizarre Adventure	2012	jojo	action	JoJo no Kimyou na Bouken|ジョジョの奇妙な冒険|JJBA|JoJo
 yu-yu-hakusho	Yu Yu Hakusho	1992	yu-yu-hakusho	action,classics	幽☆遊☆白書|YYH
-rurouni-kenshin-1996	Rurouni Kenshin	1996	rurouni-kenshin	action,classics	Samurai X|るろうに剣心
+rurouni-kenshin-1996	Rurouni Kenshin	1996	rurouni-kenshin	action,classics	Samurai X|るろうに剣心|RK
 rurouni-kenshin-2023	Rurouni Kenshin	2023	rurouni-kenshin	action	るろうに剣心 -明治剣客浪漫譚-
 inuyasha	Inuyasha	2000	inuyasha	action,fantasy,romance	犬夜叉
 samurai-champloo	Samurai Champloo	2004	samurai-champloo	action	サムライチャンプルー
@@ -112,10 +112,10 @@ black-lagoon	Black Lagoon	2006	black-lagoon	action	ブラック・ラグーン
 hellsing-ultimate	Hellsing Ultimate	2006	hellsing	action,fantasy	Hellsing OVA
 durarara	Durarara!!	2010	durarara	mystery,action	デュラララ!!|DRRR
 haruhi-suzumiya	The Melancholy of Haruhi Suzumiya	2006	haruhi	comedy,sci-fi	Suzumiya Haruhi no Yuuutsu|涼宮ハルヒの憂鬱|Haruhi
-violet-evergarden	Violet Evergarden	2018	violet-evergarden	romance,slice of life	ヴァイオレット・エヴァーガーデン
+violet-evergarden	Violet Evergarden	2018	violet-evergarden	romance,slice of life	ヴァイオレット・エヴァーガーデン|VE
 k	K	2012	k-project	action	K Project
 dandadan	Dan Da Dan	2024	dandadan	action,comedy,romance	Dandadan|ダンダダン
-solo-leveling	Solo Leveling	2024	solo-leveling	action,fantasy	Ore dake Level Up na Ken|俺だけレベルアップな件
+solo-leveling	Solo Leveling	2024	solo-leveling	action,fantasy	Ore dake Level Up na Ken|俺だけレベルアップな件|SL
 kaiju-no-8	Kaiju No. 8	2024	kaiju-no-8	action,sci-fi	怪獣8号
 pokemon	Pokémon	1997	pokemon	action,fantasy	Pocket Monsters|ポケットモンスター
 digimon-adventure	Digimon Adventure	1999	digimon	action,fantasy	デジモンアドベンチャー
@@ -124,19 +124,19 @@ ponyo	Ponyo	2008 film	ponyo	fantasy,films	Gake no Ue no Ponyo|崖の上のポニ
 the-boy-and-the-heron	The Boy and the Heron	2023 film	the-boy-and-the-heron	fantasy,films	Kimitachi wa Dou Ikiru ka|君たちはどう生きるか|How Do You Live
 whisper-of-the-heart	Whisper of the Heart	1995 film	whisper-of-the-heart	romance,films,classics	Mimi wo Sumaseba|耳をすませば
 porco-rosso	Porco Rosso	1992 film	porco-rosso	action,films,classics	Kurenai no Buta|紅の豚
-the-seven-deadly-sins	The Seven Deadly Sins	2014	the-seven-deadly-sins	action,fantasy,comedy	Nanatsu no Taizai|七つの大罪
+the-seven-deadly-sins	The Seven Deadly Sins	2014	the-seven-deadly-sins	action,fantasy,comedy	Nanatsu no Taizai|七つの大罪|SDS|NNT|7DS
 no-game-no-life	No Game, No Life	2014	no-game-no-life	action,fantasy,comedy	No Game No Life|ノーゲーム・ノーライフ|NGNL
 noragami	Noragami	2014	noragami	action,fantasy,comedy	ノラガミ|Stray God
 parasyte-the-maxim	Parasyte -the maxim-	2014	parasyte-the-maxim	action,sci-fi,mystery	Kiseijuu: Sei no Kakuritsu|寄生獣 セイの格率|Parasite|Parasitic Beasts|Parasyte
-fate-zero	Fate/Zero	2011	fate-zero	action,fantasy,slice of life	フェイト/ゼロ
-angel-beats	Angel Beats!	2010	angel-beats	action,fantasy,comedy	Angel Beats!（エンジェルビーツ）
+fate-zero	Fate/Zero	2011	fate-zero	action,fantasy,slice of life	フェイト/ゼロ|FZ
+angel-beats	Angel Beats!	2010	angel-beats	action,fantasy,comedy	Angel Beats!（エンジェルビーツ）|AB
 anohana-the-flower-we-saw-that-day	Anohana: The Flower We Saw That Day	2011	anohana-the-flower-we-saw-that-day	romance,slice of life	Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.|あの日見た花の名前を僕達はまだ知らない。|anohana: The Flower We Saw That Day|AnoHana|We Still Don't Know the Name of the Flower We Saw That Day.
-death-parade	Death Parade	2015	death-parade	fantasy,mystery,slice of life	デス・パレード
+death-parade	Death Parade	2015	death-parade	fantasy,mystery,slice of life	デス・パレード|DP
 the-future-diary	The Future Diary	2011	the-future-diary	action,fantasy,sci-fi	Mirai Nikki (TV)|未来日記|Mirai Nikki|Mirai Nikki (2011)
 wolf-children	Wolf Children	2012 film	wolf-children	fantasy,slice of life,films	Ookami Kodomo no Ame to Yuki|おおかみこどもの雨と雪|The Wolf Children Ame and Yuki
-blue-exorcist	Blue Exorcist	2011	blue-exorcist	action,fantasy,comedy	Ao no Exorcist|青の祓魔師(エクソシスト)|Ao no Futsumashi
+blue-exorcist	Blue Exorcist	2011	blue-exorcist	action,fantasy,comedy	Ao no Exorcist|青の祓魔師(エクソシスト)|Ao no Futsumashi|AoEx
 bakemonogatari	Bakemonogatari	2009	bakemonogatari	fantasy,romance,mystery	化物語|Ghostory
-akame-ga-kill	Akame ga Kill!	2014	akame-ga-kill	action,fantasy,slice of life	アカメが斬る！|Akame ga Kiru!
+akame-ga-kill	Akame ga Kill!	2014	akame-ga-kill	action,fantasy,slice of life	アカメが斬る！|Akame ga Kiru!|AgK
 rascal-does-not-dream-of-bunny-girl-senpai	Rascal Does Not Dream of Bunny Girl Senpai	2018	rascal-does-not-dream-of-bunny-girl-senpai	fantasy,comedy,romance	Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai|青春ブタ野郎はバニーガール先輩の夢を見ない
 another	Another	2012	another	mystery,slice of life	アナザー
 to-the-forest-of-the-firefly-lights	To the Forest of the Firefly Lights	2011 film	to-the-forest-of-the-firefly-lights	fantasy,romance,slice of life,films	Hotarubi no Mori e|蛍火の杜へ|Into the Forest of Fireflies' Light|The Light of a Firefly Forest
@@ -145,24 +145,24 @@ love-chunibyo-other-delusions	Love, Chunibyo & Other Delusions!	2012	love-chunib
 maid-sama	Maid Sama!	2010	maid-sama	comedy,romance,slice of life	Kaichou wa Maid-sama!|会長はメイド様!|Class President is a Maid!
 the-pet-girl-of-sakurasou	The Pet Girl of Sakurasou	2012	the-pet-girl-of-sakurasou	comedy,romance,slice of life	Sakurasou no Pet na Kanojo|さくら荘のペットな彼女|Sakura-sou no Pet na Kanojo
 is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon	Is It Wrong to Try to Pick Up Girls in a Dungeon?	2015	is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon	action,fantasy,comedy	Dungeon ni Deai wo Motomeru no wa Machigatteiru Darou ka|ダンジョンに出会いを求めるのは間違っているだろうか|DanMachi|Is It Wrong That I Want to Meet You in a Dungeon
-the-rising-of-the-shield-hero	The Rising of the Shield Hero	2019	the-rising-of-the-shield-hero	action,fantasy,comedy	Tate no Yuusha no Nariagari|盾の勇者の成り上がり
+the-rising-of-the-shield-hero	The Rising of the Shield Hero	2019	the-rising-of-the-shield-hero	action,fantasy,comedy	Tate no Yuusha no Nariagari|盾の勇者の成り上がり|TRotSH|Shield Hero
 the-girl-who-leapt-through-time	The Girl Who Leapt Through Time	2006 film	the-girl-who-leapt-through-time	romance,sci-fi,slice of life,films	Toki wo Kakeru Shoujo|時をかける少女|Toki wo Kakeru Shojo|TokiKake|Toki o Kakeru Shojo|The Girl Who Cut Time
-my-teen-romantic-comedy-snafu	My Teen Romantic Comedy SNAFU	2013	my-teen-romantic-comedy-snafu	comedy,romance,slice of life	Yahari Ore no Seishun Love Comedy wa Machigatteiru.|やはり俺の青春ラブコメはまちがっている。|Oregairu|My youth romantic comedy is wrong as I expected.
+my-teen-romantic-comedy-snafu	My Teen Romantic Comedy SNAFU	2013	my-teen-romantic-comedy-snafu	comedy,romance,slice of life	Yahari Ore no Seishun Love Comedy wa Machigatteiru.|やはり俺の青春ラブコメはまちがっている。|Oregairu|My youth romantic comedy is wrong as I expected.|SNAFU
 charlotte	Charlotte	2015	charlotte	action,comedy,slice of life	Charlotte（シャーロット）
 miss-kobayashi-s-dragon-maid	Miss Kobayashi's Dragon Maid	2017	miss-kobayashi-s-dragon-maid	fantasy,comedy,slice of life	Kobayashi-san Chi no Maid Dragon|小林さんちのメイドラゴン|The maid dragon of Kobayashi-san
 baccano	Baccano!	2007	baccano	action,comedy,mystery	バッカーノ！
-darling-in-the-franxx	DARLING in the FRANXX	2018	darling-in-the-franxx	action,romance,sci-fi	Darling in the FranXX|ダーリン・イン・ザ・フランキス
+darling-in-the-franxx	DARLING in the FRANXX	2018	darling-in-the-franxx	action,romance,sci-fi	Darling in the FranXX|ダーリン・イン・ザ・フランキス|DitF|Franxx
 log-horizon	Log Horizon	2013	log-horizon	action,fantasy,comedy	ログ・ホライズン
 deadman-wonderland	Deadman Wonderland	2011	deadman-wonderland	action,sci-fi,mystery	デッドマン・ワンダーランド|DEADMAN WONDERLAND
 beyond-the-boundary	Beyond the Boundary	2013	beyond-the-boundary	fantasy,mystery,slice of life	Kyoukai no Kanata|境界の彼方|Beyond the Horizon|Kyokai no Kanata
-tokyo-revengers	Tokyo Revengers	2021	tokyo-revengers	action,slice of life	東京リベンジャーズ
-fate-stay-night-unlimited-blade-works	Fate/stay night [Unlimited Blade Works]	2014	fate-stay-night-unlimited-blade-works	action,fantasy	Fate/stay night: Unlimited Blade Works|Fate/stay night (2014)|Fate - Stay Night
+tokyo-revengers	Tokyo Revengers	2021	tokyo-revengers	action,slice of life	東京リベンジャーズ|TR
+fate-stay-night-unlimited-blade-works	Fate/stay night [Unlimited Blade Works]	2014	fate-stay-night-unlimited-blade-works	action,fantasy	Fate/stay night: Unlimited Blade Works|Fate/stay night (2014)|Fate - Stay Night|UBW|FSN|Fate Stay Night UBW
 spice-and-wolf	Spice and Wolf	2008	spice-and-wolf	fantasy,romance,slice of life	Ookami to Koushinryou|狼と香辛料
 guilty-crown	Guilty Crown	2011	guilty-crown	action,sci-fi,mystery	ギルティクラウン|GUILTY CROWN
-black-butler	Black Butler	2008	black-butler	action,fantasy,comedy	Kuroshitsuji|黒執事|Kuro Shitsuji|Kuroshitsuzi
+black-butler	Black Butler	2008	black-butler	action,fantasy,comedy	Kuroshitsuji|黒執事|Kuro Shitsuji|Kuroshitsuzi|Kuro
 terror-in-resonance	Terror in Resonance	2014	terror-in-resonance	mystery,slice of life	Zankyou no Terror|残響のテロル|Terror in Tokyo|Terror of Resonance
 the-ancient-magus-bride	The Ancient Magus' Bride	2017	the-ancient-magus-bride	fantasy,romance,slice of life	Mahoutsukai no Yome|魔法使いの嫁|The Magician's Bride|Mahou Tsukai no Yome|Maho Yome|MahoYome
-seraph-of-the-end-vampire-reign	Seraph of the End: Vampire Reign	2015	seraph-of-the-end-vampire-reign	action,fantasy	Owari no Seraph|終わりのセラフ|Seraph of the End
+seraph-of-the-end-vampire-reign	Seraph of the End: Vampire Reign	2015	seraph-of-the-end-vampire-reign	action,fantasy	Owari no Seraph|終わりのセラフ|Seraph of the End|OnS
 my-little-monster	My Little Monster	2012	my-little-monster	comedy,romance,slice of life	Tonari no Kaibutsu-kun|となりの怪物くん|Tonari no Kaibutsukun|The Monster Next Door|My Neighbor Monster-kun
 magi-the-labyrinth-of-magic	Magi: The Labyrinth of Magic	2012	magi-the-labyrinth-of-magic	action,fantasy	マギ The labyrinth of magic|Magi Season 1
 nisekoi-false-love	Nisekoi: False Love	2014	nisekoi-false-love	comedy,romance,slice of life	Nisekoi|ニセコイ
@@ -190,7 +190,7 @@ black-bullet	Black Bullet	2014	black-bullet	action,sci-fi,mystery	ブラック�
 great-teacher-onizuka	Great Teacher Onizuka	1999	great-teacher-onizuka	comedy,slice of life,classics	グレート・ティーチャー・オニヅカ|GTO
 kokoro-connect	Kokoro Connect	2012	kokoro-connect	fantasy,comedy,romance	ココロコネクト|Kokoroco
 blood-blockade-battlefront	Blood Blockade Battlefront	2015	blood-blockade-battlefront	action,fantasy,comedy	Kekkai Sensen|血界戦線|Bloodline Battlefront
-fate-stay-night-2006	Fate/stay night (2006)	2006	fate-stay-night-2006	action,fantasy,romance	Fate/stay night|Fate - Stay Night
+fate-stay-night-2006	Fate/stay night (2006)	2006	fate-stay-night-2006	action,fantasy,romance	Fate/stay night|Fate - Stay Night|FSN
 haganai-i-don-t-have-many-friends	Haganai: I don't have many friends	2011	haganai-i-don-t-have-many-friends	comedy,romance,slice of life	Boku wa Tomodachi ga Sukunai|僕は友達が少ない|I Don't Have Many Friends|Boku ha Tomodachi ga Sukunai
 btooom	BTOOOM!	2012	btooom	action,sci-fi,mystery	Btooom!
 higurashi-when-they-cry	Higurashi: When They Cry	2006	higurashi-when-they-cry	mystery,slice of life	Higurashi no Naku Koro ni|ひぐらしのなく頃に|When They Cry|When the Cicadas Cry|The Moment the Cicadas Cry
@@ -268,7 +268,7 @@ cells-at-work	Cells at Work!	2018	cells-at-work	action,comedy	Hataraku Saibou|�
 mekakucity-actors	MEKAKUCITY ACTORS	2014	mekakucity-actors	action,fantasy,comedy	Mekakucity Actors|メカクシティアクターズ|Mekaku City Actors|Kagerou Project
 inu-x-boku-secret-service	Inu X Boku Secret Service	2012	inu-x-boku-secret-service	action,comedy,romance	Inu x Boku SS|妖狐×僕SS|Youko x Boku SS
 beastars	BEASTARS	2019	beastars	comedy,mystery,slice of life	BEASTARS ビースターズ
-tower-of-god	Tower of God	2020	tower-of-god	action,fantasy,mystery	Kami no Tou: Tower of God|神之塔 -Tower of God-
+tower-of-god	Tower of God	2020	tower-of-god	action,fantasy,mystery	Kami no Tou: Tower of God|神之塔 -Tower of God-|ToG
 beelzebub	Beelzebub	2011	beelzebub	action,fantasy,comedy	べるぜバブ
 god-eater	God Eater	2015	god-eater	action,fantasy,sci-fi	GOD EATER
 vampire-knight	Vampire Knight	2008	vampire-knight	fantasy,romance,mystery	ヴァンパイア騎士〈ナイト〉|Vampire Kishi
@@ -295,7 +295,7 @@ tamako-market	Tamako Market	2013	tamako-market	comedy,slice of life	たまこま
 love-live-school-idol-project	Love Live! School Idol Project	2013	love-live-school-idol-project	slice of life	ラブライブ! School idol project
 rage-of-bahamut-genesis	Rage of Bahamut: Genesis	2014	rage-of-bahamut-genesis	action,fantasy	Shingeki no Bahamut: Genesis|神撃のバハムート GENESIS
 waiting-in-the-summer	Waiting in the Summer	2012	waiting-in-the-summer	comedy,romance,sci-fi	Ano Natsu de Matteru|あの夏で待ってる
-my-dress-up-darling	My Dress-Up Darling	2022	my-dress-up-darling	romance,slice of life	Sono Bisque Doll wa Koi wo Suru|その着せ替え人形〈ビスク・ドール〉は恋をする|Sono Kisekae Ningyou wa Koi wo Suru
+my-dress-up-darling	My Dress-Up Darling	2022	my-dress-up-darling	romance,slice of life	Sono Bisque Doll wa Koi wo Suru|その着せ替え人形〈ビスク・ドール〉は恋をする|Sono Kisekae Ningyou wa Koi wo Suru|MDUD|Sono Bisque Doll
 tanaka-kun-is-always-listless	Tanaka-kun is Always Listless	2016	tanaka-kun-is-always-listless	comedy,slice of life	Tanaka-kun wa Itsumo Kedaruge|田中くんはいつもけだるげ
 to-your-eternity	To Your Eternity	2021	to-your-eternity	fantasy,slice of life	Fumetsu no Anata e|不滅のあなたへ|To You, the Immortal
 kaze-no-stigma	Kaze no Stigma	2007	kaze-no-stigma	action,fantasy,romance	風のスティグマ|Kaze no Seikon|Stigma of the Wind

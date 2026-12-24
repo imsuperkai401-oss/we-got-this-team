@@ -1,5 +1,5 @@
 # id	label	detail	anime id	aliases separated by |
-eren-yeager	Eren Yeager	Attack on Titan	attack-on-titan	Eren Jaeger|エレン・イェーガー
+eren-yeager	Eren Yeager	Attack on Titan	attack-on-titan	Eren Jaeger|エレン・イェーガー|Jaeger
 mikasa-ackerman	Mikasa Ackerman	Attack on Titan	attack-on-titan	ミカサ・アッカーマン
 levi-ackerman	Levi Ackerman	Attack on Titan	attack-on-titan	Captain Levi|リヴァイ
 naruto-uzumaki	Naruto Uzumaki	Naruto	naruto	うずまきナルト
@@ -13,7 +13,7 @@ monkey-d-luffy	Monkey D. Luffy	One Piece	one-piece	Luffy|モンキー・D・ル�
 roronoa-zoro	Roronoa Zoro	One Piece	one-piece	Zoro|ロロノア・ゾロ
 ichigo-kurosaki	Ichigo Kurosaki	Bleach	bleach	黒崎一護
 edward-elric	Edward Elric	Fullmetal Alchemist	fullmetal-alchemist-brotherhood	Ed|エドワード・エルリック
-light-yagami	Light Yagami	Death Note	death-note	夜神月
+light-yagami	Light Yagami	Death Note	death-note	夜神月|Kira|Raito
 l-lawliet	L	Death Note	death-note	L Lawliet|Ryuzaki
 spike-spiegel	Spike Spiegel	Cowboy Bebop	cowboy-bebop	スパイク・スピーゲル
 anya-forger	Anya Forger	Spy x Family	spy-x-family	アーニャ・フォージャー
@@ -25,6 +25,7 @@ chihiro-ogino	Chihiro Ogino	Spirited Away	spirited-away	Sen|荻野千尋
 hitori-gotoh	Hitori Gotoh	Bocchi the Rock!	bocchi-the-rock	Bocchi|後藤ひとり
 ymir	Ymir	Attack on Titan	attack-on-titan	ユミル
 dabi	Dabi	My Hero Academia	my-hero-academia	荼毘
+shouto-todoroki	Shouto Todoroki	My Hero Academia	my-hero-academia	Shoto Todoroki|Todoroki Shoto|Todoroki Shouto|轟 焦凍
 enji-todoroki	Enji Todoroki	My Hero Academia	my-hero-academia	Todoroki Enji|Endeavor|轟炎司
 fumikage-tokoyami	Fumikage Tokoyami	My Hero Academia	my-hero-academia	Tokoyami Fumikage|Tsukuyomi|常闇 踏陰
 himiko-toga	Himiko Toga	My Hero Academia	my-hero-academia	Toga Himiko|渡我 被身子
@@ -185,7 +186,6 @@ all-might	All Might	My Hero Academia	my-hero-academia	Might All|Toshinori|オー
 shouta-aizawa	Shouta Aizawa	My Hero Academia	my-hero-academia	Shota Aizawa|Aizawa Shota|Aizawa Shouta|Eraserhead|The Erasing Hero|相澤 消太
 yuuga-aoyama	Yuuga Aoyama	My Hero Academia	my-hero-academia	Yuga Aoyama|Aoyama Yuga|Aoyama Yuuga|青山 優雅
 eijirou-kirishima	Eijirou Kirishima	My Hero Academia	my-hero-academia	Eijiro Kirishima|Kirishima Eijiro|Kirishima Eijirou|Red Riot|切島 鋭児郎
-shouto-todoroki	Shouto Todoroki	My Hero Academia	my-hero-academia	Shoto Todoroki|Todoroki Shoto|Todoroki Shouto|轟 焦凍
 denki-kaminari	Denki Kaminari	My Hero Academia	my-hero-academia	Kaminari Denki|Chargezuma|上鳴 電気
 tsuyu-asui	Tsuyu Asui	My Hero Academia	my-hero-academia	Asui Tsuyu|Froppy|蛙吹 梅雨
 momo-yaoyorozu	Momo Yaoyorozu	My Hero Academia	my-hero-academia	Yaoyorozu Momo|八百万 百

@@ -41,6 +41,8 @@ export type QuestionSource = {
   /** Present only for the exceptional fixed-choice questions. acceptedIds then name option ids. */
   options?: { id: string; label: string }[]
   acceptedIds: string[]
+  /** The picture clearly shows one adaptation, so its remakes and originals are wrong. Default: either is right. */
+  exact?: true
   answer: string
   explanation: string
   prompt?: string

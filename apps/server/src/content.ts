@@ -32,6 +32,9 @@ export const loadCatalogueSources = (root = contentRoot) => {
   }
   return { anime, named }
 }
+/** Adaptation id -> every id that also answers a franchise-level question about it. */
+export const loadEquivalents = (root = contentRoot) =>
+  new Map(lines(join(root, 'catalogue/equivalents.tsv')).flatMap(group => group.map(id => [id, group] as const)))
 export const loadPacks = (root = contentRoot, fixtures = false): Pack[] => {
   const dir = join(root, 'build')
   if (!existsSync(dir)) return []
@@ -47,13 +50,14 @@ export const loadBundle = (root = contentRoot, fixtures = false, drafts = false)
   const bad = new Set(issues.filter(i => i.level === 'error').map(i => i.where.split('/')[0]!))
   const shows = new Map(anime.map(a => [a.id, a]))
   const assets = new Map(packs.flatMap(p => p.assets).map(a => [a.id, a]))
+  const equal = loadEquivalents(root)
   const available = (id: string) => {
     const a = assets.get(id)
     return !!a && !bad.has(id) && existsSync(join(root, 'build/assets', a.hash, 'full.webp'))
   }
   const questions = packs.flatMap(p => p.questions
     .filter(q => (q.review.status === 'published' || (drafts && q.review.status === 'draft')) && !bad.has(q.id) && q.presentations.every(x => x.stages.every(s => s.assetIds.every(available))))
-    .map(q => ({ ...q, fixture: !!p.fixture, draft: q.review.status !== 'published', genres: shows.get(q.animeId)!.genres, franchise: shows.get(q.animeId)!.franchise })))
+    .map(q => ({ ...q, acceptedIds: q.target === 'anime' && !q.options && !q.exact ? [...new Set([...q.acceptedIds, ...q.acceptedIds.flatMap(id => equal.get(id) ?? [])])] : q.acceptedIds, fixture: !!p.fixture, draft: q.review.status !== 'published', genres: shows.get(q.animeId)!.genres, franchise: shows.get(q.animeId)!.franchise })))
     .sort((a, b) => a.id < b.id ? -1 : 1)
   const catalogues: Bundle['catalogues'] = {}, members: Bundle['members'] = {}
   for (const [kind, rows] of [['anime', anime], ...Object.entries(named)] as [SearchKind, (Anime | Named)[]][]) {
