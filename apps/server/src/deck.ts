@@ -144,7 +144,9 @@ export const planDeck = (input: PlanInput): Deck => {
   }
   if (input.required?.length) shuffle(cards, random)
   const reserves: Card[] = []
-  while (reserves.length < 6) { const q = next(); if (!q) break; reserves.push(take(q)) }
+  // Two spares of every difficulty in the deck, so a replacement is worth the same as the picture it replaces.
+  const spare = [...new Set(cards.map(c => c.question.tier))]
+  while (reserves.length < 9) { const q = next(spare[reserves.length % spare.length]); if (!q) break; reserves.push(take(q)) }
   return { cards, reserves, boss, bossReserves }
 }
 

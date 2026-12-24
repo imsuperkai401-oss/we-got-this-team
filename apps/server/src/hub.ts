@@ -13,10 +13,12 @@ import { CommandError, Room, checkRules } from './room.ts'
 import type { Guest, RoomHooks } from './room.ts'
 import type { Store } from './store.ts'
 
-type Conn = { socket: WebSocket; guest: Guest; tokens: number; refilled: number; rtt: number; pingAt: number; alive: boolean; strikes: number }
+type Conn = { socket: WebSocket; guest: Guest; tokens: number; refilled: number; rtt: number; trips: number[]; pingAt: number; alive: boolean; strikes: number }
 type Waiting = { guest: Guest; rules: Rules; key: string; since: number; seen: number; skill: number }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const burst = 40, perSecond = 20, rememberedReplies = 200, queueTimeout = 15_000
+/** Half the quickest recent round trip, so one late reply cannot buy time, and never more than a quarter second. */
+export const lagOf = (trips: number[]) => trips.length ? Math.min(250, Math.min(...trips) / 2) : 0
 
 export class Hub {
   private readonly rooms = new Map<string, Room>()
@@ -40,7 +42,7 @@ export class Hub {
     this.clock = o.clock; this.timing = o.timing; this.store = o.store; this.content = o.content; this.maxRooms = o.maxRooms
     this.hooks = {
       clock: o.clock, timing: o.timing, content: () => o.content.current, intact: h => o.content.intact(h),
-      send: (id, m) => this.send(id, m), rtt: id => this.conns.get(id)?.rtt ?? 0,
+      send: (id, m) => this.send(id, m), rtt: id => this.conns.get(id)?.rtt ?? 0, lag: id => lagOf(this.conns.get(id)?.trips ?? []),
       excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), // A bot has no history, so Revenge against one uses the person's own misses.
       misses: id => o.store.misses(isBot(id) ? this.roomOf(id)?.members().find(m => !isBot(m)) ?? id : id),
       towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids.filter(id => !isBot(id))),
@@ -65,10 +67,10 @@ export class Hub {
   // ---- connections ----
   attach(socket: WebSocket, guest: Guest) {
     this.conns.get(guest.id)?.socket.close(4001, 'Opened elsewhere')
-    const conn: Conn = { socket, guest, tokens: burst, refilled: this.clock.now(), rtt: 0, pingAt: 0, alive: true, strikes: 0 }
+    const conn: Conn = { socket, guest, tokens: burst, refilled: this.clock.now(), rtt: 0, trips: [], pingAt: 0, alive: true, strikes: 0 }
     this.conns.set(guest.id, conn)
     socket.on('message', (data, binary) => { if (!this.closing && this.conns.get(guest.id) === conn) this.receive(conn, binary ? '' : String(data)) })
-    socket.on('pong', () => { conn.alive = true; conn.rtt = this.clock.now() - conn.pingAt })
+    socket.on('pong', () => { conn.alive = true; conn.rtt = this.clock.now() - conn.pingAt; conn.trips = [...conn.trips, conn.rtt].slice(-6) })
     socket.on('error', () => {})
     socket.on('close', () => {
       if (this.closing || this.conns.get(guest.id) !== conn) return
@@ -121,6 +123,7 @@ export class Hub {
     let reply: ServerMessage, refresh = false
     try {
       reply = { type: 'ack', serverAt: receivedAt, requestId: m.requestId, status: this.apply(guest, m, receivedAt) }
+      if (m.type === 'guess' && reply.status === 'locked') Object.assign(reply, this.roomOf(guest.id)?.receipt(guest.id))
     } catch (e) {
       if (!(e instanceof CommandError)) { console.error('Command failed', m.type, e); reply = fail(m.requestId, 'internal', 'Something went wrong', true) }
       else { reply = fail(m.requestId, e.code, e.message, e.retryable); refresh = e.refresh }
@@ -241,7 +244,8 @@ export class Hub {
     this.pair()
     const now = this.matched.get(id)
     if (now) return { status: 'matched', code: now }
-    return { status: 'waiting', since: me.since, waitingPlayers: this.queue.filter(w => w.key === me.key).length, needed: me.rules.capacity }
+    return { status: 'waiting', since: me.since, waitingPlayers: this.queue.filter(w => w.key === me.key).length, needed: me.rules.capacity,
+      elsewhere: [...this.queue.reduce((n, w) => w.key === me.key ? n : n.set(w.rules.mode, (n.get(w.rules.mode) ?? 0) + 1), new Map<Rules['mode'], number>())].map(([mode, players]) => ({ mode, players })) }
   }
   private pair() {
     const now = this.clock.now(), bundle = this.content.current

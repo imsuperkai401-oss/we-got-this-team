@@ -1,8 +1,8 @@
 // Connects the screens to the real server. No scores, rivals or answers are invented here.
 import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
-import { duel } from '../../../packages/contracts/index.ts'
 import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room } from '../../../packages/contracts/index.ts'
+import { warmSearch } from './load.ts'
 import { isPlayMode, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
 
@@ -40,7 +40,14 @@ export const send = (c: Command) => client.send(c)
 const enter = async () => { await client.guest(state.user.name, state.user.avatarId); await client.connect() }
 
 let startedFor = -1, reviewed = ''
-client.onStatus(status => patch({ status }))
+client.onStatus(status => {
+  patch({ status })
+  if (!state.room) return
+  // A restarted server has forgotten this visitor, and refuses the socket until it is told who they are.
+  if (status === 'offline') enterAgain().catch(() => {})
+  if (status === 'online' && !client.room) { remember(null); patch({ room: null, review: null, error: 'The server restarted, so that match ended. Nothing was lost from your record.' }) }
+})
+const enterAgain = () => client.guest(state.user.name, state.user.avatarId)
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room
@@ -74,7 +81,7 @@ export const setReady = (ready: boolean) => act(async () => {
 export const rematch = () => act(() => send({ type: 'rematch', matchId: state.room!.matchId! }))
 export const leave = () => act(async () => {
   if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
-  if (state.room) { try { await send({ type: 'leave' }) } finally { remember(null); patch({ room: null, review: null }) } }
+  if (state.room) { try { if (client.status === 'online') await send({ type: 'leave' }); else { client.close(); client.forgetRoom() } } finally { remember(null); patch({ room: null, review: null }) } }
 })
 /** Reasons that pressing Ready again cannot fix. */
 const noMatch = new Set(['pool_empty', 'revenge_unavailable', 'daily_blocked'])
@@ -96,7 +103,7 @@ export const playBot = (level: BotLevel) => act(async () => {
 })
 export const quickMatch = () => act(async () => {
   await enter()
-  let q = await client.post<QueueStatus>('/api/v1/queue', { rules: duel })
+  let q = await client.post<QueueStatus>('/api/v1/queue', { rules: rulesFor(state.user) })
   patch({ queue: q.status })
   void (async () => {
     try {
@@ -114,7 +121,7 @@ export const loadCollection = () => { client.get<Collection>('/api/v1/me/collect
 
 /** Reload returns to the same seat; an invite link opens its room. */
 export const boot = async () => {
-  void loadContent()
+  void loadContent(); warmSearch().catch(() => {})
   const invite = new URLSearchParams(location.search).get('room'), last = lastRoom()
   if (invite) history.replaceState(null, '', '/')
   if (last && last !== invite?.toUpperCase()) {

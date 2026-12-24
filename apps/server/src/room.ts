@@ -1,7 +1,7 @@
 // One room: lobby, match flow and settlement. Single-threaded and driven only by commands and the injected clock.
 import { randomUUID } from 'node:crypto'
 import type { Command, Outcome, Question, Reveal, Room as RoomState, Rules, ServerMessage, Tier } from '../../../packages/contracts/index.ts'
-import type { MatchReview, RoomReason } from '../../../packages/contracts/index.ts'
+import type { MatchReview, Receipt, RoomReason } from '../../../packages/contracts/index.ts'
 import { award, maxStake, tierPoints } from '../../../packages/rules/index.ts'
 import type { Clock } from './clock.ts'
 import type { Timing } from './config.ts'
@@ -30,6 +30,8 @@ export type RoomHooks = {
   intact(hash: string): boolean
   send(playerId: string, message: ServerMessage): void
   rtt(playerId: string): number
+  /** One-way network delay credited to this player's answers, in ms. Measured by the server and capped. */
+  lag(playerId: string): number
   excluded(playerId: string): Iterable<string>
   recentFrames(playerId: string): Iterable<string>
   misses(playerId: string): { target: string; subjectId: string; frames: string[] }[]
@@ -59,7 +61,10 @@ type Match = {
   speedLeft: number | null; sudden: { ids: string[]; asked: number } | null; bossDone: boolean; swaps: number
   log: Settled[]; frames: string[]; retired: Set<string>; daily?: { date: string; version: string }
 }
-const maxSwaps = 3
+/** Replacements in a row before a match is called off. A settled question starts the count again. */
+const maxSwaps = 4
+/** Times one question may run out of loading time before the match is called off. */
+const maxTimeouts = 3
 const code = (r: RoomReason) => r
 
 export class Room {
@@ -280,7 +285,9 @@ export class Room {
     if (this.phase === 'preparing' || this.phase === 'scheduled') throw new CommandError('premature', 'The question has not started', false)
     if (this.phase !== 'active') throw new CommandError('late', 'Time is up', false, true)
     if (live.locks.has(id)) return 'locked'
-    const elapsed = now - this.startAt!
+    // Judged at the moment the player pressed, not when a slow connection delivered it.
+    const elapsed = Math.max(0, now - this.startAt! - this.h.lag(id))
+    if (elapsed >= live.question.durationMs) throw new CommandError('late', 'Time is up', false, true)
     const lock = (result: Lock['result']) => { live.locks.set(id, { result, elapsed }); this.dirty = true; return 'locked' as const }
     if (c.type === 'pass') return lock('pass')
     const q = live.card.question, input = live.question.input
@@ -290,6 +297,14 @@ export class Room {
     }
     if (!m.bundle.members[input.target]?.has(c.selectedId)) throw new CommandError('unknown_entry', 'That entry is not in this catalogue')
     return q.acceptedIds.includes(c.selectedId) ? lock('correct') : 'retry'
+  }
+
+  /** What a locked correct answer is worth, for the private reply to the player who gave it. */
+  receipt(id: string): Receipt | undefined {
+    const live = this.match?.live, l = live?.locks.get(id)
+    if (!live || l?.result !== 'correct') return
+    const a = award(live.question, l.elapsed!), wager = live.kind === 'boss' ? this.match!.players.get(id)!.wager : 0, stake = typeof wager === 'number' ? wager : 0
+    return { elapsedMs: Math.round(l.elapsed!), points: { base: a.base, speed: a.speed, stake, total: a.total + stake } }
   }
 
   // ---------- match ----------
@@ -462,6 +477,7 @@ export class Room {
     }
     m.log.push(s)
     this.h.settled(s)
+    m.swaps = 0
     this.phase = 'reveal'
     this.reason = undefined
     this.revealUntil = now + this.h.timing.revealMs
@@ -552,10 +568,15 @@ export class Room {
     const m = this.match!
     return this.playing().filter(p => (m.sudden ? m.sudden.ids.includes(p.id) : p.outAt === Infinity) && !this.seats.get(p.id)?.connected)
   }
+  /** The deadline plus the delay still owed to anyone who has not answered. */
+  private closesAt() {
+    const live = this.match!.live!
+    return this.endAt! + Math.max(0, ...[...live.players].filter(p => !live.locks.has(p) && this.seats.get(p)?.connected).map(p => this.h.lag(p)))
+  }
   private step(now: number): boolean {
     const m = this.match, live = m?.live
     // A question deadline that came first is settled before a later grace expiry.
-    if (this.phase === 'active' && now >= this.endAt!) { this.settle(this.endAt!); return true }
+    if (this.phase === 'active' && now >= this.closesAt()) { this.settle(this.endAt!); return true }
     for (const s of this.seats.values()) if (s.graceUntil !== null && now >= s.graceUntil) {
       s.graceUntil = null
       if (this.live) { this.forfeit(s.id); this.checkRoster(); this.moveHost() } else if (this.phase === 'lobby') {
@@ -575,7 +596,7 @@ export class Room {
           return true
         }
         if (now < live!.prepareBy) return false
-        if (live!.timeouts === 0) this.replace('asset_replaced', now, 1)
+        if (live!.timeouts + 1 < maxTimeouts) this.replace('asset_replaced', now, live!.timeouts + 1)
         else { this.finish(false, 'technical_fault'); this.toLobby(); this.reason = code('prepare_timeout') }
         return true
       }
@@ -612,7 +633,7 @@ export class Room {
     const due: number[] = [...this.seats.values()].flatMap(s => s.graceUntil ?? [])
     if (this.phase === 'preparing' && !this.awaited().length) due.push(this.match!.live!.prepareBy)
     if (this.phase === 'scheduled') due.push(this.startAt!)
-    if (this.phase === 'active') due.push(this.endAt!)
+    if (this.phase === 'active') due.push(this.closesAt())
     if (this.phase === 'reveal' && this.reason !== 'waiting_for_player') due.push(this.revealUntil)
     if (this.phase === 'wager') due.push(this.wagerDeadline!)
     return due.length ? Math.min(...due) : null

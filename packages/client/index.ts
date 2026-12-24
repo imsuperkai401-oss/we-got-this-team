@@ -172,8 +172,8 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
   }
 
   return {
-    /** Create or refresh the guest session. Call before connect(). */
-    guest: (name: string, avatarId: string) => post<GuestReply>('/api/v1/guest', { name, avatarId }),
+    /** Create or refresh the guest session. Call before connect(). `save` brings back a player this server no longer knows. */
+    guest: (name: string, avatarId: string, save?: string) => post<GuestReply>('/api/v1/guest', { name, avatarId, ...(save ? { save } : {}) }),
     connect(): Promise<void> {
       if (status === 'online') return Promise.resolve()
       if (status === 'connecting' && opening) return opening
@@ -208,6 +208,10 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
       }
       return hit
     },
+    /** Drops one cached catalogue request, so the next call fetches it again. */
+    forgetCatalogue(kind: SearchKind, version: string) { catalogues.delete(`${kind}/${version}`) },
+    /** Leaves the room behind without telling the server, for when it cannot be reached. */
+    forgetRoom() { room = null },
     /** Images for the next questions, for lookahead. Extension endpoint. */
     upcoming: () => json<Upcoming>('/api/v1/upcoming'),
     /** Same-origin JSON helper for the extension endpoints. */

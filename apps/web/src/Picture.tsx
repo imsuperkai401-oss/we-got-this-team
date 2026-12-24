@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { Question, Stage } from '../../../packages/contracts/index.ts'
 import { pictureVisible } from '../../../packages/rules/index.ts'
+import { decodeInto } from './load.ts'
 
 const supported = new Set<Stage['effect']>(['still', 'zoom', 'tiles', 'pixel', 'spotlight', 'flash', 'blur'])
 const cropStyle = ([x, y, w, h]: readonly number[], zoom: boolean): CSSProperties => {
@@ -21,7 +22,7 @@ export function Picture({ question: q, stage, elapsed, open, reveal, onReady, on
   useEffect(() => {
     let off = false
     if (q.stages.some(s => !supported.has(s.effect))) { onFault(); return }
-    Promise.all(q.assets.map(async a => { const i = images.current.get(a.id)!; await i.decode(); if (!i.naturalWidth || !i.parentElement!.clientWidth) throw new Error('No layout') }))
+    Promise.all(q.assets.map(async a => { const i = images.current.get(a.id)!; await decodeInto(i, a, () => !off); if (!i.parentElement!.clientWidth) throw new Error('No layout') }))
       .then(() => { if (!off) onReady() }).catch(() => { if (off) return; onFault(); if (!attempt) again(1) })
     return () => { off = true }
   }, [attempt])
@@ -37,7 +38,7 @@ export function Picture({ question: q, stage, elapsed, open, reveal, onReady, on
       const style: CSSProperties = s.crop ? cropStyle(s.crop, s.effect !== 'spotlight') : {}
       if (s.effect === 'blur' && s.blurFraction) style.filter = `blur(${s.blurFraction * 100}cqw)`
       return <div key={a.id} className={'shot' + (on ? ' on' : '')} style={{ '--ratio': a.width / a.height } as CSSProperties}>
-        <img ref={e => { if (e) images.current.set(a.id, e) }} src={a.url + (attempt ? '?retry' : '')} alt={on ? 'Picture clue' : ''} style={pixel ? { ...style, opacity: 0 } : style} />
+        <img ref={e => { if (e) images.current.set(a.id, e) }} src={a.url} fetchPriority="high" alt={on ? 'Picture clue' : ''} style={pixel ? { ...style, opacity: 0 } : style} />
         {pixel && on && <Pixels image={images.current.get(a.id) ?? null} width={s.pixelWidth!} />}
         {s.tiles && Array.from({ length: 16 }, (_, i) => <i key={i} style={{ left: `${i % 4 * 25}%`, top: `${Math.floor(i / 4) * 25}%`, opacity: s.tiles!.includes(i) ? 0 : 1 }} />)}
       </div>

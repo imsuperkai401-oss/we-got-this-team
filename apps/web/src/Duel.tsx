@@ -2,10 +2,11 @@ import {Portrait,Title} from './Identity.tsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { AniqError } from '../../../packages/client/index.ts'
-import type { Room, SearchCatalogue, SearchEntry } from '../../../packages/contracts/index.ts'
-import { award, stageAt } from '../../../packages/rules/index.ts'
-import { prepare, search } from '../../../packages/search/index.ts'
+import type { Receipt, Room, SearchCatalogue, SearchEntry } from '../../../packages/contracts/index.ts'
+import { stageAt } from '../../../packages/rules/index.ts'
+import { search } from '../../../packages/search/index.ts'
 import { client, leave, send, useLive } from './live.ts'
+import { lookAhead, searchReady } from './load.ts'
 import { modeName } from './modes.ts'
 import { Picture } from './Picture.tsx'
 import { ping } from './sound.ts'
@@ -17,8 +18,10 @@ const reasons: Record<string, string> = {
 export function Duel({ room }: { room: Room }) {
   const q = room.question!, reveal = room.reveal, me = room.players.find(p => p.id === client.selfId)!, rival = room.players.find(p => p.id !== me.id)!
   const [ms, time] = useState(-1), [text, type] = useState(''), [selected, select] = useState(-1), [msg, say] = useState(''), [points, setPoints] = useState<number | null>(null)
-  const [loaded, setLoaded] = useState(''), { status } = useLive(), [catalogue, setCatalogue] = useState<SearchCatalogue | null>(null), input = useRef<HTMLInputElement>(null), busy = useRef(false), current = useRef(q.instanceId)
+  const [loaded, setLoaded] = useState(''), { status } = useLive(), [found, setCatalogue] = useState<SearchCatalogue | null>(null), input = useRef<HTMLInputElement>(null), busy = useRef(false), current = useRef(q.instanceId)
   current.current = q.instanceId
+  // A list from the previous kind of question is never searched.
+  const catalogue = q.input.kind === 'search' && found?.version === q.input.catalogueVersion && found.kind === q.input.target ? found : null
   const target = { matchId: room.matchId!, instanceId: q.instanceId }, started = ms >= 0 && ['scheduled', 'active'].includes(room.phase)
   const rows = useMemo(() => catalogue ? search(catalogue, text) : [], [catalogue, text]), active = Math.max(0, selected)
   const pinned = q.input.kind === 'search' ? `${q.input.target}/${q.input.catalogueVersion}` : ''
@@ -27,7 +30,7 @@ export function Duel({ room }: { room: Room }) {
   useEffect(() => {
     if (q.input.kind !== 'search') return
     let off = false
-    client.catalogue(q.input.target, q.input.catalogueVersion).then(c => { prepare(c); if (!off) setCatalogue(c) }).catch(() => say('Search is unavailable. Check your connection.'))
+    searchReady(q.input.target, q.input.catalogueVersion, () => !off).then(c => { if (!off) setCatalogue(c) }).catch(() => {})
     return () => { off = true }
   }, [pinned])
   // One shared timeline: everything derives from the server's start time.
@@ -40,16 +43,14 @@ export function Duel({ room }: { room: Room }) {
   }, [room.startAt, q.instanceId, !!reveal])
   useEffect(() => { if (started) input.current?.focus({ preventScroll: true }) }, [started])
 
-  const ready = async () => {
-    if (q.input.kind === 'search') await client.catalogue(q.input.target, q.input.catalogueVersion).then(prepare).catch(() => {})
-    if (current.current !== q.instanceId) return
-    setLoaded(q.instanceId)
-    client.upcoming().then(u => { for (const a of u.assets) { const i = new Image(); i.src = a.url } }).catch(() => {}) // lookahead, straight from cache later
-  }
+  const ready = () => { if (current.current === q.instanceId) setLoaded(q.instanceId) }
+  // The clock only starts once this player can both see the picture and search for it.
+  const prepared = loaded === q.instanceId && (q.input.kind !== 'search' || !!catalogue)
+  useEffect(() => { if (prepared) lookAhead().catch(() => {}) }, [prepared, q.instanceId])
   // Also repeats after a reconnect, because the server then asks for readiness again.
   useEffect(() => {
-    if (loaded === q.instanceId && room.phase === 'preparing' && status === 'online') send({ type: 'prepared', ...target, hashes: q.assets.map(a => a.hash) }).catch(() => {})
-  }, [loaded, room.phase, status, q.instanceId])
+    if (prepared && room.phase === 'preparing' && status === 'online') send({ type: 'prepared', ...target, hashes: q.assets.map(a => a.hash) }).catch(() => {})
+  }, [prepared, room.phase, status, q.instanceId])
   const fault = () => { send({ type: 'fault', reason: 'decode', ...target }).catch(() => {}) }
   const answer = async (entry: Pick<SearchEntry, 'id' | 'label'>) => {
     if (busy.current || me.locked || !started) return
@@ -59,7 +60,7 @@ export function Duel({ room }: { room: Room }) {
       const r = await send({ type: 'guess', selectedId: entry.id, ...target })
       if (current.current !== target.instanceId || r.type !== 'ack') return
       if (r.status === 'retry') { say(`${entry.label} · Try again`); ping(230); input.current?.focus({ preventScroll: true }) }
-      else { ping(880); if (q.input.kind === 'search') setPoints(award(q, r.serverAt - room.startAt!).total) }
+      else { ping(880); setPoints((r as Partial<Receipt>).points?.total ?? null) } // the server's own figure, never an estimate
       if (input.current?.value === typed) { type(''); select(-1) } // keep anything typed since
     } catch (e) { if (current.current === target.instanceId) say(e instanceof AniqError && e.code === 'late' ? 'Just too late' : 'Not sent · Try again') } finally { busy.current = false }
   }

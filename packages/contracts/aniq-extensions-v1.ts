@@ -16,7 +16,7 @@ export type Upcoming = { matchId: string | null; assets: Asset[] }
 /** POST /api/v1/queue {rules}, GET /api/v1/queue, DELETE /api/v1/queue. On "matched", send join over the socket. */
 export type QueueStatus =
   | { status: 'idle' }
-  | { status: 'waiting'; since: number; waitingPlayers: number; needed: number }
+  | { status: 'waiting'; since: number; waitingPlayers: number; needed: number; /** Players searching with other rules. */ elsewhere?: { mode: Rules['mode']; players: number }[] }
   | { status: 'matched'; code: string }
 
 /** GET /api/v1/matches/{matchId}/review. Participants only, after the match finishes. */
@@ -42,6 +42,9 @@ export type MatchReview = {
     outcomes: Outcome[]
   }[]
 }
+
+/** Extra fields on the private `ack` of a correct guess. These points are final; the public score changes at the reveal. */
+export type Receipt = { elapsedMs: number; points: { base: number; speed: number; stake: number; total: number } }
 
 export type Rank = 'none' | 'bronze' | 'silver' | 'gold' | 'star'
 /** GET /api/v1/me/collection. Shows without a solve are only counted, never named. */

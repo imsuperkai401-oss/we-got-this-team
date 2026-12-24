@@ -1,6 +1,7 @@
 // HTTP and WebSocket front door.
 import { isBotLevel } from './bot.ts'
-import { createReadStream } from 'node:fs'
+import { createReadStream, readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
@@ -22,6 +23,10 @@ class HttpError extends Error {
   constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code }
 }
 const cookieName = 'aniq_session'
+/** Replies to browsers that accept gzip. Pictures are already compressed. */
+const zipped = new WeakSet<ServerResponse>()
+const textual = new Set(['.html', '.js', '.css', '.svg', '.json'])
+const packed = new Map<string, Buffer>()
 const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 
 const tokenOf = (req: IncomingMessage) => req.headers.cookie?.split(';').map(c => c.trim()).find(c => c.startsWith(cookieName + '='))?.slice(cookieName.length + 1)
@@ -58,8 +63,9 @@ export const startServer = async (config: Config, content = new ContentStore({ f
   const guestOf = (req: IncomingMessage) => { const t = tokenOf(req); return t ? store.guestByToken(t) : null }
   const need = (req: IncomingMessage): Guest => guestOf(req) ?? (() => { throw new HttpError(401, 'guest_required', 'Create a guest first') })()
   const reply = (res: ServerResponse, body: unknown, headers: Record<string, string> = {}, status = 200) => {
-    res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers })
-    res.end(JSON.stringify(body))
+    const text = Buffer.from(JSON.stringify(body)), small = text.length < 1_400 || !zipped.has(res)
+    res.writeHead(status, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...headers, ...(small ? {} : { 'content-encoding': 'gzip', vary: 'accept-encoding' }) })
+    res.end(small ? text : gzipSync(text, { level: 5 }))
   }
   const cookie = (token: string) => ({ 'set-cookie': `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${config.production ? '; Secure' : ''}` })
   const file = async (req: IncomingMessage, res: ServerResponse, path: string, cache: string) => {
@@ -67,6 +73,12 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     if (!info?.isFile()) return false
     const etag = `"${info.size.toString(36)}-${Math.round(info.mtimeMs).toString(36)}"`
     if (req.headers['if-none-match'] === etag) { res.writeHead(304, { etag, 'cache-control': cache }).end(); return true }
+    if (zipped.has(res) && textual.has(extname(path)) && info.size > 1_400) {
+      const key = path + etag, body = packed.get(key) ?? gzipSync(readFileSync(path))
+      packed.set(key, body)
+      res.writeHead(200, { 'content-type': types[extname(path)]!, 'content-length': body.length, 'content-encoding': 'gzip', vary: 'accept-encoding', 'cache-control': cache, etag })
+      res.end(req.method === 'HEAD' ? undefined : body); return true
+    }
     res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream', 'content-length': info.size, 'cache-control': cache, etag })
     if (req.method === 'HEAD') res.end(); else createReadStream(path).on('error', () => res.destroy()).pipe(res)
     return true
@@ -213,6 +225,7 @@ export const startServer = async (config: Config, content = new ContentStore({ f
   const server = createServer((req, res) => {
     res.setHeader('x-content-type-options', 'nosniff')
     res.setHeader('referrer-policy', 'same-origin')
+    if (/\bgzip\b/.test(String(req.headers['accept-encoding'] ?? ''))) zipped.add(res)
     route(req, res).catch(e => {
       const known = e instanceof HttpError, rule = e instanceof CommandError, uri = e instanceof URIError
       if (!known && !rule && !uri) console.error('Request failed', req.method, e)
