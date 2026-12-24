@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import type { SearchCatalogue, SearchKind, Tier } from '../../../packages/contracts/index.ts'
 import type { ContentStats } from '../../../packages/contracts/index.ts'
-import { categories, validatePacks } from './content-schema.ts'
+import { categories, questionAssets, validatePacks } from './content-schema.ts'
 import type { Anime, BuiltAsset, Issue, Named, Pack, QuestionSource } from './content-schema.ts'
 
 export const contentRoot = resolve(import.meta.dirname, '../../../content')
@@ -109,6 +109,7 @@ export class ContentStore {
         byCategory: tally(q => q.category), byTier: { easy: 0, medium: 0, hard: 0, ...tally(q => q.tier) } as Record<Tier, number>
       },
       fixtures: b.questions.filter(q => q.fixture).length, drafts: b.questions.filter(q => q.draft).length,
+      draftPictures: new Set(b.questions.filter(q => q.draft).flatMap(questionAssets)).size,
       genres: [...new Set([...b.anime.values()].flatMap(a => a.genres))].sort(), categories: [...categories],
       series: Object.entries(focus).map(([id, focusQuestions]) => ({ id, label: b.anime.get(id)!.label, focusQuestions })).sort((a, z) => a.id < z.id ? -1 : 1)
     }

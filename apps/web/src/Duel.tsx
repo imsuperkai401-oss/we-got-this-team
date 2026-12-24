@@ -5,6 +5,7 @@ import type { Room, SearchCatalogue, SearchEntry } from '../../../packages/contr
 import { award, stageAt } from '../../../packages/rules/index.ts'
 import { prepare, search } from '../../../packages/search/index.ts'
 import { client, leave, send, useLive } from './live.ts'
+import { modeName } from './modes.ts'
 import { Picture } from './Picture.tsx'
 import { ping } from './sound.ts'
 
@@ -71,14 +72,14 @@ export function Duel({ room }: { room: Room }) {
   const stage = stageAt(q.stages, Math.max(0, ms)), remain = Math.max(0, q.durationMs - Math.max(0, ms)), mine = reveal?.outcomes.find(o => o.playerId === me.id), theirs = reveal?.outcomes.find(o => o.playerId === rival.id)
   const label = { correct: 'Correct', miss: 'Missed', pass: 'Passed', timeout: 'Time up', skip: 'Skipped', forfeit: 'Left' }
   const watching = me.eliminated
-  return <section className="game"><div className="row"><small>{q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : q.category}　/　{String(q.number).padStart(2, '0')} of {String(Math.max(q.number, room.rules.count)).padStart(2, '0')}</small><button aria-label="Leave match" className="circle" onClick={() => { if (confirm('Leave this match? Your rival wins.')) void leave() }}><X size={18} /></button></div>
-    <div className="glass scores"><img className="avatar" src="/you.webp" alt="" /><div className="ice">{me.name}<b>{me.score}</b></div><small>VS</small><div className="gold">{!rival.connected ? 'Reconnecting…' : rival.locked && !reveal ? '✓ Locked' : rival.name}<b>{rival.score}</b></div><img className="avatar" src="/ren.webp" alt="" /></div>
+  return <section className="game"><div className="row"><small>{q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : modeName(room.rules.mode)}　/　{String(q.number).padStart(2, '0')}{room.rules.mode === 'speedrun' ? '' : ` of ${String(Math.max(q.number, room.rules.count)).padStart(2, '0')}`}</small><button aria-label="Leave match" className="circle" onClick={() => { if (confirm('Leave this match? Your rival wins.')) void leave() }}><X size={18} /></button></div>
+    <div className="glass scores"><img className="avatar" src="/you.webp" alt="" /><div className="ice">{me.name}<b>{me.score}</b><Lives n={me.lives} /></div><small>VS</small><div className="gold">{!rival.connected ? 'Reconnecting…' : rival.locked && !reveal ? '✓ Locked' : rival.name}<b>{rival.score}</b><Lives n={rival.lives} /></div><img className="avatar" src="/ren.webp" alt="" /></div>
     <h1>{reveal ? reveal.answer : q.prompt}</h1>
     <Picture key={q.instanceId} question={q} stage={stage} elapsed={Math.max(0, ms)} open={ms >= 0 || !!reveal} reveal={!!reveal} onReady={ready} onFault={fault} />
     {reveal ? <><p className="row"><b className="ice">{mine ? `${label[mine.result]} +${mine.delta}` : 'No points'}</b><Credit room={room} /><b className="gold">{rival.name} +{theirs?.delta ?? 0}</b></p>
       <p className="note" role="status" style={{ textAlign: 'center' }}>{reasons[room.reason ?? ''] ?? (mine?.result === 'correct' ? `${mine.baseAward} picture + ${mine.speedAward} speed · Next up shortly` : 'Next up shortly')}</p></>
       : <><div className="track"><div style={{ width: `${remain / q.durationMs * 100}%` }} /></div>
-        <div className="clock" role="timer" style={{ color: started && remain < 5000 ? '#ff8f8f' : 'white' }}>{ms < 0 ? 'Preparing…' : `${(remain / 1000).toFixed(3)}s`}<span>{q.stages.length > 1 ? `Clue ${stage + 1}/${q.stages.length} · ` : ''}+{Math.round(q.speedCap * remain / q.durationMs)} speed</span></div>
+        <div className="clock" role="timer" style={{ color: started && remain < 5000 ? '#ff8f8f' : 'white' }}>{ms < 0 ? 'Preparing…' : `${(remain / 1000).toFixed(3)}s`}<span>{room.roundRemainingAtStartMs !== undefined ? `${Math.ceil(Math.max(0, room.roundRemainingAtStartMs - Math.max(0, ms)) / 1000)}s left in total · ` : ''}{q.stages.length > 1 ? `Clue ${stage + 1}/${q.stages.length} · ` : ''}+{Math.round(q.speedCap * remain / q.durationMs)} speed</span></div>
         {me.locked || watching ? <div className="glass row" style={{ padding: 16 }}>{watching ? 'You are out' : points !== null ? `✓ Locked · +${points}` : 'Locked in'} · Waiting for {rival.name}</div>
           : q.input.kind === 'choice' ? <div className="choices">{q.input.options.map(o => <button key={o.id} className="glass" disabled={!started} onClick={() => answer(o)}>{o.label}</button>)}</div> : null}</>}
     {q.input.kind === 'search' && <div className={reveal || me.locked || watching ? 'away' : ''}>
@@ -98,6 +99,7 @@ export function Duel({ room }: { room: Room }) {
       <div className="row hint"><span aria-live="polite">{msg || (text.trim() && catalogue && !rows.length ? 'No match · Keep typing' : reasons[room.reason ?? ''] ?? 'Unlimited guesses')}</span><button disabled={!started} onClick={() => { void send({ type: 'pass', ...target }).catch(() => {}) }}>Pass</button></div></div>}
   </section>
 }
+function Lives({ n }: { n: number | undefined }) { return n === undefined ? null : <span className="lives" role="img" aria-label={`${n} lives left`}>{'♥'.repeat(n)}<i>{'♥'.repeat(Math.max(0, 3 - n))}</i></span> }
 function Credit({ room }: { room: Room }) {
   const c = room.reveal!.credits[0]
   if (!c) return null

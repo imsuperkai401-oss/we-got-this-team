@@ -78,6 +78,8 @@ export type ContentStats = {
   fixtures: number
   /** Unapproved pictures loaded for a local preview. Never playable content. */
   drafts: number
+  /** Distinct pictures behind those drafts. Sets reuse pictures, so this is lower than the question count. */
+  draftPictures: number
   genres: string[]
   categories: string[]
   series: { id: string; label: string; focusQuestions: number }[]

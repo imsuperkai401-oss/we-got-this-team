@@ -6,7 +6,7 @@ import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 import { WebSocketServer } from 'ws'
-import { isRules, protocol, searchKinds } from '../../../packages/contracts/index.ts'
+import { duel, isRules, protocol, searchKinds } from '../../../packages/contracts/index.ts'
 import type { CatalogueManifest, Presentation, Report } from '../../../packages/contracts/index.ts'
 import { systemClock } from './clock.ts'
 import type { Config } from './config.ts'
@@ -175,9 +175,10 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       }
     }
     if (on === 'POST /api/v1/practice') {
-      const level = (await readJson(req))?.level
+      const body = await readJson(req), level = body?.level, rules = body?.rules ?? duel
       if (!isBotLevel(level)) throw new HttpError(400, 'bad_level', 'Choose easy, normal or hard')
-      return reply(res, hub.practice(me, level))
+      if (!isRules(rules)) throw new HttpError(400, 'bad_rules', 'Invalid rules')
+      return reply(res, hub.practice(me, level, rules))
     }
     if (on === 'GET /api/v1/upcoming') {
       const room = hub.roomOf(me.id)

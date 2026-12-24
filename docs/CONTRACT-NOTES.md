@@ -59,7 +59,11 @@ New screens (lobby, search for a rival, wager) reuse the existing panel styles a
 
 ## Computer rivals
 
-`POST /api/v1/practice` `{ level: 'easy' | 'normal' | 'hard' }` seats the caller (whose socket must be open) and a bot in a new two-player duel and returns `{ status: 'matched', code }`. Send `ready`; it starts by itself. The bot is an ordinary player whose ID starts with `bot:` and whose name says "bot". The shared contract is unchanged. Bots accept rematches, leave when the person leaves, and have no saved history. The person's solves count toward their Index.
+`POST /api/v1/practice` `{ level: 'easy' | 'normal' | 'hard', rules?: Rules }` seats the caller (whose socket must be open) and a bot in a new two-player duel and returns `{ status: 'matched', code }`. Send `ready`; it starts by itself. The bot is an ordinary player whose ID starts with `bot:` and whose name says "bot". `rules` defaults to the ordinary duel; capacity is always 2. In Revenge the misses all come from the person. The shared contract is unchanged. Bots accept rematches, leave when the person leaves, and have no saved history. The person's solves count toward their Index.
+
+## Mode menu
+
+The app offers 13 of the 14 modes (`apps/web/src/modes.ts` holds the exact rules). Series Focus is hidden because it needs character, place or object questions, and there are none. The picture sets for Guess the Show, Anime DNA and Connecting Images are assembled automatically by `npm run content:sets`; the sets themselves have not been reviewed. `ContentStats.draftPictures` is new and additive.
 
 ## Private games
 

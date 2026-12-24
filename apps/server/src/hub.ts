@@ -1,7 +1,7 @@
 // Connections, room registry and matchmaking for one process.
 import { randomInt } from 'node:crypto'
 import { WebSocket } from 'ws'
-import { duel, isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
+import { isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
 import type { ClientMessage, Command, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
 import { BotPlayer, isBot } from './bot.ts'
 import type { BotLevel } from './bot.ts'
@@ -41,7 +41,8 @@ export class Hub {
     this.hooks = {
       clock: o.clock, timing: o.timing, content: () => o.content.current, intact: h => o.content.intact(h),
       send: (id, m) => this.send(id, m), rtt: id => this.conns.get(id)?.rtt ?? 0,
-      excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), misses: id => o.store.misses(id),
+      excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), // A bot has no history, so Revenge against one uses the person's own misses.
+      misses: id => o.store.misses(isBot(id) ? this.roomOf(id)?.members().find(m => !isBot(m)) ?? id : id),
       towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids.filter(id => !isBot(id))),
       settled: s => this.persist(() => o.store.settled(s)), finished: (r, f) => this.persist(() => o.store.finished(r, f)),
       released: id => { this.homes.delete(id); queueMicrotask(() => this.sweep()) }
@@ -199,12 +200,13 @@ export class Hub {
 
   // ---- computer rival ----
   /** Seats the player and a bot in a two-player duel that starts once the player is ready. */
-  practice(guest: Guest, level: BotLevel): QueueStatus {
+  practice(guest: Guest, level: BotLevel, asked: Rules): QueueStatus {
     if (!this.conns.has(guest.id)) throw new CommandError('not_connected', 'Connect before starting a match', true)
-    checkRules(duel, this.content.current)
+    const rules = { ...asked, capacity: 2 }
+    checkRules(rules, this.content.current)
     this.depart(guest.id)
     this.sweep()
-    const room = this.open(duel, true), bot = new BotPlayer(level, this.clock, {
+    const room = this.open(rules, true), bot = new BotPlayer(level, this.clock, {
       send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id)
     })
     this.bots.set(bot.guest.id, bot)

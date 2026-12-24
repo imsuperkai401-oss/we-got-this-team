@@ -203,6 +203,10 @@ test('Survival: lives, last survivor, simultaneous elimination', () => {
   const v = new World(['a', 'b'], { mode: 'survival', count: 12 }); v.start(); v.round({ a: right(), b: right(4000) }); v.next()
   for (let i = 0; i < 3; i++) { v.round({ a: pass, b: pass }); v.next() }
   assert.deepEqual([v.state.phase, ...v.state.winnerIds], ['results', 'a'], 'level on lives, so points decide')
+  const t = new World(['a', 'b'], { mode: 'survival', count: 12 }); t.start()
+  for (let i = 0; i < 3; i++) { t.round({ a: pass, b: pass }); t.next() }
+  assert.equal(t.state.reason, 'sudden_death'); assert.ok(t.state.players.every(p => p.lives === 0 && !p.eliminated), 'both may answer the tiebreak')
+  t.round({ a: pass, b: right() }); t.next(); assert.deepEqual([t.state.phase, ...t.state.winnerIds], ['results', 'b'])
 })
 test('Speedrun: one 60 s budget, shorter last window, no unreachable clues', () => {
   const w = new World(['a', 'b'], { mode: 'speedrun', count: 20 }); w.start(); let played = 0

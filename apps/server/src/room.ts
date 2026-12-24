@@ -209,7 +209,7 @@ export class Room {
         this.fresh(c.revision)
         seat.ready = c.ready
         this.dirty = true
-        if (this.autoStart && this.size === this.rules.capacity && this.present().every(s => s.ready && s.connected)) this.begin(now)
+        if (this.autoStart && this.size === this.rules.capacity && this.present().every(s => s.ready && s.connected)) this.beginOrExplain(now)
         return 'ok'
       case 'start':
         if (seat.id !== this.hostId) throw new CommandError('not_host', 'Only the host can start')
@@ -226,7 +226,7 @@ export class Room {
         this.dirty = true
         const waiting = this.present().filter(s => s.connected || s.graceUntil !== null)
         if (waiting.length >= 2 && waiting.every(s => s.ready && s.connected)) {
-          try { this.begin(now) } catch (e) { if (!(e instanceof CommandError)) throw e; const why = e.code; this.toLobby(); this.reason = why }
+          this.beginOrExplain(now)
         }
         return 'ok'
       }
@@ -303,6 +303,10 @@ export class Room {
   private clearQuestion() {
     if (this.match) this.match.live = null
     this.reveal = null; this.startAt = this.endAt = this.wagerDeadline = null
+  }
+  /** Used where nobody pressed Start: an impossible match returns the room to the lobby with the reason. */
+  private beginOrExplain(now: number) {
+    try { this.begin(now) } catch (e) { if (!(e instanceof CommandError)) throw e; const why = e.code; this.toLobby(); this.reason = why }
   }
   private begin(now: number) {
     const bundle = this.h.content(), rules = this.rules, excluded = this.exclusions()
@@ -546,7 +550,7 @@ export class Room {
   }
   private awaited() { // players whose absence holds the room between questions
     const m = this.match!
-    return this.playing().filter(p => p.outAt === Infinity && (!m.sudden || m.sudden.ids.includes(p.id)) && !this.seats.get(p.id)?.connected)
+    return this.playing().filter(p => (m.sudden ? m.sudden.ids.includes(p.id) : p.outAt === Infinity) && !this.seats.get(p.id)?.connected)
   }
   private step(now: number): boolean {
     const m = this.match, live = m?.live
@@ -642,7 +646,8 @@ export class Room {
         return {
           id: s.id, name: s.name, avatarId: s.avatarId, ready: s.ready, connected: s.connected,
           locked: !!live?.locks.has(s.id) || (!!p && (this.phase === 'wager' ? p.wager !== null : live?.kind === 'boss' && p.wager === 'skip')),
-          score: p?.score ?? 0, ...(lives && p ? { lives: p.lives } : {}), eliminated: !!p && (p.forfeited || p.outAt !== Infinity)
+          score: p?.score ?? 0, ...(lives && p ? { lives: p.lives } : {}), // Players who fell together still play the tiebreak.
+          eliminated: !!p && (p.forfeited || (p.outAt !== Infinity && !m!.sudden?.ids.includes(s.id)))
         }
       }),
       matchId: inMatch ? m.id : null, question: live?.question ?? null, startAt: this.startAt, endAt: this.endAt,

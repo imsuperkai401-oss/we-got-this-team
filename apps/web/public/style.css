@@ -24,3 +24,7 @@ button:disabled{opacity:.5;cursor:default}
 .list button{gap:8px;flex-wrap:wrap}.list button.selected small{color:#0b3550}
 .solo{margin-top:10px}
 .level{justify-content:flex-start!important;padding-inline:18px!important}.level small{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:inherit;opacity:.85}
+.level .end{margin-left:auto}.level .over{display:block;margin:0;opacity:.75;text-align:left}.panel [hidden]{display:none}
+.segments{display:flex;gap:6px;margin:4px 0 10px}.segments button{flex:1;padding:12px 4px;border:var(--line);border-radius:12px;font-size:13px;text-transform:capitalize}.segments [aria-pressed=true]{background:#a1f5ff;color:#0a192a;font-weight:bold}
+.item.mode{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}.item.mode small{display:block;text-transform:none;letter-spacing:0;margin-top:4px;font-size:12px}.item.mode.on{color:#a1f5ff}
+.lives{display:block;font-size:14px;letter-spacing:2px;color:#ff8f8f}.lives i{font-style:normal;opacity:.25}

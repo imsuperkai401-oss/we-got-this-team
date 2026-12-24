@@ -91,7 +91,7 @@ export const planDeck = (input: PlanInput): Deck => {
   const used = new Set<string>(), franchises = new Map<string, number>(), formats = new Map<string, number>()
   const effects = new Map<string, number>(), subjects = new Set<string>(), picked = new Set<string>()
   const count = input.count ?? rules.count
-  const tiers = input.tiers ?? (['rush', 'mixed', 'survival'].includes(rules.mode) && rules.difficulty === 'mixed' ? ramp(count) : [])
+  const tiers = input.tiers ?? (rules.difficulty === 'mixed' ? ramp(count) : [])
 
   const take = (q: LiveQuestion, plain = false): Card => {
     picked.add(q.id)
