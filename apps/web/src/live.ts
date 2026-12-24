@@ -6,7 +6,7 @@ import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room 
 import { isPlayMode, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
 
-export type User = { name: string; sound: boolean; games: number; best: number } & Setup
+export type User = { avatarId:string; name: string; sound: boolean; games: number; best: number } & Setup
 const load = <T,>(key: string, fallback: T): T => { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') } } catch { return fallback } }
 const keep = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* private mode: play on without saving */ } }
 const remember = (code: string | null) => { try { if (code) sessionStorage.setItem('aniqRoom', code); else sessionStorage.removeItem('aniqRoom') } catch { /* ignore */ } }
@@ -19,7 +19,7 @@ const texts: Record<string, string> = {
 export const client = createAniqClient(location.origin)
 type State = { user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
 let state: State = {
-  user: load<User>('aniq1', { name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece' }),
+  user: load<User>('aniq1', { avatarId:'lg-0-0-0-0', name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece' }),
   room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
 }
 if (!isPlayMode(state.user.mode)) state.user.mode = 'rush'
@@ -37,7 +37,7 @@ const act = async (run: () => Promise<unknown>) => {
   try { await run() } catch (e) { patch({ error: explain(e) }) } finally { patch({ busy: false }) }
 }
 export const send = (c: Command) => client.send(c)
-const enter = async () => { await client.guest(state.user.name, 'you'); await client.connect() }
+const enter = async () => { await client.guest(state.user.name, state.user.avatarId); await client.connect() }
 
 let startedFor = -1, reviewed = ''
 client.onStatus(status => patch({ status }))
@@ -62,7 +62,7 @@ client.subscribe(m => {
 export const save = (p: Partial<User>) => {
   const user = { ...state.user, ...p }
   patch({ user }); keep('aniq1', user)
-  if (p.name && client.status === 'online') client.guest(user.name, 'you').catch(() => {})
+  if (p.name && client.status === 'online') client.guest(user.name, user.avatarId).catch(() => {})
 }
 export const createRoom = (hints: boolean) => act(async () => { await enter(); await send({ type: 'create', rules: rulesFor(state.user, hints) }) })
 export const joinRoom = (code: string) => act(async () => { await enter(); await send({ type: 'join', code: code.trim().toUpperCase() }) })

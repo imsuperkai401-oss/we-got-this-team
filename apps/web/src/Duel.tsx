@@ -1,3 +1,4 @@
+import {Portrait,Title} from './Identity.tsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import { AniqError } from '../../../packages/client/index.ts'
@@ -73,7 +74,7 @@ export function Duel({ room }: { room: Room }) {
   const label = { correct: 'Correct', miss: 'Missed', pass: 'Passed', timeout: 'Time up', skip: 'Skipped', forfeit: 'Left' }
   const watching = me.eliminated
   return <section className="game"><div className="row"><small>{q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : modeName(room.rules.mode)}　/　{String(q.number).padStart(2, '0')}{room.rules.mode === 'speedrun' ? '' : ` of ${String(Math.max(q.number, room.rules.count)).padStart(2, '0')}`}</small><button aria-label="Leave match" className="circle" onClick={() => { if (confirm('Leave this match? Your rival wins.')) void leave() }}><X size={18} /></button></div>
-    <div className="glass scores"><img className="avatar" src="/you.webp" alt="" /><div className="ice">{me.name}<b>{me.score}</b><Lives n={me.lives} /></div><small>VS</small><div className="gold">{!rival.connected ? 'Reconnecting…' : rival.locked && !reveal ? '✓ Locked' : rival.name}<b>{rival.score}</b><Lives n={rival.lives} /></div><img className="avatar" src={rival.id.startsWith('bot:') ? '/bot.webp' : '/ren.webp'} alt="" /></div>
+    <div className="glass scores"><Portrait id={me.avatarId}/><div className="ice">{me.name}<Title id={me.avatarId}/><b>{me.score}</b><Lives n={me.lives} /></div><small>VS</small><div className="gold">{!rival.connected ? 'Reconnecting…' : rival.locked && !reveal ? '✓ Locked' : rival.name}<Title id={rival.avatarId}/><b>{rival.score}</b><Lives n={rival.lives} /></div><Portrait id={rival.avatarId} bot={rival.id.startsWith('bot:')} legacy/></div>
     <h1>{reveal ? reveal.answer : q.prompt}</h1>
     <Picture key={q.instanceId} question={q} stage={stage} elapsed={Math.max(0, ms)} open={ms >= 0 || !!reveal} reveal={!!reveal} onReady={ready} onFault={fault} />
     {reveal ? <><p className="row"><b className="ice">{mine ? `${label[mine.result]} +${mine.delta}` : 'No points'}</b><Credit room={room} /><b className="gold">{rival.name} +{theirs?.delta ?? 0}</b></p>

@@ -48,3 +48,26 @@ button:disabled{opacity:.5;cursor:default}
 @media(max-width:370px){.mode-icon{flex-basis:34px;height:34px}.item.mode{gap:8px;padding-inline:5px}.segments button{font-size:11px}}
 @media(max-width:760px){body:has(.item.mode) nav{display:none}main:has(.item.mode){padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
 .pick{display:flex;align-items:center;gap:12px;padding-block:6px!important}.pick .over{margin:0!important}.pick select{flex:1;min-width:0;background:transparent;border:0;color:white;font:inherit;font-size:16px;padding:9px 0;text-align:right;text-align-last:right}.pick option{color:#0a192a}
+
+/* Lunar Glass • player identity */
+.portrait{display:inline-flex;position:relative;flex:0 0 auto;width:40px;aspect-ratio:1;border-radius:50%;padding:2px;background:var(--hue);box-shadow:0 0 11px color-mix(in srgb,var(--hue) 34%,transparent)}
+.portrait img{width:100%;border-radius:50%;object-fit:cover}
+.ring1{padding:4px;background:repeating-conic-gradient(var(--hue) 0 46deg,#0a1732 46deg 60deg)}
+.ring2{outline:1px solid var(--hue);outline-offset:3px}
+.alias{display:block;font-size:11px;letter-spacing:.02em;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:3px 0}
+.identity{display:grid;gap:14px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+.player-card{display:flex;gap:20px;align-items:center;min-height:120px;padding:18px;border-radius:18px;border:var(--line);background:linear-gradient(90deg,#0511294a,#061531d6),url('/moon.webp') center 46%/cover}
+.player-card .portrait{width:74px}.player-card strong{font-size:22px;overflow-wrap:anywhere}.player-card .alias{font-size:14px}.player-card>div{min-width:0}
+.identity fieldset{border:0;padding:0;margin:0;min-width:0;display:flex;gap:6px}
+.identity label,.identity legend{font-size:13px;color:#c1d9ec;font-weight:bold}
+.identity legend{margin-bottom:6px}
+.identity fieldset button{min-width:0;flex:1;min-height:42px;background:#081831;border:var(--line);border-radius:12px;padding:3px}
+.identity fieldset button[aria-pressed=true]{border-color:var(--ice);background:#305777;color:white}
+.identity fieldset img{width:100%;aspect-ratio:1;border-radius:9px}
+.identity fieldset span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#061630}
+.identity input,.identity select{width:100%;border-radius:12px;color:white;background:#0b223f;border:var(--line);padding:11px;margin-top:6px!important;font-size:16px;font-weight:400}
+.identity .primary{margin:0;min-height:50px;font-size:19px}
+.seat{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere;min-width:0}.seat>div{min-width:0}
+.scores div{white-space:nowrap}.scores .avatar{flex-shrink:0}
+@media(max-width:410px){.scores{padding-inline:8px;gap:6px}.portrait{width:34px}.scores .alias{font-size:10px}.scores div{font-size:14px}.player-card{padding:14px;gap:12px}.player-card .portrait{width:56px}.player-card strong{font-size:18px}.identity fieldset{gap:3px}}
+.identity button.primary{width:100%;font-size:18px}.player-card{background:linear-gradient(90deg,#06153177,#061531ec 42%,#06153133),url(/moon.webp) center 53%/cover}.identity fieldset button[aria-pressed=true]{outline:2px solid #a1f5ff;outline-offset:1px}

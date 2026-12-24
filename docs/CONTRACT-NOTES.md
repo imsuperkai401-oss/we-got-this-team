@@ -83,3 +83,7 @@ With `ANIQ_PASSWORD` set, every page, picture, API call and socket needs a cooki
 - Revenge treats readying up in a lobby that shows `mode: 'revenge'` as consent.
 - Filtering by a show also reveals its title, so title solves in such matches earn no collection progress.
 - Silhouette is supported by the pack format but needs reviewed masks.
+
+## Player identity
+
+The existing `avatarId` field carries the player's look as `lg-<portrait>-<accent>-<title>-<frame>` (for example `lg-4-4-2-1`; lists are in `apps/web/src/Identity.tsx`). The server stores and relays it without interpreting it, and the app draws a default for anything it does not recognise. No contract change. The look is saved per browser.

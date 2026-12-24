@@ -25,7 +25,7 @@
     "export": "node tests/tools/export.ts",
     "build": "esbuild apps/web/src/main.tsx --bundle --minify --jsx=automatic --target=es2022 --define:process.env.NODE_ENV='\"production\"' --outfile=apps/web/public/app.js",
     "preview": "npm run build && npm run content:friends && ANIQ_DRAFTS=1 ANIQ_DB=data/preview.sqlite node apps/server/src/main.ts",
-    "test:app": "npm run build && node content/tools/fixtures.ts && node tests/browser/app.ts && node tests/browser/modes.ts",
+    "test:app": "npm run build && node content/tools/fixtures.ts && node tests/browser/app.ts && node tests/browser/identity.ts && node tests/browser/modes.ts",
     "content:sets": "node content/tools/sets.ts",
     "content:fetch": "node content/tools/fetch.ts",
     "content:friends": "npm run content:fetch -- content/packs/anime-wide && npm run content:fetch -- content/packs/anime-cast && npm run content:ingest -- content/packs/anime-wide && npm run content:ingest -- content/packs/anime-cast"

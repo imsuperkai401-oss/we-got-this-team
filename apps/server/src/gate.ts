@@ -1,4 +1,5 @@
 // The shared password for a private game. One password for everyone; a cookie remembers each device.
+import { gateArt } from './gateArt.ts'
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
 
@@ -17,7 +18,28 @@ export const createGate = (password: string, secure: boolean) => {
     cookie: `${name}=${pass}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${secure ? '; Secure' : ''}`
   }
 }
-export const gatePage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>AniQ</title>
-<style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#040d1d;color:#fff;font:16px Arial,sans-serif}form{width:min(86vw,340px);padding:26px;border:1px solid #a9e2ff40;border-radius:18px;background:#081d33}h1{margin:0 0 6px;font-style:italic;letter-spacing:-.06em}p{color:#c2d7ea}input,button{box-sizing:border-box;width:100%;padding:15px;border-radius:14px;font:inherit}input{background:#0b223f;color:#fff;border:1px solid #a9e2ff40}button{margin-top:12px;border:0;background:#6bd6fd;color:#031933;font-weight:bold}#e{color:#ff8f8f;min-height:1.2em}</style></head>
-<body><form><h1>AniQ</h1><p>This is a private game. Enter the password your friend gave you.</p><input name="password" type="password" aria-label="Password" autocomplete="current-password" required autofocus><p id="e" role="alert"></p><button>Enter</button></form>
-<script>document.forms[0].onsubmit=async e=>{e.preventDefault();const m=document.getElementById('e');m.textContent='';try{const r=await fetch('/api/v1/enter',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:e.target.password.value})});if(r.ok)location.reload();else m.textContent=r.status===429?'Too many tries. Wait a minute.':'That password is not right.'}catch{m.textContent='Could not reach the server.'}}</script></body></html>`
+export const gatePage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>AniQ · Private game</title>
+<style>
+*{box-sizing:border-box}body{--art:url(data:image/webp;base64,${gateArt});margin:0;background:#040d1d;color:white;font:16px Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:24px}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,transparent,#041022a8),var(--art) 34% center/cover;z-index:-1}
+main{margin-left:46vw;width:min(395px,calc(100vw - 48px));text-align:center}
+h1{display:flex;align-items:center;justify-content:center;margin:0;font-size:86px;font-weight:1000;letter-spacing:-.075em;font-style:italic}
+.tag{font-weight:bold;margin:2px 0 24px;font-size:18px;text-shadow:0 2px 8px #000}
+form{background:linear-gradient(135deg,#173657db,#061327ed);backdrop-filter:blur(20px);border:1px solid #acf4ff50;border-radius:24px;padding:24px;text-align:left;box-shadow:0 16px 45px #00132870}
+h2{margin:0 0 20px;font-size:24px;letter-spacing:-.04em}label{font-size:14px;color:#d6e9ff}div{position:relative;margin-top:8px}
+input,button{font:inherit;border-radius:13px;padding:15px;width:100%;border:1px solid #a9e2ff66}input{color:white;background:#06152a;padding-right:70px}button{cursor:pointer;font-weight:bold;color:#031933;background:linear-gradient(#d0fbff,#6bd6fd)}div button{position:absolute;right:0;width:auto;background:none;border:none;color:#9af0ff;font-size:14px}#e{color:#ffb090;font-size:14px;margin:12px 0}#e:empty{height:0;margin:18px 0}button:disabled{opacity:.65}
+@media(max-width:780px){body{align-items:end;padding:24px 20px max(30px,8dvh)}body:before{background:linear-gradient(transparent 24%,#040d1d 65%),var(--art) 9% top/auto 62% no-repeat}main{margin:28dvh 0 0}h1{font-size:70px}h1 svg{width:72px;height:72px}form{padding:20px}.tag{font-size:16px;margin-bottom:20px}}
+</style></head>
+<body><main><h1 aria-label="AniQ">Ani<svg width="90" height="90" viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="48" cy="48" r="36" stroke="#a1f5ff" stroke-width="13" stroke-dasharray="192 45"/><path stroke="#a1f5ff" stroke-width="13" d="M60 65 87 92"/><path d="M25 48Q48 21 71 48Q48 75 25 48" fill="#ffd3ae"/><circle cx="48" cy="48" r="9" fill="#0a192a"/><circle cx="51" cy="45" r="3" fill="white"/><path stroke="#ffcbab" stroke-width="13" stroke-dasharray="7 3" d="M71 20Q87 32 84 48"/></svg></h1><p class="tag">Every frame counts.</p>
+<form><h2>Join a private game</h2><label for="pw">Game password</label><div><input id="pw" name="password" type="password" aria-label="Password" autocomplete="current-password" required><button type="button" id="toggle">Show</button></div><p id="e" role="alert"></p><button type="submit">Enter game →</button></form></main>
+<script>
+const pw=document.getElementById('pw'),toggle=document.getElementById('toggle'),submit=document.querySelector('button[type=submit]')
+toggle.onclick=()=>{pw.type=pw.type==='password'?'text':'password';toggle.textContent=pw.type==='password'?'Show':'Hide'}
+document.forms[0].onsubmit=async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;submit.textContent='Joining…'
+const m=document.getElementById('e');m.textContent=''
+try{const r=await fetch('/api/v1/enter',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pw.value})})
+if(r.ok){location.reload();return}
+m.textContent=r.status===429?'Too many tries. Wait a minute.':r.status===403?'Incorrect game password. Try again.':'Could not join. Try again.'}
+catch{m.textContent='Could not reach the server.'}
+submit.disabled=false;submit.textContent='Enter game →'}
+</script></body></html>`
