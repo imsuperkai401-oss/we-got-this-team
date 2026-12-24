@@ -6,7 +6,7 @@ import { ArrowRight, BookOpen, Bot, ChartNoAxesColumn, Check, ChevronRight, Imag
 import type { Room } from '../../../packages/contracts/index.ts'
 import { Duel } from './Duel.tsx'
 import { boot, clearError, client, createRoom, invite, joinRoom, leave, loadCollection, playBot, quickMatch, rematch, save, setReady, useLive } from './live.ts'
-import { difficulties, modeInfo, modeName, modes } from './modes.ts'
+import { difficulties, focusReady, modeInfo, modeName, modes, pictures } from './modes.ts'
 import type { PlayMode } from './modes.ts'
 import { ping } from './sound.ts'
 
@@ -24,7 +24,10 @@ function App() {
   const on = !!room?.question, active = !!room || queue !== 'idle', home = !active && page === 'Play'
   const empty = !!content && !content.playable.questions && !content.fixtures && !content.drafts
   const close = <button aria-label="Home" className="circle" onClick={() => go('Play')}><X size={18} /></button>
-  const chooser = <button className="glass level" onClick={() => { from(page); go('Game modes') }}><ModeIcon mode={user.mode} /><span><small className="over">Game mode</small>{modes[user.mode].name}{modeInfo(user.mode).fixed || user.difficulty === 'mixed' ? '' : ` · ${user.difficulty}`}</span><ChevronRight className="end" /></button>
+  const series = (content?.series ?? []).filter(s => s.focusQuestions >= focusReady).sort((a, b) => a.label < b.label ? -1 : 1)
+  const offered = (Object.keys(modes) as PlayMode[]).filter(m => m !== 'focus' || series.length)
+  const chooser = <><button className="glass level" onClick={() => { from(page); go('Game modes') }}><ModeIcon mode={user.mode} /><span><small className="over">Game mode</small>{modes[user.mode].name}{modeInfo(user.mode).fixed || user.difficulty === 'mixed' ? '' : ` · ${user.difficulty}`}{modeInfo(user.mode).pictures && user.pictures !== 'all' ? ` · ${user.pictures}` : ''}</span><ChevronRight className="end" /></button>
+    {user.mode === 'focus' && <label className="glass level pick"><small className="over">Show</small><select aria-label="Show" value={user.series} onChange={e => save({ series: e.target.value })}>{series.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>}</>
   return <div className={(active ? 'playing ' : '') + (compact && on ? 'compact' : '')} style={compact && on ? { top: visualViewport?.offsetTop } : undefined}>
     <div className={'scene ' + (!home ? 'dim' : '')}>{stars}</div>
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting…'}</div>}
@@ -45,10 +48,11 @@ function App() {
           {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
         {page === 'Game modes' && <><p>{modeInfo(user.mode).fixed ? `${modes[user.mode].name} sets its own difficulty.` : 'Choose a difficulty, then a mode.'}</p>
           {!modeInfo(user.mode).fixed && <div className="segments" role="group" aria-label="Difficulty">{difficulties.map(d => <button key={d} aria-pressed={user.difficulty === d} onClick={() => save({ difficulty: d })}>{d}</button>)}</div>}
-          {(Object.keys(modes) as PlayMode[]).map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
+          {modeInfo(user.mode).pictures && <div className="segments" role="group" aria-label="Pictures">{pictures.map(p => <button key={p} aria-pressed={user.pictures === p} onClick={() => save({ pictures: p })}>{p === 'all' ? 'Everything' : p}</button>)}</div>}
+          {offered.map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
         {page === 'Profile' && <><p>Your player name</p><form onSubmit={e => { e.preventDefault(); save({ name: String(new FormData(e.currentTarget).get('player')).trim().slice(0, 12) || user.name }); go('Play') }}><input name="player" aria-label="Player name" defaultValue={user.name} maxLength={12} /><button className="primary" aria-label="Save"><Check /></button></form></>}
         {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button></>}
-        {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}</>}
+        {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}{!!collection?.characters.length && <><h2>Characters · {collection.characters.length}</h2>{collection.characters.map(c => <div className="item" key={c.id}>{c.label}</div>)}</>}</>}
         {page === 'Stats' && <>{([['Matches', user.games], ['Personal best', user.best], ['Shows solved', collection?.cards.length ?? 0]] as const).map(([k, v]) => <div key={k} className="row item">{k}<b className="ice">{v}</b></div>)}</>}
       </section>}</main></div>
 }

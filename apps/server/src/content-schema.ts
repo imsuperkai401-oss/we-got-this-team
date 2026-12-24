@@ -69,10 +69,11 @@ export const presentationAssets = (p: Presentation): string[] => [...new Set(p.s
 const inUnit = (r: readonly number[]) => r.length === 4 && r.every(Number.isFinite) &&
   r[0]! >= 0 && r[1]! >= 0 && r[2]! > 0 && r[3]! > 0 && r[0]! + r[2]! <= 1.0001 && r[1]! + r[3]! <= 1.0001
 export const hamming = (a: string, b: string): number => {
-  let x = BigInt('0x' + a) ^ BigInt('0x' + b), n = 0
-  while (x) { n += Number(x & 1n); x >>= 1n }
-  return n
+  return bits(half(a, 0), half(a, 8), half(b, 0), half(b, 8))
 }
+const half = (h: string, at: number) => parseInt(h.slice(at, at + 8), 16) | 0
+const ones = (x: number) => { x -= x >>> 1 & 0x55555555; x = (x & 0x33333333) + (x >>> 2 & 0x33333333); return Math.imul(x + (x >>> 4) & 0x0f0f0f0f, 0x01010101) >>> 24 }
+const bits = (a1: number, a2: number, b1: number, b2: number) => ones(a1 ^ b1) + ones(a2 ^ b2)
 
 /** Checks every pack together, because duplicates matter across the whole catalogue. */
 export const validatePacks = (packs: (PackSource | Pack)[], anime: Anime[], named: Partial<Record<SearchKind, Named[]>>): Issue[] => {
@@ -95,11 +96,15 @@ export const validatePacks = (packs: (PackSource | Pack)[], anime: Anime[], name
     if (!pack.fixture && 'bytes' in a && a.bytes > 180_000) warn(a.id, `${Math.round(a.bytes / 1000)} KB exceeds the 180 KB phone target`)
   }
   const built = [...assets.values()].filter((a): a is BuiltAsset => 'dhash' in a)
+  // Every pair is compared, so the hashes are parsed once.
+  const high = Int32Array.from(built, a => half(a.dhash, 0)), low = Int32Array.from(built, a => half(a.dhash, 8))
   for (let i = 0; i < built.length; i++) for (let j = i + 1; j < built.length; j++) {
     const a = built[i]!, b = built[j]!
+    const near = bits(high[i]!, low[i]!, high[j]!, low[j]!) <= 5
+    if (!near && a.hash !== b.hash) continue
     const same = (a.family ?? a.frameId) === (b.family ?? b.frameId)
     if (a.hash === b.hash && a.frameId !== b.frameId) error(b.id, `Identical image to ${a.id} under another frame ID`)
-    else if (!same && hamming(a.dhash, b.dhash) <= 5) warn(b.id, `Possible near-duplicate of ${a.id}; give them one family`)
+    else if (!same && near) warn(b.id, `Possible near-duplicate of ${a.id}; give them one family`)
   }
 
   for (const pack of packs) for (const q of pack.questions) {

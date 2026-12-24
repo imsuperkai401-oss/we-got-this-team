@@ -53,7 +53,7 @@ for (const [i, a] of shows.entries()) {
     add('food', a.id, [still(image(a.id))]); add('details', a.id, [still(image(a.id))]); add('eyes', a.id, [still(image(a.id))])
   }
 }
-for (const c of named.character ?? []) for (let k = 0; k < (c.animeId === 'attack-on-titan' ? 3 : 1); k++) {
+for (const c of (named.character ?? []).slice(0, 24)) for (let k = 0; k < (c.animeId === 'attack-on-titan' ? 3 : 1); k++) {
   const s = image(c.animeId); assets.at(-1)!.subjectId = c.id
   add('cast', c.animeId, [still(s), staged('zoom', s)], { target: 'character', acceptedIds: [c.id], subjectId: c.id, answer: c.label })
 }

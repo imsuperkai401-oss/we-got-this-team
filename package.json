@@ -28,7 +28,7 @@
     "test:app": "npm run build && node content/tools/fixtures.ts && node tests/browser/app.ts && node tests/browser/modes.ts",
     "content:sets": "node content/tools/sets.ts",
     "content:fetch": "node content/tools/fetch.ts",
-    "content:friends": "npm run content:fetch -- content/packs/anime-wide && npm run content:ingest -- content/packs/anime-wide"
+    "content:friends": "npm run content:fetch -- content/packs/anime-wide && npm run content:fetch -- content/packs/anime-cast && npm run content:ingest -- content/packs/anime-wide && npm run content:ingest -- content/packs/anime-cast"
   },
   "dependencies": {
     "sharp": "^0.35.6",

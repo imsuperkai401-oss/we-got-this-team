@@ -2,11 +2,11 @@
 import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
 import { duel } from '../../../packages/contracts/index.ts'
-import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room, Rules } from '../../../packages/contracts/index.ts'
+import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room } from '../../../packages/contracts/index.ts'
 import { isPlayMode, rulesFor } from './modes.ts'
-import type { PlayMode } from './modes.ts'
+import type { Setup } from './modes.ts'
 
-export type User = { name: string; sound: boolean; games: number; best: number; mode: PlayMode; difficulty: Rules['difficulty'] }
+export type User = { name: string; sound: boolean; games: number; best: number } & Setup
 const load = <T,>(key: string, fallback: T): T => { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') } } catch { return fallback } }
 const keep = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* private mode: play on without saving */ } }
 const remember = (code: string | null) => { try { if (code) sessionStorage.setItem('aniqRoom', code); else sessionStorage.removeItem('aniqRoom') } catch { /* ignore */ } }
@@ -19,7 +19,7 @@ const texts: Record<string, string> = {
 export const client = createAniqClient(location.origin)
 type State = { user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
 let state: State = {
-  user: load<User>('aniq1', { name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed' }),
+  user: load<User>('aniq1', { name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece' }),
   room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
 }
 if (!isPlayMode(state.user.mode)) state.user.mode = 'rush'
@@ -64,7 +64,7 @@ export const save = (p: Partial<User>) => {
   patch({ user }); keep('aniq1', user)
   if (p.name && client.status === 'online') client.guest(user.name, 'you').catch(() => {})
 }
-export const createRoom = (hints: boolean) => act(async () => { await enter(); await send({ type: 'create', rules: rulesFor(state.user.mode, state.user.difficulty, hints) }) })
+export const createRoom = (hints: boolean) => act(async () => { await enter(); await send({ type: 'create', rules: rulesFor(state.user, hints) }) })
 export const joinRoom = (code: string) => act(async () => { await enter(); await send({ type: 'join', code: code.trim().toUpperCase() }) })
 export const setReady = (ready: boolean) => act(async () => {
   try { await send({ type: 'ready', ready, revision: state.room!.revision }) } catch (e) {
@@ -91,7 +91,7 @@ export type BotLevel = 'easy' | 'normal' | 'hard'
 export const playBot = (level: BotLevel) => act(async () => {
   if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
   await enter()
-  await client.post<QueueStatus>('/api/v1/practice', { level, rules: rulesFor(state.user.mode, state.user.difficulty) })
+  await client.post<QueueStatus>('/api/v1/practice', { level, rules: rulesFor(state.user) })
   await readyUp()
 })
 export const quickMatch = () => act(async () => {

@@ -63,7 +63,7 @@ New screens (lobby, search for a rival, wager) reuse the existing panel styles a
 
 ## Mode menu
 
-The app offers 13 of the 14 modes (`apps/web/src/modes.ts` holds the exact rules). Series Focus is hidden because it needs character, place or object questions, and there are none. The picture sets for Guess the Show, Anime DNA and Connecting Images are assembled automatically by `npm run content:sets`; the sets themselves have not been reviewed. `ContentStats.draftPictures` is new and additive.
+The app offers all 14 modes (`apps/web/src/modes.ts` holds the exact rules). Series Focus asks for characters and lists shows with at least eight. Visual Rush, Memory Flash, Survival, Speedrun and Mastery Clash can use shows, characters or both, through `rules.categories`. The picture sets for Guess the Show, Anime DNA and Connecting Images are assembled automatically by `npm run content:sets`; the sets themselves have not been reviewed. `ContentStats.draftPictures` is new and additive.
 
 ## Private games
 

@@ -15,7 +15,7 @@ if (content.current.questions.length < 100) { console.log('SKIPPED: run npm run 
 const timing = { ...defaultTiming, leadMs: 500, revealMs: 500, questionMs: 6000, speedrunMs: 9000 }
 const app = await startServer({ host: '127.0.0.1', port: 0, database: ':memory:', production: false, password: null, fixtures: false, drafts: true, origins: [], trustProxy: false, maxRooms: 20, webRoot: resolve('apps/web/public'), timing }, content)
 const browser = await playwright.chromium.launch()
-const answers = new Map([...content.current.assets.values()].map(a => [a.hash, content.current.anime.get(a.animeId)!.label]))
+const answers = new Map(content.current.questions.flatMap(q => q.presentations.flatMap(p => p.stages.flatMap(s => s.assetIds.map(a => [content.current.assets.get(a)!.hash, { text: q.answer, detail: content.current.catalogues[q.target]!.entries.find(e => e.id === q.acceptedIds[0])!.detail ?? '' }] as const)))))
 
 /** `solve` decides which questions are answered; the rest are passed. */
 const run = async (list: [PlayMode, (n: number) => boolean][]) => {
@@ -26,6 +26,7 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
     await page.getByRole('button', { name: /^Game mode/ }).click()
     if (mode === 'rush') await page.screenshot({ path: `${shots}/modes.png`, fullPage: true })
     await page.locator('.mode', { has: page.getByText(modes[mode].name, { exact: true }) }).click(); await page.getByText(modes[mode].name).first().waitFor()
+    if (mode === 'focus') { await page.getByRole('combobox', { name: 'Show' }).selectOption('attack-on-titan'); await page.screenshot({ path: `${shots}/focus-pick.png` }) }
     await page.getByRole('button', { name: /^Easy/ }).click()
     let n = 0, last = '', boss = false
     for (;;) {
@@ -41,9 +42,11 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
       if (++n === (mode === 'survival' ? 3 : 1)) { await page.waitForTimeout(250); await page.screenshot({ path: `${shots}/mode-${mode}.png` }) }
       if (solve(n)) {
         const hash = /([0-9a-f]{32})/.exec((await page.locator('.shot img').first().getAttribute('src'))!)![1]!
-        await page.getByRole('combobox').fill(answers.get(hash)!); await page.getByRole('combobox').press('Enter')
+        const { text, detail } = answers.get(hash)!; await page.getByRole('combobox', { name: /^Name/ }).fill(text)
+        await page.getByRole('option').filter({ hasText: text }).filter({ hasText: detail }).first().click()
       } else await page.getByRole('button', { name: 'Pass' }).click()
     }
+    if (mode === 'focus') assert.equal(n, 8)
     const title = await page.locator('.result h1').textContent(); assert.notEqual(title, 'No contest')
     if (mode === 'survival') await page.screenshot({ path: `${shots}/mode-survival-result.png` })
     if (mode === 'mixed') assert.ok(boss, 'the wager screen appeared')
@@ -57,7 +60,7 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
 }
 const all = () => true, none = () => false, some = (n: number) => n % 3 !== 0
 const plan: [PlayMode, (n: number) => boolean][][] = [
-  [['rush', none], ['connect', none], ['revenge', all]], [['show', some], ['dna', some], ['adaptive', all]], [['memory', some], ['survival', none], ['speedrun', all]], [['tower', all], ['mastery', all]], [['mixed', all], ['daily', some]]
+  [['rush', none], ['connect', none], ['revenge', all]], [['show', some], ['dna', some], ['adaptive', all]], [['memory', some], ['survival', none], ['speedrun', all]], [['tower', all], ['mastery', all]], [['mixed', all], ['daily', some]], [['focus', some]]
 ]
 assert.equal(new Set(plan.flat().map(p => p[0])).size, Object.keys(modes).length, 'every mode in the menu is played')
 const results = await Promise.allSettled(plan.map(run))

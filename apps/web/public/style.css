@@ -47,3 +47,4 @@ button:disabled{opacity:.5;cursor:default}
 .bot-intro p{margin:0;font-size:15px}
 @media(max-width:370px){.mode-icon{flex-basis:34px;height:34px}.item.mode{gap:8px;padding-inline:5px}.segments button{font-size:11px}}
 @media(max-width:760px){body:has(.item.mode) nav{display:none}main:has(.item.mode){padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+.pick{display:flex;align-items:center;gap:12px;padding-block:6px!important}.pick .over{margin:0!important}.pick select{flex:1;min-width:0;background:transparent;border:0;color:white;font:inherit;font-size:16px;padding:9px 0;text-align:right;text-align-last:right}.pick option{color:#0a192a}
