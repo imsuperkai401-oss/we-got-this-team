@@ -1,0 +1,1247 @@
+{
+  "note": "Recorded from a real server using neutral test fixtures. For UI development only.",
+  "examples": {
+    "ack:ok": {
+      "type": "ack",
+      "serverAt": 1798088129979.6865,
+      "requestId": "5c4efd66-1401-428f-bf4f-89bd3c377b3a",
+      "status": "ok"
+    },
+    "lobby": {
+      "type": "snapshot",
+      "serverAt": 1798088129979.9739,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "lobby",
+        "revision": 3,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": true,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          }
+        ],
+        "matchId": null,
+        "question": null,
+        "startAt": null,
+        "endAt": null,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "preparing": {
+      "type": "snapshot",
+      "serverAt": 1798088129982.7214,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "preparing",
+        "revision": 5,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "465b13bf-f610-4e0d-88af-4da90ac0c85d",
+          "number": 1,
+          "boss": false,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "places",
+          "tier": "medium",
+          "base": 200,
+          "speedCap": 30,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "8d16278c29da48c4",
+              "url": "/assets/8d16278c29da48c4194b93c6516a3b84.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "8d16278c29da48c4194b93c6516a3b84"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.3,
+                0.3,
+                0.35,
+                0.35
+              ],
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.15,
+                0.15,
+                0.65,
+                0.65
+              ],
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": null,
+        "endAt": null,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "scheduled": {
+      "type": "snapshot",
+      "serverAt": 1798088129990.9749,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "scheduled",
+        "revision": 6,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "465b13bf-f610-4e0d-88af-4da90ac0c85d",
+          "number": 1,
+          "boss": false,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "places",
+          "tier": "medium",
+          "base": 200,
+          "speedCap": 30,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "8d16278c29da48c4",
+              "url": "/assets/8d16278c29da48c4194b93c6516a3b84.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "8d16278c29da48c4194b93c6516a3b84"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.3,
+                0.3,
+                0.35,
+                0.35
+              ],
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.15,
+                0.15,
+                0.65,
+                0.65
+              ],
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088130202,
+        "endAt": 1798088150202,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "active": {
+      "type": "snapshot",
+      "serverAt": 1798088130202.2263,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "active",
+        "revision": 7,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 0,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "465b13bf-f610-4e0d-88af-4da90ac0c85d",
+          "number": 1,
+          "boss": false,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "places",
+          "tier": "medium",
+          "base": 200,
+          "speedCap": 30,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "8d16278c29da48c4",
+              "url": "/assets/8d16278c29da48c4194b93c6516a3b84.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "8d16278c29da48c4194b93c6516a3b84"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.3,
+                0.3,
+                0.35,
+                0.35
+              ],
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.15,
+                0.15,
+                0.65,
+                0.65
+              ],
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088130202,
+        "endAt": 1798088150202,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "ack:retry": {
+      "type": "ack",
+      "serverAt": 1798088130210.7954,
+      "requestId": "5d07d654-6b79-4b58-9b7c-20f66fd8be4f",
+      "status": "retry"
+    },
+    "ack:locked": {
+      "type": "ack",
+      "serverAt": 1798088130212.979,
+      "requestId": "9194f5d9-6662-4e09-9993-87800f870592",
+      "status": "locked"
+    },
+    "reveal": {
+      "type": "snapshot",
+      "serverAt": 1798088130214.8289,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "reveal",
+        "revision": 9,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": true,
+            "score": 230,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": true,
+            "score": 230,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "465b13bf-f610-4e0d-88af-4da90ac0c85d",
+          "number": 1,
+          "boss": false,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "places",
+          "tier": "medium",
+          "base": 200,
+          "speedCap": 30,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "8d16278c29da48c4",
+              "url": "/assets/8d16278c29da48c4194b93c6516a3b84.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "8d16278c29da48c4194b93c6516a3b84"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.3,
+                0.3,
+                0.35,
+                0.35
+              ],
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.15,
+                0.15,
+                0.65,
+                0.65
+              ],
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "8d16278c29da48c4"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088130202,
+        "endAt": 1798088150202,
+        "reveal": {
+          "instanceId": "465b13bf-f610-4e0d-88af-4da90ac0c85d",
+          "answer": "Attack on Titan",
+          "explanation": "Neutral test fixture. Not real artwork.",
+          "credits": [
+            {
+              "assetId": "8d16278c29da48c4",
+              "source": "Generated by content/tools/fixtures.ts",
+              "credit": "AniQ neutral test fixture"
+            }
+          ],
+          "outcomes": [
+            {
+              "playerId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+              "elapsedMs": 11,
+              "stage": 0,
+              "baseAward": 200,
+              "speedAward": 30,
+              "stakeDelta": 0,
+              "delta": 230,
+              "result": "correct",
+              "total": 230
+            },
+            {
+              "playerId": "98ec9726-be93-42fd-a966-505084e0b032",
+              "elapsedMs": 12,
+              "stage": 0,
+              "baseAward": 200,
+              "speedAward": 30,
+              "stakeDelta": 0,
+              "delta": 230,
+              "result": "correct",
+              "total": 230
+            }
+          ]
+        },
+        "winnerIds": []
+      }
+    },
+    "wager": {
+      "type": "snapshot",
+      "serverAt": 1798088131035.1562,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "wager",
+        "revision": 15,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 230,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 345,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": null,
+        "startAt": null,
+        "endAt": null,
+        "wagerDeadline": 1798088143034.968,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "boss:preparing": {
+      "type": "snapshot",
+      "serverAt": 1798088131036.9094,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "preparing",
+        "revision": 17,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 230,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 345,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "8e51bbe7-72db-4ddf-bc2a-db9801a1a648",
+          "number": 3,
+          "boss": true,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "show",
+          "tier": "hard",
+          "base": 350,
+          "speedCap": 50,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "b18cdd5d8f88f24d",
+              "url": "/assets/b18cdd5d8f88f24d255e1fcdd18405a8.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "b18cdd5d8f88f24d255e1fcdd18405a8"
+            },
+            {
+              "id": "98583abbcd0210e2",
+              "url": "/assets/98583abbcd0210e2a618af22654a763c.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "98583abbcd0210e2a618af22654a763c"
+            },
+            {
+              "id": "1cd8eacc9801dc94",
+              "url": "/assets/1cd8eacc9801dc94dc96354409802084.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "1cd8eacc9801dc94dc96354409802084"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "b18cdd5d8f88f24d"
+              ],
+              "effect": "still",
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "98583abbcd0210e2"
+              ],
+              "effect": "still",
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "1cd8eacc9801dc94"
+              ],
+              "effect": "still",
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": null,
+        "endAt": null,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "boss:scheduled": {
+      "type": "snapshot",
+      "serverAt": 1798088131045.1897,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "scheduled",
+        "revision": 18,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 230,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 345,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "8e51bbe7-72db-4ddf-bc2a-db9801a1a648",
+          "number": 3,
+          "boss": true,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "show",
+          "tier": "hard",
+          "base": 350,
+          "speedCap": 50,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "b18cdd5d8f88f24d",
+              "url": "/assets/b18cdd5d8f88f24d255e1fcdd18405a8.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "b18cdd5d8f88f24d255e1fcdd18405a8"
+            },
+            {
+              "id": "98583abbcd0210e2",
+              "url": "/assets/98583abbcd0210e2a618af22654a763c.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "98583abbcd0210e2a618af22654a763c"
+            },
+            {
+              "id": "1cd8eacc9801dc94",
+              "url": "/assets/1cd8eacc9801dc94dc96354409802084.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "1cd8eacc9801dc94dc96354409802084"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "b18cdd5d8f88f24d"
+              ],
+              "effect": "still",
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "98583abbcd0210e2"
+              ],
+              "effect": "still",
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "1cd8eacc9801dc94"
+              ],
+              "effect": "still",
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088131256,
+        "endAt": 1798088151256,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "boss:active": {
+      "type": "snapshot",
+      "serverAt": 1798088131257.008,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "active",
+        "revision": 19,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 230,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 345,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "8e51bbe7-72db-4ddf-bc2a-db9801a1a648",
+          "number": 3,
+          "boss": true,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "show",
+          "tier": "hard",
+          "base": 350,
+          "speedCap": 50,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "b18cdd5d8f88f24d",
+              "url": "/assets/b18cdd5d8f88f24d255e1fcdd18405a8.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "b18cdd5d8f88f24d255e1fcdd18405a8"
+            },
+            {
+              "id": "98583abbcd0210e2",
+              "url": "/assets/98583abbcd0210e2a618af22654a763c.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "98583abbcd0210e2a618af22654a763c"
+            },
+            {
+              "id": "1cd8eacc9801dc94",
+              "url": "/assets/1cd8eacc9801dc94dc96354409802084.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "1cd8eacc9801dc94dc96354409802084"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "b18cdd5d8f88f24d"
+              ],
+              "effect": "still",
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "98583abbcd0210e2"
+              ],
+              "effect": "still",
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "1cd8eacc9801dc94"
+              ],
+              "effect": "still",
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088131256,
+        "endAt": 1798088151256,
+        "reveal": null,
+        "winnerIds": []
+      }
+    },
+    "boss:reveal": {
+      "type": "snapshot",
+      "serverAt": 1798088131258.9075,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "reveal",
+        "revision": 21,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": true,
+            "score": 630,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": true,
+            "score": 750,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": {
+          "instanceId": "8e51bbe7-72db-4ddf-bc2a-db9801a1a648",
+          "number": 3,
+          "boss": true,
+          "prompt": "TEST FIXTURE: Name the anime",
+          "category": "show",
+          "tier": "hard",
+          "base": 350,
+          "speedCap": 50,
+          "durationMs": 20000,
+          "input": {
+            "kind": "search",
+            "target": "anime",
+            "catalogueVersion": "2e4afe64ba4e3811"
+          },
+          "assets": [
+            {
+              "id": "b18cdd5d8f88f24d",
+              "url": "/assets/b18cdd5d8f88f24d255e1fcdd18405a8.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "b18cdd5d8f88f24d255e1fcdd18405a8"
+            },
+            {
+              "id": "98583abbcd0210e2",
+              "url": "/assets/98583abbcd0210e2a618af22654a763c.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "98583abbcd0210e2a618af22654a763c"
+            },
+            {
+              "id": "1cd8eacc9801dc94",
+              "url": "/assets/1cd8eacc9801dc94dc96354409802084.webp",
+              "width": 640,
+              "height": 360,
+              "hash": "1cd8eacc9801dc94dc96354409802084"
+            }
+          ],
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "b18cdd5d8f88f24d"
+              ],
+              "effect": "still",
+              "baseFactor": 1
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "98583abbcd0210e2"
+              ],
+              "effect": "still",
+              "baseFactor": 0.9
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "1cd8eacc9801dc94"
+              ],
+              "effect": "still",
+              "baseFactor": 0.75
+            }
+          ]
+        },
+        "startAt": 1798088131256,
+        "endAt": 1798088151256,
+        "reveal": {
+          "instanceId": "8e51bbe7-72db-4ddf-bc2a-db9801a1a648",
+          "answer": "Attack on Titan",
+          "explanation": "Neutral test fixture. Not real artwork.",
+          "credits": [
+            {
+              "assetId": "b18cdd5d8f88f24d",
+              "source": "Generated by content/tools/fixtures.ts",
+              "credit": "AniQ neutral test fixture"
+            },
+            {
+              "assetId": "98583abbcd0210e2",
+              "source": "Generated by content/tools/fixtures.ts",
+              "credit": "AniQ neutral test fixture"
+            },
+            {
+              "assetId": "1cd8eacc9801dc94",
+              "source": "Generated by content/tools/fixtures.ts",
+              "credit": "AniQ neutral test fixture"
+            }
+          ],
+          "outcomes": [
+            {
+              "playerId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+              "elapsedMs": 2,
+              "stage": 0,
+              "baseAward": 350,
+              "speedAward": 50,
+              "stakeDelta": 0,
+              "delta": 400,
+              "result": "correct",
+              "total": 630
+            },
+            {
+              "playerId": "98ec9726-be93-42fd-a966-505084e0b032",
+              "elapsedMs": 2,
+              "stage": 0,
+              "baseAward": 350,
+              "speedAward": 50,
+              "stakeDelta": 5,
+              "delta": 405,
+              "result": "correct",
+              "total": 750
+            }
+          ]
+        },
+        "winnerIds": []
+      }
+    },
+    "results": {
+      "type": "snapshot",
+      "serverAt": 1798088131559.7754,
+      "selfId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+      "room": {
+        "code": "DXB7YK",
+        "hostId": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+        "rules": {
+          "mode": "rush",
+          "difficulty": "mixed",
+          "count": 2,
+          "capacity": 2,
+          "genres": [],
+          "categories": [
+            "scenes",
+            "places",
+            "show"
+          ],
+          "hints": true,
+          "boss": true,
+          "seriesId": "attack-on-titan"
+        },
+        "eligible": 3,
+        "phase": "results",
+        "revision": 22,
+        "players": [
+          {
+            "id": "6e2ae6ea-f80b-4ba4-a956-5d39ab9054cc",
+            "name": "Ada",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 630,
+            "eliminated": false
+          },
+          {
+            "id": "98ec9726-be93-42fd-a966-505084e0b032",
+            "name": "Bo",
+            "avatarId": "fox",
+            "ready": false,
+            "connected": true,
+            "locked": false,
+            "score": 750,
+            "eliminated": false
+          }
+        ],
+        "matchId": "bddea0fb-d7c7-426e-91ba-4830b0486bce",
+        "question": null,
+        "startAt": null,
+        "endAt": null,
+        "reveal": null,
+        "winnerIds": [
+          "98ec9726-be93-42fd-a966-505084e0b032"
+        ]
+      }
+    },
+    "error": {
+      "type": "error",
+      "serverAt": 1798088131561.8958,
+      "requestId": "b5afd5aa-04b8-4bad-9b9a-602dafa8d172",
+      "code": "stale_question",
+      "message": "That question is no longer active",
+      "retryable": false
+    }
+  }
+}

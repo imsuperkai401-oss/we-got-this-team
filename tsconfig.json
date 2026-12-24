@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"], "types": ["node"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noImplicitOverride": true,
+    "noUnusedLocals": true, "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true, "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true, "noEmit": true, "skipLibCheck": true
+  },
+  "include": ["packages", "apps/server", "content/tools", "tests"]
+}

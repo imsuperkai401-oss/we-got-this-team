@@ -1,0 +1,121 @@
+# id	label	detail	franchise	genres	aliases separated by |
+attack-on-titan	Attack on Titan	2013	attack-on-titan	action,fantasy	Shingeki no Kyojin|進撃の巨人|AoT|SnK
+naruto	Naruto	2002	naruto	action	ナルト|NARUTO -ナルト-
+naruto-shippuden	Naruto Shippuden	2007	naruto	action	Naruto: Shippuuden|ナルト 疾風伝
+boruto	Boruto: Naruto Next Generations	2017	naruto	action	ボルト
+jujutsu-kaisen	Jujutsu Kaisen	2020	jujutsu-kaisen	action,fantasy	JJK|呪術廻戦|Sorcery Fight
+demon-slayer	Demon Slayer: Kimetsu no Yaiba	2019	demon-slayer	action,fantasy	Demon Slayer|Kimetsu no Yaiba|鬼滅の刃|KnY
+one-piece	One Piece	1999	one-piece	action,comedy	ワンピース|OP
+bleach	Bleach	2004	bleach	action,fantasy	ブリーチ
+dragon-ball	Dragon Ball	1986	dragon-ball	action,classics	ドラゴンボール|DB
+dragon-ball-z	Dragon Ball Z	1989	dragon-ball	action,classics	ドラゴンボールZ|DBZ
+my-hero-academia	My Hero Academia	2016	my-hero-academia	action	Boku no Hero Academia|僕のヒーローアカデミア|MHA|BNHA
+hunter-x-hunter-1999	Hunter x Hunter	1999	hunter-x-hunter	action,fantasy	ハンター×ハンター|HxH
+hunter-x-hunter-2011	Hunter x Hunter	2011	hunter-x-hunter	action,fantasy	ハンター×ハンター|HxH
+fullmetal-alchemist	Fullmetal Alchemist	2003	fullmetal-alchemist	action,fantasy	Hagane no Renkinjutsushi|鋼の錬金術師|FMA
+fullmetal-alchemist-brotherhood	Fullmetal Alchemist: Brotherhood	2009	fullmetal-alchemist	action,fantasy	FMAB|FMA Brotherhood|鋼の錬金術師 FULLMETAL ALCHEMIST
+death-note	Death Note	2006	death-note	mystery	デスノート|DN
+chainsaw-man	Chainsaw Man	2022	chainsaw-man	action,fantasy	チェンソーマン|CSM
+one-punch-man	One-Punch Man	2015	one-punch-man	action,comedy	ワンパンマン|OPM
+mob-psycho-100	Mob Psycho 100	2016	mob-psycho-100	action,comedy	モブサイコ100|MP100
+tokyo-ghoul	Tokyo Ghoul	2014	tokyo-ghoul	action,mystery	東京喰種|Tokyo Kushu
+sword-art-online	Sword Art Online	2012	sword-art-online	action,fantasy,sci-fi	SAO|ソードアート・オンライン
+code-geass	Code Geass: Lelouch of the Rebellion	2006	code-geass	action,sci-fi	Code Geass|コードギアス 反逆のルルーシュ
+neon-genesis-evangelion	Neon Genesis Evangelion	1995	evangelion	sci-fi,classics	NGE|Eva|Evangelion|新世紀エヴァンゲリオン|Shin Seiki Evangelion
+cowboy-bebop	Cowboy Bebop	1998	cowboy-bebop	sci-fi,classics,action	カウボーイビバップ
+trigun	Trigun	1998	trigun	sci-fi,classics,action	トライガン
+trigun-stampede	Trigun Stampede	2023	trigun	sci-fi,action	トライガン・スタンピード
+steins-gate	Steins;Gate	2011	steins-gate	sci-fi,mystery	シュタインズ・ゲート
+psycho-pass	Psycho-Pass	2012	psycho-pass	sci-fi,mystery	サイコパス
+ghost-in-the-shell-sac	Ghost in the Shell: Stand Alone Complex	2002	ghost-in-the-shell	sci-fi,mystery	GITS SAC|攻殻機動隊 STAND ALONE COMPLEX
+ghost-in-the-shell	Ghost in the Shell	1995 film	ghost-in-the-shell	sci-fi,films,classics	GITS|攻殻機動隊|Koukaku Kidoutai
+akira	Akira	1988 film	akira	sci-fi,films,classics	アキラ
+spirited-away	Spirited Away	2001 film	spirited-away	fantasy,films	Sen to Chihiro no Kamikakushi|千と千尋の神隠し
+my-neighbor-totoro	My Neighbor Totoro	1988 film	my-neighbor-totoro	fantasy,films,classics	Tonari no Totoro|となりのトトロ
+princess-mononoke	Princess Mononoke	1997 film	princess-mononoke	fantasy,films	Mononoke Hime|もののけ姫
+howls-moving-castle	Howl's Moving Castle	2004 film	howls-moving-castle	fantasy,films,romance	Howl no Ugoku Shiro|ハウルの動く城
+kikis-delivery-service	Kiki's Delivery Service	1989 film	kikis-delivery-service	fantasy,films,classics	Majo no Takkyuubin|魔女の宅急便
+castle-in-the-sky	Castle in the Sky	1986 film	castle-in-the-sky	fantasy,films,classics	Laputa|Tenkuu no Shiro Laputa|天空の城ラピュタ
+your-name	Your Name.	2016 film	your-name	romance,films,fantasy	Kimi no Na wa|君の名は。
+weathering-with-you	Weathering with You	2019 film	weathering-with-you	romance,films,fantasy	Tenki no Ko|天気の子
+suzume	Suzume	2022 film	suzume	fantasy,films	Suzume no Tojimari|すずめの戸締まり
+a-silent-voice	A Silent Voice	2016 film	a-silent-voice	romance,films	Koe no Katachi|聲の形|The Shape of Voice
+perfect-blue	Perfect Blue	1997 film	perfect-blue	mystery,films,classics	パーフェクトブルー
+paprika	Paprika	2006 film	paprika	sci-fi,mystery,films	パプリカ
+spy-x-family	Spy x Family	2022	spy-x-family	comedy,action	スパイファミリー|SxF
+frieren	Frieren: Beyond Journey's End	2023	frieren	fantasy	Frieren|Sousou no Frieren|葬送のフリーレン
+delicious-in-dungeon	Delicious in Dungeon	2024	delicious-in-dungeon	fantasy,comedy	Dungeon Meshi|ダンジョン飯
+apothecary-diaries	The Apothecary Diaries	2023	apothecary-diaries	mystery	Kusuriya no Hitorigoto|薬屋のひとりごと|Apothecary Diaries
+oshi-no-ko	Oshi no Ko	2023	oshi-no-ko	mystery	【推しの子】|推しの子|My Star
+vinland-saga	Vinland Saga	2019	vinland-saga	action	ヴィンランド・サガ
+made-in-abyss	Made in Abyss	2017	made-in-abyss	fantasy	メイドインアビス|MiA
+re-zero	Re:Zero - Starting Life in Another World	2016	re-zero	fantasy	Re:Zero|Re:ゼロから始める異世界生活|Re:Zero kara Hajimeru Isekai Seikatsu
+konosuba	KonoSuba: God's Blessing on This Wonderful World!	2016	konosuba	fantasy,comedy	KonoSuba|この素晴らしい世界に祝福を!
+that-time-i-got-reincarnated-as-a-slime	That Time I Got Reincarnated as a Slime	2018	tensura	fantasy	TenSura|Slime|Tensei Shitara Slime Datta Ken|転生したらスライムだった件
+overlord	Overlord	2015	overlord	fantasy	オーバーロード
+black-clover	Black Clover	2017	black-clover	action,fantasy	ブラッククローバー
+fairy-tail	Fairy Tail	2009	fairy-tail	action,fantasy	フェアリーテイル|FT
+soul-eater	Soul Eater	2008	soul-eater	action,fantasy	ソウルイーター
+fire-force	Fire Force	2019	fire-force	action,fantasy	Enen no Shouboutai|炎炎ノ消防隊
+dr-stone	Dr. Stone	2019	dr-stone	sci-fi	ドクターストーン
+haikyu	Haikyu!!	2014	haikyu	sports	Haikyuu|ハイキュー!!
+kurokos-basketball	Kuroko's Basketball	2012	kurokos-basketball	sports	Kuroko no Basket|黒子のバスケ|KnB
+slam-dunk	Slam Dunk	1993	slam-dunk	sports,classics	スラムダンク
+blue-lock	Blue Lock	2022	blue-lock	sports	ブルーロック
+hajime-no-ippo	Hajime no Ippo	2000	hajime-no-ippo	sports	Fighting Spirit|はじめの一歩
+yuri-on-ice	Yuri!!! on Ice	2016	yuri-on-ice	sports,romance	ユーリ!!! on ICE|YOI
+ping-pong-the-animation	Ping Pong the Animation	2014	ping-pong	sports	ピンポン THE ANIMATION|Ping Pong
+free	Free! - Iwatobi Swim Club	2013	free	sports	Free!
+fruits-basket-2001	Fruits Basket	2001	fruits-basket	romance,comedy	フルーツバスケット|Furuba
+fruits-basket-2019	Fruits Basket	2019	fruits-basket	romance,comedy	フルーツバスケット|Furuba
+toradora	Toradora!	2008	toradora	romance,comedy	とらドラ!
+clannad	Clannad	2007	clannad	romance,slice of life	クラナド
+kaguya-sama	Kaguya-sama: Love Is War	2019	kaguya-sama	romance,comedy	Love Is War|Kaguya-sama wa Kokurasetai|かぐや様は告らせたい
+your-lie-in-april	Your Lie in April	2014	your-lie-in-april	romance	Shigatsu wa Kimi no Uso|四月は君の嘘
+horimiya	Horimiya	2021	horimiya	romance,slice of life	ホリミヤ
+nana	Nana	2006	nana	romance,slice of life	ナナ
+ouran-high-school-host-club	Ouran High School Host Club	2006	ouran	romance,comedy	桜蘭高校ホスト部|Ouran Koukou Host Club|OHSHC
+sailor-moon	Sailor Moon	1992	sailor-moon	romance,fantasy,classics	Bishoujo Senshi Sailor Moon|美少女戦士セーラームーン
+cardcaptor-sakura	Cardcaptor Sakura	1998	cardcaptor-sakura	fantasy,classics	カードキャプターさくら|CCS
+madoka-magica	Puella Magi Madoka Magica	2011	madoka-magica	fantasy,mystery	Madoka Magica|魔法少女まどか☆マギカ|PMMM
+k-on	K-On!	2009	k-on	slice of life,comedy	けいおん!
+bocchi-the-rock	Bocchi the Rock!	2022	bocchi-the-rock	slice of life,comedy	ぼっち・ざ・ろっく!
+nichijou	Nichijou - My Ordinary Life	2011	nichijou	comedy,slice of life	Nichijou|日常|My Ordinary Life
+azumanga-daioh	Azumanga Daioh	2002	azumanga-daioh	comedy,slice of life	あずまんが大王
+lucky-star	Lucky Star	2007	lucky-star	comedy,slice of life	らき☆すた|Raki Suta
+laid-back-camp	Laid-Back Camp	2018	laid-back-camp	slice of life	Yuru Camp|ゆるキャン△
+barakamon	Barakamon	2014	barakamon	slice of life,comedy	ばらかもん
+mushishi	Mushishi	2005	mushishi	mystery,fantasy,slice of life	蟲師|Mushi-Shi
+gintama	Gintama	2006	gintama	comedy,action	銀魂
+assassination-classroom	Assassination Classroom	2015	assassination-classroom	action,comedy	Ansatsu Kyoushitsu|暗殺教室
+food-wars	Food Wars! Shokugeki no Soma	2015	food-wars	comedy	Food Wars|Shokugeki no Soma|食戟のソーマ|SnS
+the-promised-neverland	The Promised Neverland	2019	promised-neverland	mystery,fantasy	Yakusoku no Neverland|約束のネバーランド|TPN
+erased	Erased	2016	erased	mystery	Boku dake ga Inai Machi|僕だけがいない街
+monster	Monster	2004	monster	mystery	モンスター
+paranoia-agent	Paranoia Agent	2004	paranoia-agent	mystery	Mousou Dairinin|妄想代理人
+serial-experiments-lain	Serial Experiments Lain	1998	lain	sci-fi,mystery,classics	Lain
+hyouka	Hyouka	2012	hyouka	mystery,slice of life	氷菓
+bungo-stray-dogs	Bungo Stray Dogs	2016	bungo-stray-dogs	action,mystery	文豪ストレイドッグス|BSD
+detective-conan	Detective Conan	1996	detective-conan	mystery,classics	Case Closed|Meitantei Conan|名探偵コナン
+gurren-lagann	Gurren Lagann	2007	gurren-lagann	sci-fi,action	Tengen Toppa Gurren Lagann|天元突破グレンラガン|TTGL
+kill-la-kill	Kill la Kill	2013	kill-la-kill	action,comedy	キルラキル|KLK
+mobile-suit-gundam	Mobile Suit Gundam	1979	gundam	sci-fi,classics	Kidou Senshi Gundam|機動戦士ガンダム|Gundam 0079
+gundam-witch-from-mercury	Mobile Suit Gundam: The Witch from Mercury	2022	gundam	sci-fi	Witch from Mercury|G-Witch|機動戦士ガンダム 水星の魔女
+cyberpunk-edgerunners	Cyberpunk: Edgerunners	2022	cyberpunk-edgerunners	sci-fi,action	Edgerunners|サイバーパンク エッジランナーズ
+jojos-bizarre-adventure	JoJo's Bizarre Adventure	2012	jojo	action	JoJo no Kimyou na Bouken|ジョジョの奇妙な冒険|JJBA
+yu-yu-hakusho	Yu Yu Hakusho	1992	yu-yu-hakusho	action,classics	幽☆遊☆白書|YYH
+rurouni-kenshin-1996	Rurouni Kenshin	1996	rurouni-kenshin	action,classics	Samurai X|るろうに剣心
+rurouni-kenshin-2023	Rurouni Kenshin	2023	rurouni-kenshin	action	るろうに剣心 -明治剣客浪漫譚-
+inuyasha	Inuyasha	2000	inuyasha	action,fantasy,romance	犬夜叉
+samurai-champloo	Samurai Champloo	2004	samurai-champloo	action	サムライチャンプルー
+black-lagoon	Black Lagoon	2006	black-lagoon	action	ブラック・ラグーン
+hellsing-ultimate	Hellsing Ultimate	2006	hellsing	action,fantasy	Hellsing OVA
+durarara	Durarara!!	2010	durarara	mystery,action	デュラララ!!|DRRR
+haruhi-suzumiya	The Melancholy of Haruhi Suzumiya	2006	haruhi	comedy,sci-fi	Suzumiya Haruhi no Yuuutsu|涼宮ハルヒの憂鬱|Haruhi
+violet-evergarden	Violet Evergarden	2018	violet-evergarden	romance,slice of life	ヴァイオレット・エヴァーガーデン
+k	K	2012	k-project	action	K Project
+dandadan	Dan Da Dan	2024	dandadan	action,comedy,romance	Dandadan|ダンダダン
+solo-leveling	Solo Leveling	2024	solo-leveling	action,fantasy	Ore dake Level Up na Ken|俺だけレベルアップな件
+kaiju-no-8	Kaiju No. 8	2024	kaiju-no-8	action,sci-fi	怪獣8号
+pokemon	Pokémon	1997	pokemon	action,fantasy	Pocket Monsters|ポケットモンスター
+digimon-adventure	Digimon Adventure	1999	digimon	action,fantasy	デジモンアドベンチャー

@@ -1,0 +1,55 @@
+# Contract notes
+
+`packages/contracts/aniq-contract-v1.ts` is byte-identical to the V5 brief; a test checks its hash. **No wire field was changed.** Extensions are plain HTTP in `aniq-extensions-v1.ts`.
+
+## How the server interprets v1
+
+| Topic | Behaviour |
+|---|---|
+| `ack` for a guess | `retry` wrong, `locked` correct. A committed choice or a pass is always `locked`, so nothing is disclosed early. Other commands return `ok`. |
+| `ack.serverAt` | For acknowledged commands, the moment the server **received** it. `award(question, serverAt - startAt)` from `@aniq/rules` gives the private score breakdown. |
+| `fault` | First report before the start: `retry` (load again). Second: everyone gets the same reserve. During play, a void needs a genuinely broken file or more than half of the connected players. |
+| `ready` / `start` revision | Accepted if it is no older than the last rules or roster change. Two players tapping Ready together both succeed. `stale_revision` is followed by a fresh snapshot. |
+| `rules.count` | Requested count in the lobby, **actual deck length** during a match and its results. |
+| `hints: false` | Static match: single still images only. |
+| `wager` | `0` is free play. Two or more decisions: the first one stands. `locked` means "has decided". |
+| `rematch` | Starts once every connected player has sent it. Until then `ready` shows who has. |
+| Boss | Always a Hard question, even in an Easy match. |
+| Speedrun | Stops when under 1 second of budget remains. |
+| Tower | Starts at the lowest checkpoint among the players. `question.number` is the floor. |
+| Forfeited player | `eliminated: true`. Cannot win. |
+| `players[].score` | Changes only at reveal. |
+
+`room.reason` values are listed as `RoomReason` in the extensions file. Error codes: `bad_message`, `bad_rules`, `bad_wager`, `hash_mismatch`, `in_match`, `late`, `match_in_progress`, `need_players`, `no_room`, `not_host`, `not_member`, `not_playing`, `not_ready`, `pool_empty`, `daily_blocked`, `revenge_unavailable`, `premature`, `rate_limited`, `room_full`, `room_not_found`, `server_full`, `stale_match`, `stale_question`, `stale_revision`, `unknown_entry`, `wrong_phase`, `internal`.
+
+Socket close codes: `4001` opened in another tab (do not reconnect), `1008` flooding, `1001` server restart.
+
+## HTTP extensions
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/v1/upcoming` | Opaque images for the next two questions |
+| `POST` / `GET` / `DELETE /api/v1/queue` | Quick Match. Poll `GET` at least every 10 seconds; on `matched`, send `join` and `ready`. It starts by itself. |
+| `GET /api/v1/matches/{id}/review` | Full picture review, awards, daily first-attempt flag |
+| `GET /api/v1/me/collection` | Mastery cards |
+| `GET` / `PUT /api/v1/me/spoilers` | Private exclusions |
+| `GET /api/v1/me/presets`, `PUT` / `DELETE .../{name}` | Saved rules |
+| `POST /api/v1/me/link`, `POST /api/v1/guest/link` | Use the same guest on a second device (one-time code, 10 minutes) |
+| `GET /api/v1/content` | Honest playable counts, genres, categories, series |
+| `POST /api/v1/reports`, `POST /api/v1/telemetry/presentation` | Bad-crop reports, presentation timing |
+| `/assets/{hash}/480.webp`, `/768.webp` | Smaller versions. Still report the contract `hash` in `prepared`. |
+
+## Proposed for v2 (not implemented)
+
+1. A private `award` in the guess `ack`, instead of deriving it from `serverAt`.
+2. `Question.kind: 'regular' | 'boss' | 'sudden'`. Today sudden death is only visible through `room.reason`.
+3. Responsive sources inside `Asset`.
+4. `Room.requestedCount`, so the lobby can show the requested and available lengths separately.
+
+## Known limits
+
+- **Casual only.** Images are preloaded and have permanent hashed URLs, so a determined player could inspect later clues or build a picture-to-answer list.
+- A player who never reports `prepared` sends the room back to the lobby without a result, as the brief asks. A losing player could abuse that; ranked play would need a penalty.
+- Revenge treats readying up in a lobby that shows `mode: 'revenge'` as consent.
+- Filtering by a show also reveals its title, so title solves in such matches earn no collection progress.
+- Silhouette is supported by the pack format but needs reviewed masks.

@@ -1,0 +1,100 @@
+// AniQ extensions v1. ADDITIVE ONLY: plain JSON over same-origin HTTP, same session cookie.
+// Nothing here changes a WebSocket field in aniq-contract-v1.ts. See docs/CONTRACT-NOTES.md.
+import type { Asset, Outcome, Question, Room, Rules, Tier } from './aniq-contract-v1.ts'
+
+export const extensions = 'aniq.ext.v1' as const
+
+/** GET /api/v1/catalogues/manifest */
+export type CatalogueManifest = Partial<Record<'anime' | 'character' | 'place' | 'object', string>>
+
+/** POST /api/v1/guest response */
+export type GuestReply = { playerId: string; name: string; avatarId: string }
+
+/** GET /api/v1/upcoming. Opaque images for the next questions of the caller's live match. */
+export type Upcoming = { matchId: string | null; assets: Asset[] }
+
+/** POST /api/v1/queue {rules}, GET /api/v1/queue, DELETE /api/v1/queue. On "matched", send join over the socket. */
+export type QueueStatus =
+  | { status: 'idle' }
+  | { status: 'waiting'; since: number; waitingPlayers: number; needed: number }
+  | { status: 'matched'; code: string }
+
+/** GET /api/v1/matches/{matchId}/review. Participants only, after the match finishes. */
+export type MatchReview = {
+  matchId: string
+  rules: Rules
+  finishedAt: number
+  contest: boolean
+  reason?: string
+  players: { id: string; name: string; score: number; correct: number; unaided: number; forfeited: boolean }[]
+  winnerIds: string[]
+  /** null whenever nobody genuinely qualifies */
+  awards: {
+    biggestComeback: { playerId: string; deficit: number } | null
+    earliestUnaided: { playerId: string; number: number; elapsedMs: number } | null
+  }
+  daily?: { date: string; version: string; firstAttempt: boolean }
+  questions: {
+    question: Question
+    answer: string
+    explanation: string
+    credits: { assetId: string; source: string; credit: string }[]
+    outcomes: Outcome[]
+  }[]
+}
+
+export type Rank = 'none' | 'bronze' | 'silver' | 'gold' | 'star'
+/** GET /api/v1/me/collection. Shows without a solve are only counted, never named. */
+export type Collection = {
+  cards: {
+    animeId: string
+    label: string
+    rank: Rank
+    /** Highest rank current published coverage can reach. */
+    reachable: Rank
+    categories: string[]
+    formats: string[]
+    bestUnaidedMs: number | null
+    firstClearAt: number
+    /** Human-readable next step, or null when complete. */
+    next: string | null
+  }[]
+  characters: { id: string; label: string; firstClearAt: number }[]
+  lockedCount: number
+  towerCheckpoint: number
+}
+
+/** GET/PUT /api/v1/me/spoilers. Never shared with other players. */
+export type Spoilers = { excluded: string[] }
+
+/** GET /api/v1/me/presets, PUT /api/v1/me/presets/{name} (Rules), DELETE same. */
+export type Presets = { presets: { name: string; rules: Rules }[] }
+
+/** GET /api/v1/content. Honest counts. "playable" always excludes test fixtures. */
+export type ContentStats = {
+  version: string
+  fixturesEnabled: boolean
+  playable: { questions: number; shows: number; byCategory: Record<string, number>; byTier: Record<Tier, number> }
+  fixtures: number
+  genres: string[]
+  categories: string[]
+  series: { id: string; label: string; focusQuestions: number }[]
+}
+
+/** POST /api/v1/reports */
+export type Report = { matchId: string; instanceId: string; reason: 'crop' | 'answer' | 'spoiler' | 'title-leak' | 'other'; note?: string }
+
+/** POST /api/v1/telemetry/presentation. Diagnostics only; never affects scores. */
+export type Presentation = {
+  matchId: string; instanceId: string; stage: number
+  skewMs: number; decodeMs?: number; prepareMs?: number; cacheHit?: boolean; dropped?: boolean
+}
+
+/** Values the server places in the contract's free-form Room.reason. */
+export type RoomReason =
+  | 'boss_unavailable' | 'daily_blocked' | 'pool_empty' | 'pool_short' | 'revenge_unavailable'
+  | 'adaptive_up' | 'adaptive_down' | 'adaptive_hold' | `tower_from_${number}`
+  | 'prepare_timeout' | 'asset_replaced' | 'question_voided' | 'waiting_for_player' | 'sudden_death'
+  | 'technical_fault' | 'everyone_left' | 'opponents_left'
+
+export type RoomView = Room

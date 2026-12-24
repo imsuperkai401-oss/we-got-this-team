@@ -1,0 +1,37 @@
+{
+  "name": "aniq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/server"
+  ],
+  "scripts": {
+    "start": "node apps/server/src/main.ts",
+    "start:fixtures": "node content/tools/fixtures.ts && ANIQ_FIXTURES=1 node apps/server/src/main.ts",
+    "typecheck": "tsc -p .",
+    "test": "node content/tools/fixtures.ts && node --test --test-timeout=120000 \"tests/*.test.ts\"",
+    "test:browser": "node content/tools/fixtures.ts && node tests/browser/run.ts",
+    "check": "npm run typecheck && npm test && npm run content:validate",
+    "transcript": "node content/tools/fixtures.ts && node tests/tools/transcript.ts",
+    "content:ingest": "node content/tools/ingest.ts",
+    "content:validate": "node content/tools/validate.ts",
+    "content:stats": "node content/tools/validate.ts --stats",
+    "content:contact-sheet": "node content/tools/contact-sheet.ts",
+    "export": "node tests/tools/export.ts"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

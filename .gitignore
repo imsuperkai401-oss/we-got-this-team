@@ -1,0 +1,6 @@
+node_modules/
+data/
+content/build/
+*.log
+.env
+aniq-source.tar.gz

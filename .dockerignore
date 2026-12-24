@@ -1,0 +1,6 @@
+node_modules
+data
+.git
+.env
+*.tar.gz
+content/build/test-fixtures

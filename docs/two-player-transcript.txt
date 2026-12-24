@@ -1,0 +1,73 @@
+2026-12-24T04:55:29.980Z  +   37 ms  server room DXB7YK: Ada created it, Bo joined by code. NEUTRAL TEST FIXTURES, not anime artwork.
+2026-12-24T04:55:29.981Z  +   38 ms  Ada    <- ack ok
+2026-12-24T04:55:29.981Z  +   38 ms  Ada    <- snapshot r3 lobby locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.981Z  +   38 ms  Ada    <- snapshot r4 lobby locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.981Z  +   38 ms  Bo     <- snapshot r3 lobby locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.981Z  +   38 ms  Bo     <- ack ok
+2026-12-24T04:55:29.981Z  +   38 ms  Bo     <- snapshot r4 lobby locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.983Z  +   41 ms  Ada    <- ack ok
+2026-12-24T04:55:29.984Z  +   41 ms  Ada    <- snapshot r5 preparing q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.984Z  +   41 ms  Bo     <- snapshot r5 preparing q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.992Z  +   49 ms  Ada    <- ack ok
+2026-12-24T04:55:29.992Z  +   49 ms  Ada    <- snapshot r6 scheduled q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:29.992Z  +   49 ms  Bo     <- ack ok
+2026-12-24T04:55:29.992Z  +   49 ms  Bo     <- snapshot r6 scheduled q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:30.203Z  +  261 ms  Ada    <- snapshot r7 active q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:30.203Z  +  261 ms  Bo     <- snapshot r7 active q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:30.203Z  +  261 ms  Ada    types "jjk", presses Enter
+2026-12-24T04:55:30.211Z  +  269 ms  Ada    <- ack retry
+2026-12-24T04:55:30.212Z  +  269 ms  Ada    -> sent jujutsu-kaisen: retry
+2026-12-24T04:55:30.212Z  +  269 ms  Ada    types "attac", presses Enter
+2026-12-24T04:55:30.214Z  +  271 ms  Ada    <- ack locked
+2026-12-24T04:55:30.214Z  +  271 ms  Ada    <- snapshot r8 active q1 locked=[Ada] scores=Ada:0 Bo:0
+2026-12-24T04:55:30.214Z  +  271 ms  Ada    -> sent attack-on-titan: locked
+2026-12-24T04:55:30.214Z  +  271 ms  Bo     is still answering with the full clock
+2026-12-24T04:55:30.214Z  +  272 ms  Bo     <- snapshot r8 active q1 locked=[Ada] scores=Ada:0 Bo:0
+2026-12-24T04:55:30.215Z  +  273 ms  Bo     <- ack locked
+2026-12-24T04:55:30.216Z  +  273 ms  Bo     <- snapshot r9 reveal q1 locked=[Ada,Bo] scores=Ada:230 Bo:230 answer="Attack on Titan"
+2026-12-24T04:55:30.216Z  +  273 ms  Ada    <- snapshot r9 reveal q1 locked=[Ada,Bo] scores=Ada:230 Bo:230 answer="Attack on Titan"
+2026-12-24T04:55:30.515Z  +  573 ms  Ada    <- snapshot r10 preparing q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.516Z  +  573 ms  Bo     <- snapshot r10 preparing q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.520Z  +  578 ms  Ada    <- ack ok
+2026-12-24T04:55:30.520Z  +  578 ms  Ada    <- snapshot r11 scheduled q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.520Z  +  578 ms  Bo     <- ack ok
+2026-12-24T04:55:30.520Z  +  578 ms  Bo     <- snapshot r11 scheduled q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.734Z  +  791 ms  Ada    <- snapshot r12 active q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.734Z  +  791 ms  Bo     <- snapshot r12 active q2 locked=[] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.734Z  +  791 ms  Bo     <- ack locked
+2026-12-24T04:55:30.734Z  +  792 ms  Bo     <- snapshot r13 active q2 locked=[Bo] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.734Z  +  792 ms  Ada    <- snapshot r13 active q2 locked=[Bo] scores=Ada:230 Bo:230
+2026-12-24T04:55:30.735Z  +  792 ms  Ada    <- ack locked
+2026-12-24T04:55:30.735Z  +  793 ms  Ada    <- snapshot r14 reveal q2 locked=[Ada,Bo] scores=Ada:230 Bo:345 answer="Attack on Titan"
+2026-12-24T04:55:30.735Z  +  793 ms  Bo     <- snapshot r14 reveal q2 locked=[Ada,Bo] scores=Ada:230 Bo:345 answer="Attack on Titan"
+2026-12-24T04:55:31.036Z  + 1093 ms  Ada    <- snapshot r15 wager locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.036Z  + 1093 ms  Bo     <- snapshot r15 wager locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.036Z  + 1094 ms  Bo     stakes 5; Ada plays free
+2026-12-24T04:55:31.037Z  + 1094 ms  Bo     <- ack locked
+2026-12-24T04:55:31.037Z  + 1094 ms  Bo     <- snapshot r16 wager locked=[Bo] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.037Z  + 1094 ms  Ada    <- snapshot r16 wager locked=[Bo] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.037Z  + 1095 ms  Ada    <- ack locked
+2026-12-24T04:55:31.038Z  + 1095 ms  Ada    <- snapshot r17 preparing q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.038Z  + 1095 ms  Bo     <- snapshot r17 preparing q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.045Z  + 1102 ms  Ada    <- ack ok
+2026-12-24T04:55:31.046Z  + 1103 ms  Bo     <- ack ok
+2026-12-24T04:55:31.046Z  + 1103 ms  Bo     <- snapshot r18 scheduled q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.046Z  + 1103 ms  Ada    <- snapshot r18 scheduled q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.258Z  + 1315 ms  Ada    <- snapshot r19 active q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.258Z  + 1315 ms  Bo     <- snapshot r19 active q3 locked=[] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.258Z  + 1316 ms  Bo     <- ack locked
+2026-12-24T04:55:31.258Z  + 1316 ms  Bo     <- snapshot r20 active q3 locked=[Bo] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.259Z  + 1316 ms  Ada    <- snapshot r20 active q3 locked=[Bo] scores=Ada:230 Bo:345
+2026-12-24T04:55:31.259Z  + 1316 ms  Ada    <- ack retry
+2026-12-24T04:55:31.259Z  + 1317 ms  Ada    <- ack locked
+2026-12-24T04:55:31.259Z  + 1317 ms  Ada    <- snapshot r21 reveal q3 locked=[Ada,Bo] scores=Ada:630 Bo:750 answer="Attack on Titan"
+2026-12-24T04:55:31.260Z  + 1317 ms  Bo     <- snapshot r21 reveal q3 locked=[Ada,Bo] scores=Ada:630 Bo:750 answer="Attack on Titan"
+2026-12-24T04:55:31.561Z  + 1618 ms  Ada    <- snapshot r22 results locked=[] scores=Ada:630 Bo:750 winner=Bo
+2026-12-24T04:55:31.561Z  + 1618 ms  Bo     <- snapshot r22 results locked=[] scores=Ada:630 Bo:750 winner=Bo
+2026-12-24T04:55:31.562Z  + 1619 ms  Ada    <- ack ok
+2026-12-24T04:55:31.562Z  + 1619 ms  Ada    <- snapshot r23 results locked=[] scores=Ada:630 Bo:750 winner=Bo
+2026-12-24T04:55:31.562Z  + 1619 ms  Ada    <- snapshot r24 preparing q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:31.562Z  + 1619 ms  Bo     <- snapshot r23 results locked=[] scores=Ada:630 Bo:750 winner=Bo
+2026-12-24T04:55:31.562Z  + 1619 ms  Bo     <- ack ok
+2026-12-24T04:55:31.562Z  + 1619 ms  Bo     <- snapshot r24 preparing q1 locked=[] scores=Ada:0 Bo:0
+2026-12-24T04:55:31.562Z  + 1619 ms  server rematch started (this demo pool is too small to guarantee unseen images)

@@ -1,0 +1,110 @@
+// Deterministic catalogue search. Pure: same catalogue + query => same ordering, for everyone.
+import type { SearchCatalogue, SearchEntry } from '../contracts/aniq-contract-v1.ts'
+
+/**
+ * NFKC folds full/half-width forms. Only Latin combining marks (U+0300–036F) are dropped,
+ * so Japanese voicing marks (が vs か) and the long-vowel mark survive.
+ */
+export const normalize = (s: string): string => s
+  .normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC')
+  .replace(/×/g, 'x').replace(/['’‘`]/g, '')
+  .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim()
+
+type Text = { norm: string; compact: string; starts: number[]; words: string[] }
+type Item = { entry: SearchEntry; title: Text; aliases: Text[] }
+const indexes = new WeakMap<SearchCatalogue, Item[]>()
+
+const toText = (s: string): Text => {
+  const norm = normalize(s)
+  const starts = norm ? [0] : []
+  for (let i = 0; i < norm.length; i++) if (norm[i] === ' ') starts.push(i + 1)
+  return { norm, compact: norm.replaceAll(' ', ''), starts, words: norm ? norm.split(' ') : [] }
+}
+/** Build (or reuse) the index. Call once before readiness so the first keystroke is fast. */
+export const prepare = (catalogue: SearchCatalogue): Item[] => {
+  let items = indexes.get(catalogue)
+  if (!items) {
+    items = catalogue.entries.map(entry => ({
+      entry, title: toText(entry.label), aliases: entry.aliases.map(toText).filter(t => t.norm)
+    }))
+    indexes.set(catalogue, items)
+  }
+  return items
+}
+
+const allowance = (length: number) => length >= 8 ? 2 : length >= 4 ? 1 : 0
+
+/** Smallest edit distance (with adjacent transposition) from q to any prefix of t[from..], or Infinity over k. */
+const prefixDistance = (q: string, t: string, from: number, k: number): number => {
+  const m = q.length, n = Math.min(t.length - from, m + k)
+  if (n < m - k) return Infinity
+  let before: number[] = [], prev: number[] = [], cur: number[] = []
+  for (let j = 0; j <= n; j++) prev[j] = j
+  for (let i = 1; i <= m; i++) {
+    const lo = Math.max(1, i - k), hi = Math.min(n, i + k)
+    cur = []
+    cur[lo - 1] = lo === 1 ? i : Infinity
+    let best = cur[lo - 1]!
+    for (let j = lo; j <= hi; j++) {
+      const a = q[i - 1], b = t[from + j - 1]
+      let d = Math.min((prev[j] ?? Infinity) + 1, (cur[j - 1] ?? Infinity) + 1, (prev[j - 1] ?? Infinity) + (a === b ? 0 : 1))
+      if (i > 1 && j > 1 && a === t[from + j - 2] && q[i - 2] === b) d = Math.min(d, (before[j - 2] ?? Infinity) + 1)
+      cur[j] = d
+      if (d < best) best = d
+    }
+    if (best > k) return Infinity
+    before = prev; prev = cur
+  }
+  let best = Infinity
+  for (let j = Math.max(0, m - k); j <= n; j++) best = Math.min(best, prev[j] ?? Infinity)
+  return best <= k ? best : Infinity
+}
+
+const wordsArePrefixes = (query: string[], words: string[]) => {
+  const used = new Set<number>()
+  return query.every(q => {
+    const i = words.findIndex((w, n) => !used.has(n) && w.startsWith(q))
+    return i >= 0 && !!used.add(i)
+  })
+}
+
+// exact title 0, exact alias 1, title prefix 2, alias prefix 3, word prefix 4, substring 5, typo 6+distance
+type Hit = { entry: SearchEntry; rank: number; left: number; title: string }
+const strong = (q: Text, t: Text, alias: boolean): number => {
+  if (t.norm === q.norm || t.compact === q.compact) return alias ? 1 : 0
+  if (t.norm.startsWith(q.norm) || t.compact.startsWith(q.compact)) return alias ? 3 : 2
+  if (t.starts.some(s => t.norm.startsWith(q.norm, s)) || (q.words.length > 1 && wordsArePrefixes(q.words, t.words))) return 4
+  if (t.norm.includes(q.norm) || t.compact.includes(q.compact)) return 5
+  return Infinity
+}
+const typo = (q: Text, t: Text): number => {
+  const k = allowance(q.norm.length)
+  let best = Infinity
+  if (k) for (const s of t.starts) best = Math.min(best, prefixDistance(q.norm, t.norm, s, k))
+  return 6 + best
+}
+const cmp = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
+
+/** Best matches first, at most one per entry. Blank or unmatched queries return []. */
+export const search = (catalogue: SearchCatalogue, query: string, limit = 5): SearchEntry[] => {
+  const q = toText(query)
+  if (!q.norm || limit <= 0) return []
+  const items = prepare(catalogue)
+  const hits: Hit[] = []
+  const collect = (score: (t: Text, alias: boolean) => number, skip?: Set<SearchEntry>) => {
+    for (const { entry, title, aliases } of items) {
+      if (skip?.has(entry)) continue
+      let rank = score(title, false), left = Math.max(0, title.compact.length - q.compact.length)
+      for (const a of aliases) {
+        const r = score(a, true), l = Math.max(0, a.compact.length - q.compact.length)
+        if (r < rank || (r === rank && l < left)) { rank = r; left = l }
+      }
+      if (rank < Infinity) hits.push({ entry, rank, left, title: title.norm })
+    }
+  }
+  collect((t, alias) => strong(q, t, alias))
+  if (hits.length < limit) collect(t => typo(q, t), new Set(hits.map(h => h.entry)))
+  return hits
+    .sort((a, b) => a.rank - b.rank || a.left - b.left || cmp(a.title, b.title) || cmp(a.entry.id, b.entry.id))
+    .slice(0, limit).map(h => h.entry)
+}
