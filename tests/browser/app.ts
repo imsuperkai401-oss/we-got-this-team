@@ -99,7 +99,29 @@ const effects = async () => {
     return `quick match and two eight-question matches passed; formats shown: ${[...seen].sort().join(', ')}`
   } finally { await app.stop() }
 }
-const results = await Promise.allSettled([friends(), effects()])
+const solo = async () => {
+  const app = await serve({ fixtures: false, drafts: true }, { revealMs: 1200, leadMs: 300, questionMs: 5000 })
+  try {
+    if (app.content.current.questions.length < 8) return 'SKIPPED the bot match: run npm run content:friends first'
+    const a = await open(app.url, true), shot = (n: string) => a.page.screenshot({ path: `${shots}/${n}.png` })
+    await a.page.getByRole('button', { name: 'Play a Bot' }).waitFor(); await a.page.waitForTimeout(400); await shot('home-bot-phone')
+    await a.page.getByRole('button', { name: 'Play a Bot' }).click(); await a.page.waitForTimeout(400); await shot('bot-levels-phone')
+    await a.page.getByRole('button', { name: /^Hard/ }).click()
+    for (let n = 1; n <= 8; n++) {
+      await a.page.waitForFunction((n: string) => document.querySelector('.row small')?.textContent?.includes(`${n} of`), String(n).padStart(2, '0')); await playing(a)
+      if (n === 1) await shot('bot-play-phone')
+      if (n % 2) { const { q } = await answerOf(app, a); await a.page.getByRole('combobox').fill(q.answer); await a.page.getByRole('option').first().waitFor(); await a.page.getByRole('combobox').press('Enter') }
+      else await a.page.getByRole('button', { name: 'Pass' }).click()
+      if (n === 1) { await a.page.locator('h1', { hasNotText: 'Name the' }).waitFor(); await shot('bot-reveal-phone') }
+    }
+    await a.page.locator('.result h1').waitFor(); await a.page.waitForFunction(() => document.querySelectorAll('.result img').length >= 8); await shot('bot-results-phone')
+    await a.page.waitForTimeout(1200); await a.page.getByRole('button', { name: 'Accept rematch' }).click(); await playing(a)
+    await a.page.getByRole('button', { name: 'Leave match' }).click(); await a.page.getByRole('heading', { name: 'Play a Bot' }).waitFor()
+    assert.equal(app.hub.counts.rooms, 0); assert.deepEqual(a.problems, [])
+    return 'one person played a full match and a rematch against a bot on a phone-sized screen'
+  } finally { await app.stop() }
+}
+const results = await Promise.allSettled([friends(), effects(), solo()])
 await browser.close()
 for (const r of results) console.log(r.status === 'fulfilled' ? `${r.value.startsWith('SKIPPED') ? '' : 'ok    '}${r.value}` : `FAIL  ${(r.reason as Error).stack}`)
 process.exit(results.some(r => r.status === 'rejected') ? 1 : 0)

@@ -1,10 +1,10 @@
 // AniQ production screens. Visual design by ChatGPT (Lunar Glass); live data from the AniQ server.
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowRight, BookOpen, ChartNoAxesColumn, Check, ChevronRight, Image, ScanSearch, Settings, SunMoon, Swords, User, X } from 'lucide-react'
+import { ArrowRight, BookOpen, Bot, ChartNoAxesColumn, Check, ChevronRight, Image, ScanSearch, Settings, SunMoon, Swords, User, X } from 'lucide-react'
 import type { Room } from '../../../packages/contracts/index.ts'
 import { Duel } from './Duel.tsx'
-import { boot, clearError, client, createRoom, invite, joinRoom, leave, loadCollection, quickMatch, rematch, save, setReady, useLive } from './live.ts'
+import { boot, clearError, client, createRoom, invite, joinRoom, leave, loadCollection, playBot, quickMatch, rematch, save, setReady, useLive } from './live.ts'
 import { ping } from './sound.ts'
 
 function Brand() { return <div className="brand">Ani<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="48" r="36" fill="none" stroke="#a1f5ff" strokeWidth="13" strokeDasharray="192 45" /><path stroke="#a1f5ff" strokeWidth="13" d="M60 65 87 92" /><path d="M25 48Q48 21 71 48Q48 75 25 48" fill="#ffd3ae" /><circle cx="48" cy="48" r="9" fill="#0a192a" /><circle cx="51" cy="45" r="3" fill="white" /><path stroke="#ffcbab" strokeWidth="13" strokeDasharray="7 3" fill="none" d="M71 20Q87 32 84 48" /></svg></div> }
@@ -26,9 +26,10 @@ function App() {
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting…'}</div>}
     <header><button aria-label="AniQ home" disabled={active} onClick={() => go('Play')}><Brand /></button>{!active && <nav>{tabs.map(([label, Icon]) => <button key={label} className={page === label ? 'on' : ''} onClick={() => go(label)}><Icon size={20} />{label}</button>)}</nav>}<div className="profile">{!active && <button aria-label="Settings" className="circle" onClick={() => go('Settings')}><Settings size={20} /></button>}<img className="avatar" src="/you.webp" alt="" /></div></header>
     <main>{room ? on ? <Duel room={room} /> : <section className="panel">{room.phase === 'lobby' ? <Lobby room={room} busy={busy} /> : room.phase === 'wager' ? <Wager room={room} /> : <Results room={room} review={review} busy={busy} />}</section>
-      : queue !== 'idle' ? <section className="panel"><h2>Finding a rival</h2><p role="status">Waiting for another player to search for a match. This only pairs you with real people, so it can take a while.</p><button className="glass" onClick={leave}>Cancel</button></section>
+      : queue !== 'idle' ? <section className="panel"><h2>Finding a rival</h2><p role="status">Waiting for another player to search for a match. This only pairs you with real people, so it can take a while.</p><button className="primary" disabled={busy} onClick={() => { ping(); void playBot('normal') }}><Bot />Play a bot instead</button><button className="glass" onClick={leave}>Cancel</button></section>
       : home ? <section className="menu"><Brand /><div className="tag">Every frame counts.</div>
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
+        <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><Bot size={19} />Play a Bot</button>
         <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
         <button className="glass daily" disabled={busy || empty} onClick={() => { ping(); void quickMatch() }}><span><small>Quick match</small>Find a rival</span><ArrowRight /></button>
         <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Private game · ${content.drafts.toLocaleString()} pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
@@ -36,6 +37,8 @@ function App() {
         {page === 'Play Versus' && <><p>Challenge a friend. Create a room and share its link, or enter their code. You both see the same pictures; type a title and press Enter as often as you like in 20 seconds.</p>
           <button className="primary" disabled={busy || empty} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" disabled={busy || empty} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
           <form onSubmit={e => { e.preventDefault(); void joinRoom(new FormData(e.currentTarget).get('code') as string) }}><input name="code" className="join" aria-label="Room code" placeholder="Code" maxLength={6} minLength={6} required autoComplete="off" autoCapitalize="characters" /><button className="primary" aria-label="Join room" disabled={busy}><ArrowRight /></button></form></>}
+        {page === 'Play a Bot' && <><p>No friends online? Play a full match against the computer. Same pictures, clock and scoring.</p>
+          {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
         {page === 'Profile' && <><p>Your player name</p><form onSubmit={e => { e.preventDefault(); save({ name: String(new FormData(e.currentTarget).get('player')).trim().slice(0, 12) || user.name }); go('Play') }}><input name="player" aria-label="Player name" defaultValue={user.name} maxLength={12} /><button className="primary" aria-label="Save"><Check /></button></form></>}
         {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button></>}
         {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}</>}

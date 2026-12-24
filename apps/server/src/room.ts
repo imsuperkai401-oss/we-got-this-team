@@ -664,6 +664,12 @@ export class Room {
       })
     }
   }
+  /** An accepted answer to the question being played, for computer rivals only. Never sent to a client. */
+  solution(id: string) {
+    const live = this.match?.live
+    return this.phase === 'active' && live?.players.has(id) ? live.card.question.acceptedIds[0] : undefined
+  }
+  members() { return this.present().map(s => s.id) }
   /** Maps a public instance back to authored content for a report. */
   questionId(matchId: string, instanceId: string) {
     return this.match?.id === matchId ? this.match.log.find(s => s.instanceId === instanceId)?.question.id : undefined

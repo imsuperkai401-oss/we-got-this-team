@@ -1,8 +1,10 @@
 // Connections, room registry and matchmaking for one process.
 import { randomInt } from 'node:crypto'
 import { WebSocket } from 'ws'
-import { isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
-import type { ClientMessage, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
+import { duel, isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
+import type { ClientMessage, Command, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
+import { BotPlayer, isBot } from './bot.ts'
+import type { BotLevel } from './bot.ts'
 import type { Clock } from './clock.ts'
 import type { Timing } from './config.ts'
 import type { ContentStore } from './content.ts'
@@ -20,6 +22,7 @@ export class Hub {
   private readonly rooms = new Map<string, Room>()
   private readonly homes = new Map<string, string>()
   private readonly conns = new Map<string, Conn>()
+  private readonly bots = new Map<string, BotPlayer>()
   private readonly replies = new Map<string, Map<string, ServerMessage>>()
   private readonly held = new Map<string, { ids: Set<string>; until: number }>()
   private readonly matched = new Map<string, string>()
@@ -39,7 +42,7 @@ export class Hub {
       clock: o.clock, timing: o.timing, content: () => o.content.current, intact: h => o.content.intact(h),
       send: (id, m) => this.send(id, m), rtt: id => this.conns.get(id)?.rtt ?? 0,
       excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), misses: id => o.store.misses(id),
-      towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids),
+      towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids.filter(id => !isBot(id))),
       settled: s => this.persist(() => o.store.settled(s)), finished: (r, f) => this.persist(() => o.store.finished(r, f)),
       released: id => { this.homes.delete(id); queueMicrotask(() => this.sweep()) }
     }
@@ -51,6 +54,7 @@ export class Hub {
   close() {
     this.closing = true
     clearInterval(this.beat)
+    for (const b of this.bots.values()) b.stop()
     for (const r of this.rooms.values()) r.close()
     for (const c of this.conns.values()) c.socket.close(1001, 'Server restarting')
   }
@@ -84,7 +88,10 @@ export class Hub {
     if (socket.bufferedAmount > 2_000_000) return socket.terminate() // a stalled reader must resume cleanly
     socket.send(JSON.stringify(m))
   }
-  private send(id: string, m: ServerMessage) { const c = this.conns.get(id); if (c) this.write(c.socket, m) }
+  private send(id: string, m: ServerMessage) {
+    if (m.type === 'snapshot') this.bots.get(id)?.see(m.room)
+    const c = this.conns.get(id); if (c) this.write(c.socket, m)
+  }
 
   private receive(conn: Conn, text: string) {
     const receivedAt = this.clock.now(), { guest, socket } = conn
@@ -153,6 +160,7 @@ export class Hub {
       return 'ok'
     }
     if (!home) throw new CommandError('no_room', 'Join a room first')
+    if (m.type === 'configure' && home.members().some(isBot)) throw new CommandError('bad_rules', 'Bot matches have fixed rules')
     if (m.type === 'leave') { this.leave(home, guest.id); return 'ok' }
     return home.handle(guest.id, m, now)
   }
@@ -179,11 +187,37 @@ export class Hub {
       this.held.delete(code)
       for (const id of h.ids) if (this.matched.get(id) === code) this.matched.delete(id)
     }
+    for (const r of [...this.rooms.values()]) if (r.size && r.members().every(isBot)) for (const id of r.members()) {
+      this.bots.get(id)?.stop(); this.bots.delete(id) // a bot never stays behind
+      this.leave(r, id)
+    }
     for (const [code, r] of this.rooms) if (!r.size && !this.held.has(code)) { r.close(); this.rooms.delete(code) }
     this.queue = this.queue.filter(w => now - w.seen < queueTimeout)
   }
   exclusionsChanged(id: string) { const r = this.roomOf(id); if (r) { r.refreshPool(); r.settleClock() } }
   guestChanged(guest: Guest) { const c = this.conns.get(guest.id); if (c) c.guest = guest }
+
+  // ---- computer rival ----
+  /** Seats the player and a bot in a two-player duel that starts once the player is ready. */
+  practice(guest: Guest, level: BotLevel): QueueStatus {
+    if (!this.conns.has(guest.id)) throw new CommandError('not_connected', 'Connect before starting a match', true)
+    checkRules(duel, this.content.current)
+    this.depart(guest.id)
+    this.sweep()
+    const room = this.open(duel, true), bot = new BotPlayer(level, this.clock, {
+      send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id)
+    })
+    this.bots.set(bot.guest.id, bot)
+    this.enter(room, guest); this.enter(room, bot.guest) // the person is the host
+    room.settleClock()
+    return { status: 'matched', code: room.code }
+  }
+  private play(id: string, c: Command) {
+    const room = this.roomOf(id)
+    if (!room || this.closing) return
+    try { room.handle(id, c, this.clock.now()) } catch (e) { if (!(e instanceof CommandError)) console.error('Bot command failed', c.type, e) }
+    room.settleClock()
+  }
 
   // ---- quick match ----
   enqueue(guest: Guest, rules: Rules): QueueStatus {

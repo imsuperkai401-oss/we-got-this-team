@@ -5,6 +5,7 @@ import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import type { SQLInputValue } from 'node:sqlite'
 import type { Collection, MatchReview, Presentation, Rank, Report, Rules } from '../../../packages/contracts/index.ts'
+import { isBot } from './bot.ts'
 import type { Bundle } from './content.ts'
 import { footprint } from './deck.ts'
 import type { Guest, Settled } from './room.ts'
@@ -101,7 +102,7 @@ export class Store {
     const format = s.asked.stages.some(x => x.effect === 'flash') ? 'memory' : s.asked.stages.length > 1 && s.asked.stages[0]!.effect === 'still' ? q.category === 'dna' ? 'dna' : 'ladder' : q.category === 'connect' ? 'connect' : s.asked.stages[0]!.effect
     this.transaction(() => {
       for (const o of s.reveal.outcomes) {
-        if (o.result === 'skip' || o.result === 'forfeit') continue
+        if (o.result === 'skip' || o.result === 'forfeit' || isBot(o.playerId)) continue
         const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at)
           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at)
         if (!changes) continue
@@ -124,6 +125,7 @@ export class Store {
     this.transaction(() => {
       if (!this.run('INSERT OR IGNORE INTO matches VALUES(?,?,?,?)', review.matchId, Math.round(review.finishedAt), review.contest ? 1 : 0, JSON.stringify(review)).changes) return
       for (const p of review.players) {
+        if (isBot(p.id)) continue
         this.run('INSERT INTO match_players VALUES(?,?,?,?)', review.matchId, p.id, Math.round(review.finishedAt), JSON.stringify(frames))
         if (review.daily && review.contest) this.run('INSERT OR IGNORE INTO daily VALUES(?,?,?,?)', p.id, review.daily.date, review.daily.version, review.matchId)
       }

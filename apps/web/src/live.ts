@@ -73,6 +73,21 @@ export const leave = () => act(async () => {
   if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
   if (state.room) { try { await send({ type: 'leave' }) } finally { remember(null); patch({ room: null, review: null }) } }
 })
+/** Either player may join second and reset readiness, so repeat until it holds. */
+const readyUp = async () => {
+  for (let i = 0; i < 40 && (!state.room || state.room.phase === 'lobby'); i++) {
+    const room = state.room, me = room?.players.find(p => p.id === client.selfId)
+    if (room && room.players.length === room.rules.capacity && !me?.ready) await send({ type: 'ready', ready: true, revision: room.revision }).catch(() => {})
+    await new Promise(ok => setTimeout(ok, 250))
+  }
+}
+export type BotLevel = 'easy' | 'normal' | 'hard'
+export const playBot = (level: BotLevel) => act(async () => {
+  if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
+  await enter()
+  await client.post<QueueStatus>('/api/v1/practice', { level })
+  await readyUp()
+})
 export const quickMatch = () => act(async () => {
   await enter()
   let q = await client.post<QueueStatus>('/api/v1/queue', { rules: duel })
@@ -84,12 +99,7 @@ export const quickMatch = () => act(async () => {
       patch({ queue: 'idle' })
       if (q.status !== 'matched') return patch({ error: 'The search ended. Try again.' })
       await send({ type: 'join', code: q.code })
-      // Either player may join second and reset readiness, so repeat until it holds.
-      for (let i = 0; i < 40 && state.room?.phase === 'lobby'; i++) {
-        const me = state.room.players.find(p => p.id === client.selfId)
-        if (state.room.players.length === state.room.rules.capacity && !me?.ready) await send({ type: 'ready', ready: true, revision: state.room.revision }).catch(() => {})
-        await new Promise(ok => setTimeout(ok, 250))
-      }
+      await readyUp()
     } catch (e) { patch({ queue: 'idle', error: explain(e) }) }
   })()
 })

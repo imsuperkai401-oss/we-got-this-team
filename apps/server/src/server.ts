@@ -1,4 +1,5 @@
 // HTTP and WebSocket front door.
+import { isBotLevel } from './bot.ts'
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
@@ -172,6 +173,11 @@ export const startServer = async (config: Config, content = new ContentStore({ f
         if (!isRules(rules)) throw new HttpError(400, 'bad_rules', 'Invalid rules')
         return reply(res, hub.enqueue(me, rules))
       }
+    }
+    if (on === 'POST /api/v1/practice') {
+      const level = (await readJson(req))?.level
+      if (!isBotLevel(level)) throw new HttpError(400, 'bad_level', 'Choose easy, normal or hard')
+      return reply(res, hub.practice(me, level))
     }
     if (on === 'GET /api/v1/upcoming') {
       const room = hub.roomOf(me.id)

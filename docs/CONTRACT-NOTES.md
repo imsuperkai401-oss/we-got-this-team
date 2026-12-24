@@ -57,6 +57,10 @@ The contract file in the frontend ZIP matches the shared one exactly. The colour
 
 New screens (lobby, search for a rival, wager) reuse the existing panel styles and have not been reviewed by the designer. Party rooms, custom rules, daily quiz, spoiler settings and device linking work on the server but have no screens yet.
 
+## Computer rivals
+
+`POST /api/v1/practice` `{ level: 'easy' | 'normal' | 'hard' }` seats the caller (whose socket must be open) and a bot in a new two-player duel and returns `{ status: 'matched', code }`. Send `ready`; it starts by itself. The bot is an ordinary player whose ID starts with `bot:` and whose name says "bot". The shared contract is unchanged. Bots accept rematches, leave when the person leaves, and have no saved history. The person's solves count toward their Index.
+
 ## Private games
 
 With `ANIQ_PASSWORD` set, every page, picture, API call and socket needs a cookie from `POST /api/v1/enter` `{ password }`. Visitors without it get a small password page. The shared contract is unchanged. A normal duel now rises in difficulty (3 easy, 3 medium, 2 hard) when difficulty is `mixed`.

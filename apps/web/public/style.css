@@ -22,3 +22,5 @@
 .banner{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:20;background:#061934f7;border:var(--line);border-radius:14px;padding:10px 16px;font-size:14px;max-width:92vw}
 button:disabled{opacity:.5;cursor:default}
 .list button{gap:8px;flex-wrap:wrap}.list button.selected small{color:#0b3550}
+.solo{margin-top:10px}
+.level{justify-content:flex-start!important;padding-inline:18px!important}.level small{margin-left:auto;letter-spacing:0;text-transform:none;font-size:12px;color:inherit;opacity:.85}
