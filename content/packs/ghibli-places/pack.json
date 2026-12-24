@@ -1,0 +1,308 @@
+{
+  "pack": "ghibli-places",
+  "version": 1,
+  "assets": [
+    {
+      "id": "gp-spirited-away",
+      "file": "spirited-away-011.webp",
+      "frameId": "ghibli:spirited-away-011",
+      "subjectId": "spirited-away:landmark",
+      "animeId": "spirited-away",
+      "source": "https://www.ghibli.jp/works/chihiro/",
+      "credit": "© Studio Ghibli"
+    },
+    {
+      "id": "gp-howls-moving-castle",
+      "file": "howl-011.webp",
+      "frameId": "ghibli:howl-011",
+      "subjectId": "howls-moving-castle:landmark",
+      "animeId": "howls-moving-castle",
+      "source": "https://www.ghibli.jp/works/howl/",
+      "credit": "© Studio Ghibli"
+    },
+    {
+      "id": "gp-castle-in-the-sky",
+      "file": "laputa-036.webp",
+      "frameId": "ghibli:laputa-036",
+      "subjectId": "castle-in-the-sky:landmark",
+      "animeId": "castle-in-the-sky",
+      "source": "https://www.ghibli.jp/works/laputa/",
+      "credit": "© Studio Ghibli"
+    }
+  ],
+  "questions": [
+    {
+      "id": "gp-q-spirited-away",
+      "category": "places",
+      "target": "anime",
+      "acceptedIds": [
+        "spirited-away"
+      ],
+      "answer": "Spirited Away",
+      "explanation": "The bathhouse at night.",
+      "animeId": "spirited-away",
+      "subjectId": "spirited-away:landmark",
+      "tier": "medium",
+      "rationale": "The full landmark is iconic; the opening crop shows texture and architecture only.",
+      "spoilerScope": [
+        "spirited-away"
+      ],
+      "presentations": [
+        {
+          "id": "still",
+          "version": 1,
+          "kind": "still",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-spirited-away"
+              ],
+              "effect": "still"
+            }
+          ],
+          "notes": [
+            "The whole bathhouse, its oil flag and pine tree"
+          ]
+        },
+        {
+          "id": "zoom",
+          "version": 1,
+          "kind": "zoom",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-spirited-away"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.278,
+                0.278,
+                0.444,
+                0.444
+              ]
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "gp-spirited-away"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.1665,
+                0.1665,
+                0.667,
+                0.667
+              ]
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "gp-spirited-away"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "notes": [
+            "Red balcony, lit paper windows and green roof",
+            "The entrance roof and tower balcony",
+            "The whole bathhouse, its oil flag and pine tree"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": "Looked at by an AI assistant only. Needs a person to approve the picture, crops and usage."
+      }
+    },
+    {
+      "id": "gp-q-howls-moving-castle",
+      "category": "places",
+      "target": "anime",
+      "acceptedIds": [
+        "howls-moving-castle"
+      ],
+      "answer": "Howl's Moving Castle",
+      "explanation": "The moving castle crossing the hills.",
+      "animeId": "howls-moving-castle",
+      "subjectId": "howls-moving-castle:landmark",
+      "tier": "medium",
+      "rationale": "The full landmark is iconic; the opening crop shows texture and architecture only.",
+      "spoilerScope": [
+        "howls-moving-castle"
+      ],
+      "presentations": [
+        {
+          "id": "still",
+          "version": 1,
+          "kind": "still",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-howls-moving-castle"
+              ],
+              "effect": "still"
+            }
+          ],
+          "notes": [
+            "The whole castle on its legs"
+          ]
+        },
+        {
+          "id": "zoom",
+          "version": 1,
+          "kind": "zoom",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-howls-moving-castle"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.278,
+                0.278,
+                0.444,
+                0.444
+              ]
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "gp-howls-moving-castle"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.1665,
+                0.1665,
+                0.667,
+                0.667
+              ]
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "gp-howls-moving-castle"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "notes": [
+            "Stacked houses, pipes and riveted copper",
+            "The dome eyes, chimneys and jaw",
+            "The whole castle on its legs"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": "Looked at by an AI assistant only. Needs a person to approve the picture, crops and usage."
+      }
+    },
+    {
+      "id": "gp-q-castle-in-the-sky",
+      "category": "places",
+      "target": "anime",
+      "acceptedIds": [
+        "castle-in-the-sky"
+      ],
+      "answer": "Castle in the Sky",
+      "explanation": "Laputa floating above the clouds.",
+      "animeId": "castle-in-the-sky",
+      "subjectId": "castle-in-the-sky:landmark",
+      "tier": "medium",
+      "rationale": "The full landmark is iconic; the opening crop shows texture and architecture only.",
+      "spoilerScope": [
+        "castle-in-the-sky"
+      ],
+      "presentations": [
+        {
+          "id": "still",
+          "version": 1,
+          "kind": "still",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-castle-in-the-sky"
+              ],
+              "effect": "still"
+            }
+          ],
+          "notes": [
+            "The floating island with its great tree"
+          ]
+        },
+        {
+          "id": "zoom",
+          "version": 1,
+          "kind": "zoom",
+          "stages": [
+            {
+              "atMs": 0,
+              "assetIds": [
+                "gp-castle-in-the-sky"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.278,
+                0.278,
+                0.444,
+                0.444
+              ]
+            },
+            {
+              "atMs": 7000,
+              "assetIds": [
+                "gp-castle-in-the-sky"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0.1665,
+                0.1665,
+                0.667,
+                0.667
+              ]
+            },
+            {
+              "atMs": 14000,
+              "assetIds": [
+                "gp-castle-in-the-sky"
+              ],
+              "effect": "zoom",
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "notes": [
+            "Terraced stone arches with moss",
+            "The dome and the base of the tree",
+            "The floating island with its great tree"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "notes": "Looked at by an AI assistant only. Needs a person to approve the picture, crops and usage."
+      }
+    }
+  ]
+}

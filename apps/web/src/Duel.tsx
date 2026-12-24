@@ -1,0 +1,105 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, X } from 'lucide-react'
+import { AniqError } from '../../../packages/client/index.ts'
+import type { Room, SearchCatalogue, SearchEntry } from '../../../packages/contracts/index.ts'
+import { award, stageAt } from '../../../packages/rules/index.ts'
+import { prepare, search } from '../../../packages/search/index.ts'
+import { client, leave, send, useLive } from './live.ts'
+import { Picture } from './Picture.tsx'
+import { ping } from './sound.ts'
+
+const reasons: Record<string, string> = {
+  asset_replaced: 'A picture would not load, so everyone got a new one.', question_voided: 'That picture failed. It was replaced at no cost.',
+  waiting_for_player: 'Waiting for your rival to reconnect…', sudden_death: 'Sudden death!'
+}
+export function Duel({ room }: { room: Room }) {
+  const q = room.question!, reveal = room.reveal, me = room.players.find(p => p.id === client.selfId)!, rival = room.players.find(p => p.id !== me.id)!
+  const [ms, time] = useState(-1), [text, type] = useState(''), [selected, select] = useState(-1), [msg, say] = useState(''), [points, setPoints] = useState<number | null>(null)
+  const [loaded, setLoaded] = useState(''), { status } = useLive(), [catalogue, setCatalogue] = useState<SearchCatalogue | null>(null), input = useRef<HTMLInputElement>(null), busy = useRef(false), current = useRef(q.instanceId)
+  current.current = q.instanceId
+  const target = { matchId: room.matchId!, instanceId: q.instanceId }, started = ms >= 0 && ['scheduled', 'active'].includes(room.phase)
+  const rows = useMemo(() => catalogue ? search(catalogue, text) : [], [catalogue, text]), active = Math.max(0, selected)
+  const pinned = q.input.kind === 'search' ? `${q.input.target}/${q.input.catalogueVersion}` : ''
+
+  useEffect(() => { type(''); select(-1); say(''); setPoints(null); time(-1); input.current?.focus({ preventScroll: true }) }, [q.instanceId])
+  useEffect(() => {
+    if (q.input.kind !== 'search') return
+    let off = false
+    client.catalogue(q.input.target, q.input.catalogueVersion).then(c => { prepare(c); if (!off) setCatalogue(c) }).catch(() => say('Search is unavailable. Check your connection.'))
+    return () => { off = true }
+  }, [pinned])
+  // One shared timeline: everything derives from the server's start time.
+  useEffect(() => {
+    if (room.startAt === null || reveal) return
+    let frame = 0
+    const tick = () => { const n = client.serverNow() - room.startAt!; time(n < 0 ? -1 : Math.min(n, q.durationMs)); if (n < q.durationMs) frame = requestAnimationFrame(tick) }
+    tick()
+    return () => cancelAnimationFrame(frame)
+  }, [room.startAt, q.instanceId, !!reveal])
+  useEffect(() => { if (started) input.current?.focus({ preventScroll: true }) }, [started])
+
+  const ready = async () => {
+    if (q.input.kind === 'search') await client.catalogue(q.input.target, q.input.catalogueVersion).then(prepare).catch(() => {})
+    if (current.current !== q.instanceId) return
+    setLoaded(q.instanceId)
+    client.upcoming().then(u => { for (const a of u.assets) { const i = new Image(); i.src = a.url } }).catch(() => {}) // lookahead, straight from cache later
+  }
+  // Also repeats after a reconnect, because the server then asks for readiness again.
+  useEffect(() => {
+    if (loaded === q.instanceId && room.phase === 'preparing' && status === 'online') send({ type: 'prepared', ...target, hashes: q.assets.map(a => a.hash) }).catch(() => {})
+  }, [loaded, room.phase, status, q.instanceId])
+  const fault = () => { send({ type: 'fault', reason: 'decode', ...target }).catch(() => {}) }
+  const answer = async (entry: Pick<SearchEntry, 'id' | 'label'>) => {
+    if (busy.current || me.locked || !started) return
+    const typed = input.current?.value
+    busy.current = true
+    try {
+      const r = await send({ type: 'guess', selectedId: entry.id, ...target })
+      if (current.current !== target.instanceId || r.type !== 'ack') return
+      if (r.status === 'retry') { say(`${entry.label} · Try again`); ping(230); input.current?.focus({ preventScroll: true }) }
+      else { ping(880); if (q.input.kind === 'search') setPoints(award(q, r.serverAt - room.startAt!).total) }
+      if (input.current?.value === typed) { type(''); select(-1) } // keep anything typed since
+    } catch (e) { if (current.current === target.instanceId) say(e instanceof AniqError && e.code === 'late' ? 'Just too late' : 'Not sent · Try again') } finally { busy.current = false }
+  }
+  /** Recomputed against the field's current value, so fast typing can never send an older match. */
+  const submit = () => {
+    const now = input.current!.value
+    if (!now.trim() || !catalogue) return
+    const list = now === text ? rows : search(catalogue, now), pick = list[now === text ? active : 0]
+    if (pick) void answer(pick); else say('No match · Keep typing')
+  }
+  const stage = stageAt(q.stages, Math.max(0, ms)), remain = Math.max(0, q.durationMs - Math.max(0, ms)), mine = reveal?.outcomes.find(o => o.playerId === me.id), theirs = reveal?.outcomes.find(o => o.playerId === rival.id)
+  const label = { correct: 'Correct', miss: 'Missed', pass: 'Passed', timeout: 'Time up', skip: 'Skipped', forfeit: 'Left' }
+  const watching = me.eliminated
+  return <section className="game"><div className="row"><small>{q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : q.category}　/　{String(q.number).padStart(2, '0')} of {String(Math.max(q.number, room.rules.count)).padStart(2, '0')}</small><button aria-label="Leave match" className="circle" onClick={() => { if (confirm('Leave this match? Your rival wins.')) void leave() }}><X size={18} /></button></div>
+    <div className="glass scores"><img className="avatar" src="/you.webp" alt="" /><div className="ice">{me.name}<b>{me.score}</b></div><small>VS</small><div className="gold">{!rival.connected ? 'Reconnecting…' : rival.locked && !reveal ? '✓ Locked' : rival.name}<b>{rival.score}</b></div><img className="avatar" src="/ren.webp" alt="" /></div>
+    <h1>{reveal ? reveal.answer : q.prompt}</h1>
+    <Picture key={q.instanceId} question={q} stage={stage} elapsed={Math.max(0, ms)} open={ms >= 0 || !!reveal} reveal={!!reveal} onReady={ready} onFault={fault} />
+    {reveal ? <><p className="row"><b className="ice">{mine ? `${label[mine.result]} +${mine.delta}` : 'No points'}</b><Credit room={room} /><b className="gold">{rival.name} +{theirs?.delta ?? 0}</b></p>
+      <p className="note" role="status" style={{ textAlign: 'center' }}>{reasons[room.reason ?? ''] ?? (mine?.result === 'correct' ? `${mine.baseAward} picture + ${mine.speedAward} speed · Next up shortly` : 'Next up shortly')}</p></>
+      : <><div className="track"><div style={{ width: `${remain / q.durationMs * 100}%` }} /></div>
+        <div className="clock" role="timer" style={{ color: started && remain < 5000 ? '#ff8f8f' : 'white' }}>{ms < 0 ? 'Preparing…' : `${(remain / 1000).toFixed(3)}s`}<span>{q.stages.length > 1 ? `Clue ${stage + 1}/${q.stages.length} · ` : ''}+{Math.round(q.speedCap * remain / q.durationMs)} speed</span></div>
+        {me.locked || watching ? <div className="glass row" style={{ padding: 16 }}>{watching ? 'You are out' : points !== null ? `✓ Locked · +${points}` : 'Locked in'} · Waiting for {rival.name}</div>
+          : q.input.kind === 'choice' ? <div className="choices">{q.input.options.map(o => <button key={o.id} className="glass" disabled={!started} onClick={() => answer(o)}>{o.label}</button>)}</div> : null}</>}
+    {q.input.kind === 'search' && <div className={reveal || me.locked || watching ? 'away' : ''}>
+      <form onSubmit={e => { e.preventDefault(); submit() }}>
+        <input ref={input} role="combobox" aria-expanded={rows.length > 0} aria-controls="matches" aria-autocomplete="list" aria-activedescendant={rows.length ? `m${active}` : undefined} aria-label={q.prompt} tabIndex={reveal || me.locked ? -1 : 0}
+          autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="go" placeholder={q.input.target === 'anime' ? 'Search anime…' : `Search ${q.input.target}s…`} value={text}
+          onChange={e => { type(e.target.value); select(-1); say('') }}
+          onKeyDown={e => {
+            if (e.nativeEvent.isComposing || e.keyCode === 229) return
+            if (e.key === 'Escape') { type(''); select(-1) }
+            if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && rows.length) { e.preventDefault(); select((active + (e.key === 'ArrowDown' ? 1 : -1) + rows.length) % rows.length) }
+            if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) submit() }
+          }} />
+        <button className="primary" aria-label="Guess" onPointerDown={e => e.preventDefault()}><ArrowRight /></button>
+        {rows.length > 0 && !reveal && !me.locked && <div className="list" role="listbox" id="matches" aria-label="Matches">{rows.map((a, k) => <button type="button" role="option" id={`m${k}`} aria-selected={active === k} tabIndex={-1} key={a.id} className={active === k ? 'selected' : ''} onPointerDown={e => e.preventDefault()} onClick={() => answer(a)}>{a.label}{a.detail && <small>{a.detail}</small>}</button>)}</div>}
+      </form>
+      <div className="row hint"><span aria-live="polite">{msg || (text.trim() && catalogue && !rows.length ? 'No match · Keep typing' : reasons[room.reason ?? ''] ?? 'Unlimited guesses')}</span><button disabled={!started} onClick={() => { void send({ type: 'pass', ...target }).catch(() => {}) }}>Pass</button></div></div>}
+  </section>
+}
+function Credit({ room }: { room: Room }) {
+  const c = room.reveal!.credits[0]
+  if (!c) return null
+  return /^https:\/\//.test(c.source) ? <a className="note" style={{ margin: 0 }} href={c.source} target="_blank" rel="noreferrer">{c.credit} ↗</a> : <span className="note" style={{ margin: 0 }}>{c.credit}</span>
+}

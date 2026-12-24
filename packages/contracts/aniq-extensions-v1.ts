@@ -76,6 +76,8 @@ export type ContentStats = {
   fixturesEnabled: boolean
   playable: { questions: number; shows: number; byCategory: Record<string, number>; byTier: Record<Tier, number> }
   fixtures: number
+  /** Unapproved pictures loaded for a local preview. Never playable content. */
+  drafts: number
   genres: string[]
   categories: string[]
   series: { id: string; label: string; focusQuestions: number }[]

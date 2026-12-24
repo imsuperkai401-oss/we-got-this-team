@@ -8,7 +8,7 @@ import { categories, validatePacks } from './content-schema.ts'
 import type { Anime, BuiltAsset, Issue, Named, Pack, QuestionSource } from './content-schema.ts'
 
 export const contentRoot = resolve(import.meta.dirname, '../../../content')
-export type LiveQuestion = QuestionSource & { fixture: boolean; genres: string[]; franchise: string }
+export type LiveQuestion = QuestionSource & { fixture: boolean; draft: boolean; genres: string[]; franchise: string }
 export type Bundle = {
   version: string
   anime: Map<string, Anime>
@@ -40,7 +40,7 @@ export const loadPacks = (root = contentRoot, fixtures = false): Pack[] => {
 }
 const digest = (v: unknown) => createHash('sha256').update(JSON.stringify(v)).digest('hex').slice(0, 16)
 
-export const loadBundle = (root = contentRoot, fixtures = false): { bundle: Bundle; issues: Issue[] } => {
+export const loadBundle = (root = contentRoot, fixtures = false, drafts = false): { bundle: Bundle; issues: Issue[] } => {
   const { anime, named } = loadCatalogueSources(root)
   const packs = loadPacks(root, fixtures)
   const issues = validatePacks(packs, anime, named)
@@ -52,8 +52,8 @@ export const loadBundle = (root = contentRoot, fixtures = false): { bundle: Bund
     return !!a && !bad.has(id) && existsSync(join(root, 'build/assets', a.hash, 'full.webp'))
   }
   const questions = packs.flatMap(p => p.questions
-    .filter(q => q.review.status === 'published' && !bad.has(q.id) && q.presentations.every(x => x.stages.every(s => s.assetIds.every(available))))
-    .map(q => ({ ...q, fixture: !!p.fixture, genres: shows.get(q.animeId)!.genres, franchise: shows.get(q.animeId)!.franchise })))
+    .filter(q => (q.review.status === 'published' || (drafts && q.review.status === 'draft')) && !bad.has(q.id) && q.presentations.every(x => x.stages.every(s => s.assetIds.every(available))))
+    .map(q => ({ ...q, fixture: !!p.fixture, draft: q.review.status !== 'published', genres: shows.get(q.animeId)!.genres, franchise: shows.get(q.animeId)!.franchise })))
     .sort((a, b) => a.id < b.id ? -1 : 1)
   const catalogues: Bundle['catalogues'] = {}, members: Bundle['members'] = {}
   for (const [kind, rows] of [['anime', anime], ...Object.entries(named)] as [SearchKind, (Anime | Named)[]][]) {
@@ -68,17 +68,19 @@ export const loadBundle = (root = contentRoot, fixtures = false): { bundle: Bund
 export class ContentStore {
   readonly root: string
   readonly fixtures: boolean
+  readonly drafts: boolean
   current: Bundle
   issues: Issue[]
   private readonly catalogues = new Map<string, SearchCatalogue>()
   private readonly hashes = new Map<string, BuiltAsset>()
-  constructor(options: { root?: string; fixtures?: boolean } = {}) {
+  constructor(options: { root?: string; fixtures?: boolean; drafts?: boolean } = {}) {
     this.root = options.root ?? contentRoot
     this.fixtures = options.fixtures ?? false
+    this.drafts = options.drafts ?? false
     ;({ bundle: this.current, issues: this.issues } = this.load())
   }
   private load() {
-    const loaded = loadBundle(this.root, this.fixtures)
+    const loaded = loadBundle(this.root, this.fixtures, this.drafts)
     for (const c of Object.values(loaded.bundle.catalogues)) this.catalogues.set(`${c.kind}/${c.version}`, c)
     for (const a of loaded.bundle.assets.values()) this.hashes.set(a.hash, a)
     return loaded
@@ -97,7 +99,7 @@ export class ContentStore {
     try { return createHash('sha256').update(readFileSync(this.file(hash)!)).digest('hex').slice(0, 32) === hash } catch { return false }
   }
   stats(): ContentStats {
-    const b = this.current, real = b.questions.filter(q => !q.fixture)
+    const b = this.current, real = b.questions.filter(q => !q.fixture && !q.draft)
     const tally = (of: (q: LiveQuestion) => string) => real.reduce<Record<string, number>>((n, q) => { n[of(q)] = (n[of(q)] ?? 0) + 1; return n }, {})
     const focus = b.questions.filter(q => q.target !== 'anime').reduce<Record<string, number>>((n, q) => { n[q.animeId] = (n[q.animeId] ?? 0) + 1; return n }, {})
     return {
@@ -106,7 +108,7 @@ export class ContentStore {
         questions: real.length, shows: new Set(real.map(q => q.animeId)).size,
         byCategory: tally(q => q.category), byTier: { easy: 0, medium: 0, hard: 0, ...tally(q => q.tier) } as Record<Tier, number>
       },
-      fixtures: b.questions.length - real.length,
+      fixtures: b.questions.filter(q => q.fixture).length, drafts: b.questions.filter(q => q.draft).length,
       genres: [...new Set([...b.anime.values()].flatMap(a => a.genres))].sort(), categories: [...categories],
       series: Object.entries(focus).map(([id, focusQuestions]) => ({ id, label: b.anime.get(id)!.label, focusQuestions })).sort((a, z) => a.id < z.id ? -1 : 1)
     }

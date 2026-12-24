@@ -1,8 +1,8 @@
 # AniQ: systems
 
-Real-time, picture-only anime quiz. This repository holds the server, shared contract, client adapter, search, content tools and tests. The production web app is built separately and belongs in `apps/web`.
+Real-time, picture-only anime quiz. This repository holds the server, shared contract, client adapter, search, content tools and tests. The web app in `apps/web` was designed by ChatGPT and is connected to the live server.
 
-**There are 0 playable pictures.** No authorised artwork has been supplied. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
+**There are 0 playable pictures.** Three Studio Ghibli stills came with the frontend. They are drafts: they need a person to approve the usage and the crops, and they are not stored in this public repository. Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
 
 ## Run
 
@@ -16,11 +16,13 @@ npm install
 npm run start:fixtures
 ```
 
-This serves http://localhost:8787 with test fixtures. `npm start` runs without them (real packs only). There is no build step.
+This serves http://localhost:8787 with test fixtures. `npm start` runs without them (approved pictures only). Both commands bundle the web app first.
 
 | Command | What it does |
 |---|---|
 | `npm run check` | Type check, tests, content validation |
+| `npm run preview` | Play with unapproved draft pictures. Refused in production. Needs the originals in `content/packs/ghibli-places/originals` |
+| `npm run test:app` | Plays the real web app in two browsers (needs Playwright with Chromium) |
 | `npm run test:browser` | Two-browser harness (needs Playwright with Chromium) |
 | `npm run transcript` | Re-records the two-player transcript and example events |
 | `npm run content:ingest`, `content:validate`, `content:stats`, `content:contact-sheet` | See `content/packs/README.md` |
@@ -34,6 +36,7 @@ This serves http://localhost:8787 with test fixtures. `npm start` runs without t
 | `packages/client` | `createAniqClient`, plus `fixtures/events.json` with one real message per phase |
 | `packages/search` | `search(catalogue, query, limit = 5)` |
 | `packages/rules` | Scoring, stage timing, stake limit: the same code the server settles with |
+| `apps/web` | The web app. `src/live.ts` is the only file that talks to the server |
 | `apps/server` | HTTP, WebSocket, rooms, matchmaking, SQLite |
 | `content` | Title catalogue, picture packs, tools |
 | `docs` | `CONTRACT-NOTES.md` (read this first), recorded transcript |
@@ -67,7 +70,7 @@ If the dev proxy rewrites the Host header, set `ANIQ_ORIGINS=http://localhost:51
 
 ## Deploy
 
-Any host that runs one Node process with a persistent disk and WebSocket support, behind HTTPS. Build the frontend, point `ANIQ_WEB_ROOT` at it, and keep `ANIQ_DB` on the disk. Settings are in `.env.example`; a `Dockerfile` is included.
+Any host that runs one Node process with a persistent disk and WebSocket support, behind HTTPS. Install and build with `npm ci && npm run build`, start with `node apps/server/src/main.ts`, set `NODE_ENV=production`, and keep `ANIQ_DB` on the disk. The server finds the built web app by itself; `ANIQ_WEB_ROOT` overrides it. Run one instance only. Settings are in `.env.example`; a `Dockerfile` is included.
 
 ```bash
 docker build -t aniq . && docker run -p 8787:8787 -v aniq-data:/data aniq

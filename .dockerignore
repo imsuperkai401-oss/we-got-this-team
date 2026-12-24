@@ -4,3 +4,4 @@ data
 .env
 *.tar.gz
 content/build/test-fixtures
+content/packs/*/originals

@@ -32,7 +32,8 @@ export class AniqError extends Error {
 }
 export type AniqClient = ReturnType<typeof createAniqClient>
 
-const newId = () => globalThis.crypto.randomUUID()
+// randomUUID only exists on HTTPS pages and localhost; phones on a home network use plain HTTP.
+const newId = () => [...globalThis.crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('')
 const syncSamples = 5
 
 export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) => {

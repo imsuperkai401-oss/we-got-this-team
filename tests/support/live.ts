@@ -12,7 +12,7 @@ import { fixtures, questionOf, wrongFor } from './world.ts'
 export type Live = Awaited<ReturnType<typeof serve>>
 export const serve = async (timing: Partial<Timing> = {}, config: Partial<Config> = {}) => {
   const app = await startServer({
-    host: '127.0.0.1', port: 0, database: ':memory:', production: false, fixtures: true, origins: [], trustProxy: false, maxRooms: 100, webRoot: null,
+    host: '127.0.0.1', port: 0, database: ':memory:', production: false, fixtures: true, drafts: false, origins: [], trustProxy: false, maxRooms: 100, webRoot: null,
     timing: { ...defaultTiming, leadMs: 100, revealMs: 60, ...timing }, ...config
   }, fixtures())
   return { ...app, url: `http://127.0.0.1:${app.port}`, stop: () => { for (const b of Bot.all) b.client.close(); return app.stop() } }

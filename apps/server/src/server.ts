@@ -36,7 +36,7 @@ const cleanName = (v: unknown) => {
   return s
 }
 
-export const startServer = async (config: Config, content = new ContentStore({ fixtures: config.fixtures })) => {
+export const startServer = async (config: Config, content = new ContentStore({ fixtures: config.fixtures, drafts: config.drafts })) => {
   const store = new Store(config.database)
   const hub = new Hub({ clock: systemClock, timing: config.timing, store, content, maxRooms: config.maxRooms })
   const arrivals = new Map<string, { count: number; reset: number }>()
@@ -59,11 +59,13 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     res.end(JSON.stringify(body))
   }
   const cookie = (token: string) => ({ 'set-cookie': `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${config.production ? '; Secure' : ''}` })
-  const file = async (res: ServerResponse, path: string, cache: string, head: boolean) => {
+  const file = async (req: IncomingMessage, res: ServerResponse, path: string, cache: string) => {
     const info = await stat(path).catch(() => null)
     if (!info?.isFile()) return false
-    res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream', 'content-length': info.size, 'cache-control': cache })
-    if (head) res.end(); else createReadStream(path).on('error', () => res.destroy()).pipe(res)
+    const etag = `"${info.size.toString(36)}-${Math.round(info.mtimeMs).toString(36)}"`
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, { etag, 'cache-control': cache }).end(); return true }
+    res.writeHead(200, { 'content-type': types[extname(path)] ?? 'application/octet-stream', 'content-length': info.size, 'cache-control': cache, etag })
+    if (req.method === 'HEAD') res.end(); else createReadStream(path).on('error', () => res.destroy()).pipe(res)
     return true
   }
 
@@ -75,15 +77,15 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     const image = /^\/assets\/([0-9a-f]{32})(?:\/(\d{2,4}))?\.webp$/.exec(path)
     if (image && method === 'GET') {
       const at = content.file(image[1]!, image[2] ? Number(image[2]) : undefined)
-      if (at && await file(res, at, 'public, max-age=31536000, immutable', req.method === 'HEAD')) return
+      if (at && await file(req, res, at, 'public, max-age=31536000, immutable')) return
       throw new HttpError(404, 'not_found', 'No such image')
     }
     if (!path.startsWith('/api/')) {
       if (config.webRoot && method === 'GET') {
         const root = resolve(config.webRoot), at = resolve(root, '.' + decodeURIComponent(path))
         if (at === root || at.startsWith(root + sep)) {
-          if (await file(res, at, path.startsWith('/assets/') ? 'public, max-age=3600' : 'no-cache', req.method === 'HEAD')) return
-          if (!extname(path) && await file(res, join(root, 'index.html'), 'no-cache', req.method === 'HEAD')) return
+          if (await file(req, res, at, 'no-cache')) return
+          if (!extname(path) && await file(req, res, join(root, 'index.html'), 'no-cache')) return
         }
       }
       throw new HttpError(404, 'not_found', 'Not found')

@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+
 const n = (name: string, fallback: number) => {
   const raw = process.env[name]
   if (raw === undefined || raw === '') return fallback
@@ -17,18 +20,21 @@ export const defaultTiming: Timing = {
 export const loadConfig = () => {
   const production = process.env.NODE_ENV === 'production'
   const fixtures = process.env.ANIQ_FIXTURES === '1'
+  const drafts = process.env.ANIQ_DRAFTS === '1'
   if (production && fixtures) throw new Error('Test fixtures cannot be enabled in production')
+  if (production && drafts) throw new Error('Unapproved draft pictures cannot be enabled in production')
+  const web = resolve(import.meta.dirname, '../../web/public')
   return {
     host: process.env.HOST || '0.0.0.0',
     port: n('PORT', 8787),
     database: process.env.ANIQ_DB || 'data/aniq.sqlite',
-    production, fixtures,
+    production, fixtures, drafts,
     /** Extra browser origins allowed to open the socket, comma separated. Same-origin is always allowed. */
     origins: (process.env.ANIQ_ORIGINS ?? '').split(',').map(s => s.trim()).filter(Boolean),
     trustProxy: process.env.ANIQ_TRUST_PROXY === '1',
     maxRooms: n('ANIQ_MAX_ROOMS', 2_000),
-    /** Optional built frontend directory to serve from the same origin. */
-    webRoot: process.env.ANIQ_WEB_ROOT || null,
+    /** Built frontend served from the same origin. Defaults to apps/web/public once built. */
+    webRoot: process.env.ANIQ_WEB_ROOT || (existsSync(join(web, 'app.js')) ? web : null),
     timing: defaultTiming
   }
 }

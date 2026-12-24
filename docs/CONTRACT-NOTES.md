@@ -39,6 +39,24 @@ Socket close codes: `4001` opened in another tab (do not reconnect), `1008` floo
 | `POST /api/v1/reports`, `POST /api/v1/telemetry/presentation` | Bad-crop reports, presentation timing |
 | `/assets/{hash}/480.webp`, `/768.webp` | Smaller versions. Still report the contract `hash` in `prepared`. |
 
+`GET /api/v1/content` also returns `drafts`: unapproved pictures loaded by `ANIQ_DRAFTS=1`. They are never counted in `playable`.
+
+## Connecting the web app: what changed from the frontend demo
+
+The contract file in the frontend ZIP matches the shared one exactly. The colours, layout, artwork and type are unchanged. These parts differ because the demo simulated them:
+
+| Demo | Live app |
+|---|---|
+| Simulated rival "Ren" and local scores | Real rival, server scores. Ren's portrait is used for every rival |
+| "Ghibli Duel" starts at once | "Find a rival" (Quick Match) |
+| Zoom Out / Full Frame start a game | Create room / Full pictures only, plus a code field, lobby and invite link |
+| "Next picture" button | Advances by itself, on the server's clock |
+| Three hard-coded film pages in the Index | The player's real collection |
+| 25 titles in search | The full versioned catalogue |
+| One fixed zoom | Every presentation in the contract |
+
+New screens (lobby, search for a rival, wager) reuse the existing panel styles and have not been reviewed by the designer. Party rooms, custom rules, daily quiz, spoiler settings and device linking work on the server but have no screens yet.
+
 ## Proposed for v2 (not implemented)
 
 1. A private `award` in the guess `ack`, instead of deriving it from `serverAt`.

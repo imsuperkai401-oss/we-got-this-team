@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -11,7 +12,7 @@ import type { Pack, PackSource } from '../apps/server/src/content-schema.ts'
 import { loadConfig } from '../apps/server/src/config.ts'
 import { ingest } from '../content/tools/ingest.ts'
 
-const { anime, named } = loadCatalogueSources(), base = loadPacks(undefined, true)[0]!
+const { anime, named } = loadCatalogueSources(), base = loadPacks(undefined, true).find(p => p.fixture)!
 const broken = (change: (p: Pack) => void) => { const p = structuredClone(base); change(p); return validatePacks([p], anime, named).filter(i => i.level === 'error').map(i => i.message).join('|') }
 const pick = (p: Pack, c: string) => p.questions.find(q => q.category === c)!
 let root: string
@@ -59,4 +60,14 @@ test('fixtures never count as playable and cannot run in production', () => {
   assert.equal(new ContentStore().current.questions.length, 0)
   const saved = { ...process.env }; Object.assign(process.env, { NODE_ENV: 'production', ANIQ_FIXTURES: '1' })
   try { assert.throws(loadConfig, /cannot be enabled/) } finally { process.env = saved }
+})
+
+test('draft pictures are off by default and never count as playable', () => {
+  const draft = new ContentStore({ drafts: true }), normal = new ContentStore()
+  assert.equal(normal.current.questions.filter(q => q.draft).length, 0)
+  assert.equal(normal.stats().drafts, 0)
+  assert.deepEqual(draft.stats().playable, normal.stats().playable)
+  const env = { ...process.env, NODE_ENV: 'production', ANIQ_DRAFTS: '1', ANIQ_DB: ':memory:', PORT: '0' }
+  const run = spawnSync(process.execPath, ['apps/server/src/main.ts'], { env, encoding: 'utf8', timeout: 10_000 })
+  assert.notEqual(run.status, 0); assert.match(run.stderr, /cannot be enabled in production/)
 })

@@ -1,3 +1,10 @@
+FROM node:22-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json tsconfig.json ./
+COPY packages ./packages
+COPY apps ./apps
+RUN npm ci && npm run build
+
 FROM node:22-slim
 WORKDIR /app
 ENV NODE_ENV=production ANIQ_DB=/data/aniq.sqlite
@@ -5,6 +12,7 @@ COPY package.json package-lock.json ./
 COPY packages ./packages
 COPY apps ./apps
 COPY content ./content
+COPY --from=build /app/apps/web/public/app.js ./apps/web/public/app.js
 RUN npm ci --omit=dev && mkdir /data && chown node /data
 USER node
 VOLUME /data

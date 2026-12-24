@@ -1,0 +1,68 @@
+// AniQ production screens. Visual design by ChatGPT (Lunar Glass); live data from the AniQ server.
+import { useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { ArrowRight, BookOpen, ChartNoAxesColumn, Check, ChevronRight, Image, ScanSearch, Settings, SunMoon, Swords, User, X } from 'lucide-react'
+import type { Room } from '../../../packages/contracts/index.ts'
+import { Duel } from './Duel.tsx'
+import { boot, clearError, client, createRoom, invite, joinRoom, leave, loadCollection, quickMatch, rematch, save, setReady, useLive } from './live.ts'
+import { ping } from './sound.ts'
+
+function Brand() { return <div className="brand">Ani<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="48" cy="48" r="36" fill="none" stroke="#a1f5ff" strokeWidth="13" strokeDasharray="192 45" /><path stroke="#a1f5ff" strokeWidth="13" d="M60 65 87 92" /><path d="M25 48Q48 21 71 48Q48 75 25 48" fill="#ffd3ae" /><circle cx="48" cy="48" r="9" fill="#0a192a" /><circle cx="51" cy="45" r="3" fill="white" /><path stroke="#ffcbab" strokeWidth="13" strokeDasharray="7 3" fill="none" d="M71 20Q87 32 84 48" /></svg></div> }
+const stars = Array.from({ length: 26 }, (_, i) => <i className="particle" key={i} style={{ left: (i * 53 % 99) + '%', top: (i * 39 % 100) + '%', animationDelay: -i * .72 + 's' }} />)
+const tabs = [['Play', Swords], ['Index', BookOpen], ['Stats', ChartNoAxesColumn], ['Profile', User]] as const
+const rankName = { none: '', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', star: 'Gold ★' }
+
+function App() {
+  const { user, room, queue, error, status, content, collection, review, busy } = useLive()
+  const [page, go] = useState('Play'), [compact, resize] = useState(false)
+  useEffect(() => { void boot() }, [])
+  useEffect(() => { const v = visualViewport; function fit() { resize(!!v && v.height < innerHeight * .78) } v?.addEventListener('resize', fit); return () => v?.removeEventListener('resize', fit) }, [])
+  useEffect(() => { if (page === 'Index' || page === 'Stats') loadCollection() }, [page])
+  const on = !!room?.question, active = !!room || queue !== 'idle', home = !active && page === 'Play'
+  const empty = !!content && !content.playable.questions && !content.fixtures && !content.drafts
+  const close = <button aria-label="Home" className="circle" onClick={() => go('Play')}><X size={18} /></button>
+  return <div className={(active ? 'playing ' : '') + (compact && on ? 'compact' : '')} style={compact && on ? { top: visualViewport?.offsetTop } : undefined}>
+    <div className={'scene ' + (!home ? 'dim' : '')}>{stars}</div>
+    {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting…'}</div>}
+    <header><button aria-label="AniQ home" disabled={active} onClick={() => go('Play')}><Brand /></button>{!active && <nav>{tabs.map(([label, Icon]) => <button key={label} className={page === label ? 'on' : ''} onClick={() => go(label)}><Icon size={20} />{label}</button>)}</nav>}<div className="profile">{!active && <button aria-label="Settings" className="circle" onClick={() => go('Settings')}><Settings size={20} /></button>}<img className="avatar" src="/you.webp" alt="" /></div></header>
+    <main>{room ? on ? <Duel room={room} /> : <section className="panel">{room.phase === 'lobby' ? <Lobby room={room} busy={busy} /> : room.phase === 'wager' ? <Wager room={room} /> : <Results room={room} review={review} busy={busy} />}</section>
+      : queue !== 'idle' ? <section className="panel"><h2>Finding a rival</h2><p role="status">Waiting for another player to search for a match. This only pairs you with real people, so it can take a while.</p><button className="glass" onClick={leave}>Cancel</button></section>
+      : home ? <section className="menu"><Brand /><div className="tag">Every frame counts.</div>
+        <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
+        <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
+        <button className="glass daily" disabled={busy || empty} onClick={() => { ping(); void quickMatch() }}><span><small>Quick match</small>Find a rival</span><ArrowRight /></button>
+        <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Preview · ${content.drafts} unapproved pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
+      : <section className="panel"><div className="row"><h2>{page}</h2>{close}</div>
+        {page === 'Play Versus' && <><p>Challenge a friend. Create a room and share its link, or enter their code. You both see the same pictures; type a title and press Enter as often as you like in 20 seconds.</p>
+          <button className="primary" disabled={busy || empty} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" disabled={busy || empty} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
+          <form onSubmit={e => { e.preventDefault(); void joinRoom(new FormData(e.currentTarget).get('code') as string) }}><input name="code" className="join" aria-label="Room code" placeholder="Code" maxLength={6} minLength={6} required autoComplete="off" autoCapitalize="characters" /><button className="primary" aria-label="Join room" disabled={busy}><ArrowRight /></button></form></>}
+        {page === 'Profile' && <><p>Your player name</p><form onSubmit={e => { e.preventDefault(); save({ name: String(new FormData(e.currentTarget).get('player')).trim().slice(0, 12) || user.name }); go('Play') }}><input name="player" aria-label="Player name" defaultValue={user.name} maxLength={12} /><button className="primary" aria-label="Save"><Check /></button></form></>}
+        {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button></>}
+        {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}</>}
+        {page === 'Stats' && <>{([['Matches', user.games], ['Personal best', user.best], ['Shows solved', collection?.cards.length ?? 0]] as const).map(([k, v]) => <div key={k} className="row item">{k}<b className="ice">{v}</b></div>)}</>}
+      </section>}</main></div>
+}
+const lobbyNotes: Record<string, string> = { pool_empty: 'No pictures match this room.', prepare_timeout: 'A player’s pictures did not load in time. Ready up to try again.', boss_unavailable: 'No boss is available.' }
+function Lobby({ room, busy }: { room: Room; busy: boolean }) {
+  const [note, say] = useState(''), me = room.players.find(p => p.id === client.selfId), full = room.players.length > 1
+  return <><div className="row"><h2>Your room</h2><button aria-label="Leave room" className="circle" onClick={leave}><X size={18} /></button></div>
+    <div className="code ice">{room.code}</div>
+    <button className="glass" onClick={async () => say(await invite(room.code))}>Invite a friend</button>{note && <p role="status" style={{ wordBreak: 'break-all' }}>{note}</p>}
+    <p>{Math.min(room.rules.count, room.eligible)} pictures · {room.rules.hints ? 'Clues widen over time' : 'Full pictures only'} · 20 seconds each</p>
+    {room.players.map(p => <div className="item row" key={p.id}><span>{p.name}{p.id === client.selfId ? ' (you)' : ''}</span><b className={p.ready ? 'ice' : ''}>{!p.connected ? 'Offline' : p.ready ? 'Ready' : 'Not ready'}</b></div>)}
+    {!full && <div className="item row">Waiting for a rival…</div>}
+    {lobbyNotes[room.reason ?? ''] && <p role="status">{lobbyNotes[room.reason!]}</p>}
+    <button className={me?.ready ? 'glass' : 'primary'} disabled={busy || !full || !room.eligible} onClick={() => { ping(); void setReady(!me?.ready) }}>{me?.ready ? 'Not ready' : 'Ready'}</button></>
+}
+function Wager({ room }: { room: Room }) {
+  const me = room.players.find(p => p.id === client.selfId)!, max = Math.min(100, Math.floor(me.score / 10)), pick = (amount: number | 'skip') => { void client.send({ type: 'wager', matchId: room.matchId!, amount }).catch(() => {}) }
+  return <><h2>Final Boss</h2><p>One hard picture. Risk points, play for free, or skip it.</p>{me.locked ? <p role="status">Decision locked. Waiting for your rival…</p> : <>{max > 0 && <button className="primary" onClick={() => pick(max)}>Risk {max}</button>}<button className="glass" onClick={() => pick(0)}>Play free</button><button className="glass" onClick={() => pick('skip')}>Skip</button></>}</>
+}
+const endings: Record<string, string> = { opponents_left: 'Your rival left the match.', technical_fault: 'Pictures kept failing, so nobody won or lost.', everyone_left: 'The match was cancelled.' }
+function Results({ room, review, busy }: { room: Room; review: ReturnType<typeof useLive>['review']; busy: boolean }) {
+  const me = room.players.find(p => p.id === client.selfId)!, rival = room.players.find(p => p.id !== me.id), won = room.winnerIds.includes(me.id)
+  return <div className="result"><h1>{room.phase === 'cancelled' ? 'No contest' : won && room.winnerIds.length > 1 ? 'Draw' : won ? 'Victory' : `${rival?.name ?? 'Rival'} wins`}</h1><h2><span className="ice">{me.score}</span> vs <span className="gold">{rival?.score ?? 0}</span></h2><p role="status">{endings[room.reason ?? ''] ?? 'Round review'}</p>
+    {review?.questions.map(x => <div key={x.question.instanceId} className="item row"><img src={x.question.assets.at(-1)!.url} alt="" />{x.answer}<b>+{x.outcomes.find(o => o.playerId === me.id)?.delta ?? 0}</b></div>)}
+    <button className="primary" disabled={busy || me.ready || !rival?.connected} onClick={() => { ping(); void rematch() }}>{me.ready ? `Waiting for ${rival?.name}` : rival?.ready ? `Accept rematch` : 'Rematch'}</button><button className="glass" onClick={leave}>Home</button></div>
+}
+createRoot(document.getElementById('root')!).render(<App />)

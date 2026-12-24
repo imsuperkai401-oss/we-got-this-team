@@ -1,0 +1,115 @@
+// Connects the screens to the real server. No scores, rivals or answers are invented here.
+import { useSyncExternalStore } from 'react'
+import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
+import { duel } from '../../../packages/contracts/index.ts'
+import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room } from '../../../packages/contracts/index.ts'
+
+export type User = { name: string; sound: boolean; games: number; best: number }
+const load = <T,>(key: string, fallback: T): T => { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') } } catch { return fallback } }
+const keep = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* private mode: play on without saving */ } }
+const remember = (code: string | null) => { try { if (code) sessionStorage.setItem('aniqRoom', code); else sessionStorage.removeItem('aniqRoom') } catch { /* ignore */ } }
+const lastRoom = () => { try { return sessionStorage.getItem('aniqRoom') } catch { return null } }
+
+const texts: Record<string, string> = {
+  room_not_found: 'That room does not exist or has closed.', room_full: 'That room is full.', match_in_progress: 'That match has already started.',
+  pool_empty: 'No pictures are available for this match yet.', disconnected: 'Could not reach the server. Try again.', in_match: 'Leave your current match first.'
+}
+export const client = createAniqClient(location.origin)
+type State = { user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
+let state: State = {
+  user: load<User>('aniq1', { name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0 }),
+  room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
+}
+const listeners = new Set<() => void>()
+const patch = (p: Partial<State>) => { state = { ...state, ...p }; for (const l of [...listeners]) l() }
+export const useLive = () => useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l) } }, () => state)
+export const live = () => state
+
+const explain = (e: unknown) => e instanceof AniqError ? texts[e.code] ?? e.message : 'Something went wrong. Try again.'
+export const clearError = () => patch({ error: '' })
+/** Runs one user action. Shows a readable message if it fails. */
+const act = async (run: () => Promise<unknown>) => {
+  if (state.busy) return
+  patch({ busy: true, error: '' })
+  try { await run() } catch (e) { patch({ error: explain(e) }) } finally { patch({ busy: false }) }
+}
+export const send = (c: Command) => client.send(c)
+const enter = async () => { await client.guest(state.user.name, 'you'); await client.connect() }
+
+let startedFor = -1, reviewed = ''
+client.onStatus(status => patch({ status }))
+client.subscribe(m => {
+  if (m.type !== 'snapshot') return
+  const room = m.room
+  patch({ room }); remember(room.code)
+  // Once everyone is ready the host's device starts, so nobody has to press a third button.
+  if (room.phase === 'lobby' && room.hostId === m.selfId && room.eligible > 0 && room.players.length > 1 && room.players.every(p => p.ready && p.connected) && startedFor !== room.revision) {
+    startedFor = room.revision
+    client.send({ type: 'start', revision: room.revision }).catch(e => { if (!(e instanceof AniqError && e.retryable)) patch({ error: explain(e) }) })
+  }
+  if ((room.phase === 'results' || room.phase === 'cancelled') && room.matchId && reviewed !== room.matchId) {
+    reviewed = room.matchId
+    const me = room.players.find(p => p.id === m.selfId)
+    if (room.phase === 'results' && me) save({ games: state.user.games + 1, best: Math.max(state.user.best, me.score) })
+    client.get<MatchReview>(`/api/v1/matches/${room.matchId}/review`).then(review => patch({ review })).catch(() => {})
+  }
+  if (room.phase === 'preparing' && state.review) patch({ review: null })
+})
+
+export const save = (p: Partial<User>) => {
+  const user = { ...state.user, ...p }
+  patch({ user }); keep('aniq1', user)
+  if (p.name && client.status === 'online') client.guest(user.name, 'you').catch(() => {})
+}
+export const createRoom = (hints: boolean) => act(async () => { await enter(); await send({ type: 'create', rules: { ...duel, hints } }) })
+export const joinRoom = (code: string) => act(async () => { await enter(); await send({ type: 'join', code: code.trim().toUpperCase() }) })
+export const setReady = (ready: boolean) => act(async () => {
+  try { await send({ type: 'ready', ready, revision: state.room!.revision }) } catch (e) {
+    if (!(e instanceof AniqError && e.code === 'stale_revision')) throw e // the lobby moved on; the new state is on screen
+  }
+})
+export const rematch = () => act(() => send({ type: 'rematch', matchId: state.room!.matchId! }))
+export const leave = () => act(async () => {
+  if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
+  if (state.room) { try { await send({ type: 'leave' }) } finally { remember(null); patch({ room: null, review: null }) } }
+})
+export const quickMatch = () => act(async () => {
+  await enter()
+  let q = await client.post<QueueStatus>('/api/v1/queue', { rules: duel })
+  patch({ queue: q.status })
+  void (async () => {
+    try {
+      while (state.queue === 'waiting' && q.status === 'waiting') { await new Promise(ok => setTimeout(ok, 1500)); if (state.queue === 'waiting') q = await client.get<QueueStatus>('/api/v1/queue') }
+      if (state.queue === 'idle') return
+      patch({ queue: 'idle' })
+      if (q.status !== 'matched') return patch({ error: 'The search ended. Try again.' })
+      await send({ type: 'join', code: q.code })
+      // Either player may join second and reset readiness, so repeat until it holds.
+      for (let i = 0; i < 40 && state.room?.phase === 'lobby'; i++) {
+        const me = state.room.players.find(p => p.id === client.selfId)
+        if (state.room.players.length === state.room.rules.capacity && !me?.ready) await send({ type: 'ready', ready: true, revision: state.room.revision }).catch(() => {})
+        await new Promise(ok => setTimeout(ok, 250))
+      }
+    } catch (e) { patch({ queue: 'idle', error: explain(e) }) }
+  })()
+})
+export const loadContent = () => client.get<ContentStats>('/api/v1/content').then(content => patch({ content })).catch(() => {})
+export const loadCollection = () => { client.get<Collection>('/api/v1/me/collection').then(collection => patch({ collection })).catch(() => {}) }
+
+/** Reload returns to the same seat; an invite link opens its room. */
+export const boot = async () => {
+  void loadContent()
+  const invite = new URLSearchParams(location.search).get('room'), last = lastRoom()
+  if (invite) history.replaceState(null, '', '/')
+  if (last && last !== invite?.toUpperCase()) {
+    try { await client.connect(); await send({ type: 'resume', code: last, lastRevision: -1 }); if (!invite) return } catch { remember(null) }
+  }
+  if (invite) await joinRoom(invite)
+}
+export const inviteLink = (code: string) => `${location.origin}/?room=${code}`
+/** Copies on HTTPS, uses the share sheet on phones, and otherwise reports that the code must be read out. */
+export const invite = async (code: string): Promise<string> => {
+  const url = inviteLink(code)
+  try { if (navigator.share) { await navigator.share({ title: 'AniQ', text: `Join my AniQ duel: ${code}`, url }); return 'Shared' } } catch { return '' }
+  try { await navigator.clipboard.writeText(url); return 'Link copied' } catch { return url }
+}

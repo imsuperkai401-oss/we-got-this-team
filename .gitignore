@@ -4,3 +4,6 @@ content/build/
 *.log
 .env
 aniq-source.tar.gz
+apps/web/public/app.js
+# Pictures stay out of this public repository
+content/packs/*/originals/
