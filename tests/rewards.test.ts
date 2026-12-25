@@ -72,6 +72,7 @@ test('cosmetics: unique, earnable, and only owned items can be worn', () => {
   const p = emptyProfile()
   assert.equal(equip(p, { avatar: 'avatar-3', badge: null }), null); assert.equal(p.equipped.avatar, 'avatar-3')
   assert.match(equip(p, { frame: 'frame-eclipse' })!, /locked/); assert.match(equip(p, { frame: 'avatar-1' })!, /Unknown item/); assert.match(equip(p, { hat: 'x' })!, /Unknown slot/); assert.match(equip(p, { __proto__x: 1 })!, /Unknown slot/); assert.match(equip(p, { avatar: null })!, /Unknown item/)
+  for (const n of [6, 7, 8, 9]) assert.equal(equip(p, { avatar: `avatar-${n}` }), null, 'the four newer portraits are free starters'); assert.match(equip(p, { avatar: 'avatar-10' })!, /Unknown item/)
   p.xp = 100_000; assert.equal(equip(p, { frame: 'frame-eclipse' }), null)
 })
 test('a saved match is recorded once, however often it is reported', () => {

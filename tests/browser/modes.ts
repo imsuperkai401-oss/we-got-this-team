@@ -34,7 +34,7 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
         if (document.querySelector('.result h1')) return 'result'
         const h = [...document.querySelectorAll('h2')].some(h => h.textContent === 'Final Boss'); if (h && last !== 'boss') return 'boss'
         const at = document.querySelector('.game small')?.textContent ?? ''
-        return document.querySelector('.track') && /^\d/.test(document.querySelector('.clock')?.textContent ?? '') && !document.querySelector('.away') && at !== last ? at : false
+        return document.querySelector('.dial') && /^\d/.test(document.querySelector('.clock')?.textContent ?? '') && !document.querySelector('.away') && at !== last ? at : false
       }, last, { timeout: 15_000 }).then((h: any) => h.jsonValue()) as string
       if (now === 'result') break
       last = now

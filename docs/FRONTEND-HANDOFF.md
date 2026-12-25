@@ -1,6 +1,6 @@
 # Frontend handoff: progression and live match data
 
-For the designer. The server, types and client helpers below are done and tested. **No screen shows them yet**, and no style, artwork or layout was changed. `aniq-contract-v1.ts` is untouched; everything here is additive.
+For the designer. The server, types and client helpers below are done and tested, and the Lunar Glass screens now use them. Not on screen yet: history beyond the latest 20 matches, genre and format statistics, and players waiting in other modes. `aniq-contract-v1.ts` is untouched; everything here is additive.
 
 Types: `packages/contracts/aniq-progress-v1.ts`. Helpers: `packages/client/events.ts`. All calls are same-origin JSON with the session cookie, through `client.get(...)` and `client.post(path, body, method)`.
 
@@ -68,13 +68,13 @@ The `ack` for a correct guess carries two extra fields (`Receipt`). Show these i
 
 `lines` always add up to `xp` (the example is shortened). Use `label` as it comes.
 
-## Cosmetics needing artwork
+## Cosmetics
 
-The server knows only IDs and names; the art is yours. Nothing is sold. `avatarId` in the shared contract is still the picture chosen in the profile editor; the `avatar` slot is separate, and `null` is allowed in `badge` and `title`.
+The server knows only IDs and names; the art lives in `apps/web`. The profile editor's portrait numbers 0 to 9 match `avatar-0` to `avatar-9`. Nothing is sold. `avatarId` in the shared contract is still the picture chosen in the profile editor; the `avatar` slot is separate, and `null` is allowed in `badge` and `title`.
 
 | Slot | Items |
 |---|---|
-| `avatar` | `avatar-0` Frost (starter); `avatar-1` Ren (starter); `avatar-2` Iris (starter); `avatar-3` Ember (starter); `avatar-4` Kitsune (starter); `avatar-5` Rose (starter) |
+| `avatar` | `avatar-0` Frost (starter); `avatar-1` Ren (starter); `avatar-2` Iris (starter); `avatar-3` Ember (starter); `avatar-4` Kitsune (starter); `avatar-5` Rose (starter); `avatar-6` Nova (starter); `avatar-7` Wave (starter); `avatar-8` Ink (starter); `avatar-9` Sol (starter) |
 | `frame` | `frame-0` Halo (starter); `frame-1` Orbit (starter); `frame-2` Pulse (starter); `frame-comet` Comet (level 5); `frame-aurora` Aurora (level 12); `frame-eclipse` Eclipse (level 20); `frame-crown` Moon Crown (`wins-50`) |
 | `banner` | `banner-moonrise` Moonrise (starter); `banner-tide` Silver Tide (level 3); `banner-starfall` Starfall (level 8); `banner-nebula` Nebula (level 15); `banner-gallery` Gallery (`characters-50`); `banner-summit` Summit (`tower-1`); `banner-full-moon` Full Moon (`days-7`) |
 | `badge` | `badge-first-win` First Light (`first-win`); `badge-wins-10` Contender (`wins-10`); `badge-wins-50` Undisputed (`wins-50`); `badge-rival-5` Face to Face (`rival-5`); `badge-hard-bot` Machine Breaker (`hard-bot`); `badge-correct-50` Sharp Eye (`correct-50`); `badge-correct-250` Frame Reader (`correct-250`); `badge-correct-1000` Every Frame Counts (`correct-1000`); `badge-unaided-100` No Hints Needed (`unaided-100`); `badge-hard-25` Deep Cuts (`hard-25`); `badge-fast-2s` Lightning (`fast-2s`); `badge-run-10` On Fire (`run-10`); `badge-flawless` Flawless (`flawless`); `badge-comeback` Turnabout (`comeback`); `badge-characters-50` Familiar Faces (`characters-50`); `badge-shows-25` Collector (`shows-25`); `badge-shows-100` Archivist (`shows-100`); `badge-genres-6` Wide Taste (`genres-6`); `badge-modes-8` Explorer (`modes-8`); `badge-daily-7` Regular (`daily-7`); `badge-days-3` Three Nights (`days-3`); `badge-days-7` Full Moon (`days-7`); `badge-tower-1` Summit (`tower-1`) |

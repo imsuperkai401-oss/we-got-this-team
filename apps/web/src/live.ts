@@ -6,7 +6,7 @@ import { warmSearch } from './load.ts'
 import { isPlayMode, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
 
-export type User = { avatarId:string; name: string; sound: boolean; games: number; best: number } & Setup
+export type User = { avatarId:string; name: string; haptics?:boolean; sound: boolean; games: number; best: number } & Setup
 const load = <T,>(key: string, fallback: T): T => { try { return { ...fallback, ...JSON.parse(localStorage.getItem(key) ?? '{}') } } catch { return fallback } }
 const keep = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* private mode: play on without saving */ } }
 const remember = (code: string | null) => { try { if (code) sessionStorage.setItem('aniqRoom', code); else sessionStorage.removeItem('aniqRoom') } catch { /* ignore */ } }
@@ -49,8 +49,8 @@ client.onStatus(status => {
 })
 /** This player's signed progress. A server that lost its records gets it back the next time we introduce ourselves. */
 const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? undefined } catch { return undefined } }
-const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save) }).catch(() => {})
-const enterAgain = () => client.guest(state.user.name, state.user.avatarId, savedPlayer())
+export const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save) }).catch(() => {})
+export const enterAgain = () => client.guest(state.user.name, state.user.avatarId, savedPlayer())
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room
@@ -64,7 +64,7 @@ client.subscribe(m => {
     reviewed = room.matchId
     const me = room.players.find(p => p.id === m.selfId)
     if (room.phase === 'results' && me) save({ games: state.user.games + 1, best: Math.max(state.user.best, me.score) })
-    client.get<MatchReview>(`/api/v1/matches/${room.matchId}/review`).then(review => patch({ review })).catch(() => {})
+    client.get<MatchReview>(`/api/v1/matches/${room.matchId}/review`).then(review => { if(state.room?.matchId===review.matchId)patch({review}) }).catch(() => {})
     void keepPlayer()
   }
   if (room.phase === 'preparing' && state.review) patch({ review: null })

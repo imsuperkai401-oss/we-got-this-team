@@ -1,0 +1,829 @@
+.playing:has(.game) header {
+  display: none;
+}
+.playing:has(.game) main {
+  padding: 0 14px;
+  min-height: var(--usable, 100dvh);
+}
+.playing:has(.game) .scene {
+  filter: brightness(0.22);
+}
+.game {
+  max-width: 680px;
+  width: 100%;
+  height: min(910px, var(--usable, 100dvh));
+  padding: 10px 0 max(8px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+.game > * {
+  flex: none;
+}
+.game .frame.pic {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 70px;
+  background: #020b18;
+}
+.game h1 {
+  font-size: clamp(18px, 2.8vh, 26px);
+  margin: 4px 0 12px;
+}
+.game .circle,
+.hint button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.scores {
+  margin: 6px 0 10px;
+  padding: 10px 16px;
+  background: linear-gradient(105deg, #153f59c9, #081a2fe8 47%, #442e36ba);
+}
+.scores > div {
+  min-width: 0;
+}
+.scores strong {
+  font-size: 9px;
+  vertical-align: middle;
+  letter-spacing: 0.06em;
+  background: var(--ice);
+  color: #072031;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.scores small {
+  max-width: 18%;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.scores b {
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+}
+.game .clock {
+  font-size: 24px;
+  margin: 9px 0;
+  gap: 8px;
+}
+.clock .dial {
+  width: 38px;
+  color: var(--ice);
+  flex-shrink: 0;
+}
+.clock > span {
+  font-size: 14px;
+  color: #d3e3f5;
+  text-align: right;
+}
+.clock b {
+  color: var(--gold);
+  display: inline-block;
+}
+.urgent .dial,
+.urgent {
+  color: #ff9687;
+}
+.urgent .dial {
+  animation: breathe 1s infinite;
+}
+.game form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px;
+  grid-template-rows: 54px 50px;
+  gap: 7px;
+}
+.game input,
+.game form .primary {
+  grid-row: 2;
+  border-radius: 14px;
+  width: 100%;
+  min-height: 0;
+  font-size: 16px;
+}
+.game form .list {
+  position: relative;
+  inset: auto;
+  grid-area: 1/1/2/3;
+  display: flex;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: none;
+  background: none;
+  backdrop-filter: none;
+  scrollbar-width: thin;
+  overflow: auto hidden;
+}
+.game form .list button {
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: 96%;
+  font-size: 14px;
+  line-height: 1.06;
+  padding: 3px 11px;
+  background: #102740;
+  border: var(--line);
+  border-radius: 12px;
+  gap: 1px 6px;
+  text-align: left;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+  transform: none;
+}
+.game form .list .selected {
+  background: #a3f2ff;
+  color: #051932;
+  border-color: white;
+}
+.game form .list small {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 11px;
+}
+.dock form:not(:has(.list)):before {
+  content: 'Enter selects the highlighted match';
+  grid-area: 1/1/2/3;
+  align-self: center;
+  font-size: 13px;
+  color: #adbed3;
+}
+.hint {
+  height: 44px;
+  gap: 8px;
+}
+.hint span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.retry {
+  color: #ffc199;
+  animation: nudge 0.22s;
+}
+.locked,
+.bossTitle {
+  display: inline-block;
+  animation: land 0.4s;
+}
+.hit .frame.pic {
+  border-color: #98ffe0;
+  box-shadow: 0 0 28px #69ffd444;
+}
+.gain {
+  position: absolute;
+  top: 14%;
+  left: 5%;
+  z-index: 4;
+  color: #afffe1;
+  font-size: 24px;
+  text-shadow: 0 1px 5px #001919;
+  pointer-events: none;
+  animation: gain 0.95s both;
+}
+.clue-edge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 18px #91f8ff96;
+  pointer-events: none;
+  animation: fade 0.45s both;
+}
+.boss .frame,
+.sudden .frame {
+  border-color: #ffc095;
+}
+.sudden > .row:first-child small,
+.boss > .row:first-child small {
+  color: var(--gold);
+}
+.game .thumbs {
+  overflow-x: auto;
+}
+.game .thumbs > * {
+  flex-shrink: 0;
+}
+.intro {
+  position: absolute;
+  inset: 60px 0 10px;
+  z-index: 7;
+  background:
+    linear-gradient(#04102670, #040e21cf),
+    url(/moon.webp) center/cover;
+  border-radius: 22px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+.intro > b {
+  font-variant-numeric: tabular-nums;
+  color: var(--ice);
+}
+.intro small {
+  display: block;
+  color: var(--gold);
+  text-shadow: 0 1px 4px #000;
+}
+.versus {
+  width: 88%;
+  position: relative;
+  display: grid;
+  gap: 16px;
+}
+.versus em {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-size: 36px;
+  font-weight: 1000;
+  text-shadow:
+    0 3px 0 #127191,
+    0 0 14px #001436;
+}
+.versus .player-card {
+  animation: slide 0.35s ease-out both;
+  border-left: 3px solid var(--ice);
+}
+.versus .player-card:nth-child(2) {
+  flex-direction: row-reverse;
+  text-align: right;
+  --dx: 30px;
+  border-left: var(--line);
+  border-right: 3px solid var(--gold);
+}
+.search {
+  text-align: center;
+}
+.radar,
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  gap: 10px;
+}
+.radar {
+  margin: 38px auto 54px;
+}
+.radar:before,
+.radar:after {
+  content: '';
+  position: absolute;
+  border: 1px solid var(--ice);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  animation: wave 2s infinite;
+}
+.radar:after {
+  animation-delay: -1s;
+}
+.radar .portrait,
+.podium .portrait,
+.podium .avatar {
+  width: 80px;
+  height: 80px;
+}
+.podium {
+  animation: land 0.48s;
+}
+.result .portrait img {
+  width: 100%;
+  border-radius: 50%;
+}
+.result h1 {
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+.result .avatar {
+  border-radius: 50%;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: left;
+  background: #04152988;
+  border-radius: 16px;
+  gap: 14px;
+  padding: 16px;
+}
+.metrics dt {
+  font-size: 12px;
+  color: #b2c8e2;
+}
+.metrics dd {
+  margin: 4px 0 0;
+  font-weight: bold;
+  font-size: 20px;
+}
+.metrics div:last-child dd,
+.prize summary {
+  color: var(--gold);
+}
+progress {
+  width: 100%;
+  accent-color: var(--ice);
+}
+summary {
+  cursor: pointer;
+  padding: 13px 0;
+  border-top: var(--line);
+}
+.review {
+  text-align: left;
+}
+.review summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.review summary b {
+  margin-left: auto;
+}
+.review summary span span {
+  display: block;
+  font-size: 12px;
+  color: #bed3ea;
+  margin-top: 5px;
+}
+.review summary img {
+  height: 48px;
+  object-fit: cover;
+}
+.review details > img {
+  width: 100%;
+  max-height: 330px;
+  object-fit: contain;
+}
+.review summary:after {
+  content: '＋';
+  color: var(--ice);
+}
+.review details[open] summary:after {
+  content: '–';
+}
+.identity fieldset.faces {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.identity fieldset button {
+  min-height: 44px;
+}
+.identity .faces button img {
+  display: block;
+}
+.identity .player-card {
+  position: sticky;
+  top: 4px;
+  z-index: 2;
+  background-color: #051629;
+}
+.player-card {
+  background:
+    linear-gradient(95deg, #061530ba, #061530ac 42%, #06153009 89%),
+    var(--scene, url(/moon.webp)) center right/cover;
+  text-shadow: 0 1px 4px #031020;
+}
+.versus .player-card:nth-child(2) {
+  background-image: linear-gradient(270deg, #061530ce, #0615309a 45%, #06153005), var(--scene);
+}
+.banner-moonrise {
+  --scene: url(/banner-moonrise.webp);
+}
+.banner-tide {
+  --scene: url(/banner-tide.webp);
+}
+.banner-starfall {
+  --scene: url(/banner-starfall.webp);
+}
+.banner-nebula {
+  --scene: url(/banner-nebula.webp);
+}
+.banner-gallery {
+  --scene: url(/banner-gallery.webp);
+}
+.banner-summit {
+  --scene: url(/banner-summit.webp);
+}
+.banner-full-moon {
+  --scene: url(/banner-full-moon.webp);
+}
+.ring1:before,
+.ring2:before,
+.frame-comet:before,
+.frame-aurora:before,
+.frame-eclipse:before,
+.frame-crown:before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid transparent;
+  border-top-color: var(--hue);
+  border-radius: 50%;
+  animation: orbit 6s linear infinite;
+  pointer-events: none;
+}
+.ring2:before {
+  border-color: var(--hue);
+  animation: wave 2.6s infinite;
+}
+.frame-comet:before {
+  border-left-color: white;
+  animation-duration: 2s;
+}
+.frame-eclipse {
+  background: #020b18;
+  box-shadow: 3px 0 12px #ffa459;
+}
+.frame-aurora {
+  background: linear-gradient(30deg, #91ffe7, #ba8aff);
+  padding: 4px;
+}
+.frame-crown:before {
+  border: 3px dotted gold;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes wave {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0.5;
+    scale: 0.86;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(var(--dx, -30px));
+    opacity: 0.55;
+  }
+}
+@keyframes nudge {
+  35% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(0.9);
+  }
+}
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes gain {
+  to {
+    transform: translateY(-45px);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.identity) nav {
+    display: none;
+  }
+  main:has(.identity) {
+    padding-bottom: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .game .scores {
+    padding: 8px;
+    gap: 6px;
+  }
+  .game .scores small {
+    font-size: 9px;
+  }
+  .game .clock {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .clock > span {
+    font-size: 12px;
+  }
+  .game .dial {
+    width: 32px;
+  }
+  .game .row:has(.note) {
+    font-size: 13px;
+    gap: 6px;
+    overflow-wrap: anywhere;
+  }
+  .identity .player-card {
+    min-height: 92px;
+  }
+}
+.playing.compact {
+  position: fixed;
+  top: var(--lift, 0);
+  left: 0;
+  width: 100%;
+  height: var(--usable);
+  overflow: auto;
+}
+.compact .game {
+  padding: 2px 0;
+}
+.compact .game .scores,
+.compact .game h1 {
+  display: none;
+}
+.compact .game:has(.note) h1 {
+  display: block;
+  font-size: 16px;
+  margin: 2px;
+}
+.compact .game > .row:first-child button {
+  height: 34px;
+  min-height: 34px;
+}
+.compact .game .clock {
+  margin: 4px 0;
+  font-size: 18px;
+}
+.compact .game .dial {
+  width: 27px;
+}
+.compact .game form {
+  grid-template-rows: 46px 44px;
+  gap: 4px;
+}
+.compact .hint {
+  height: 34px;
+}
+.compact .hint button {
+  min-height: 34px;
+}
+.compact .intro {
+  inset: 38px 0 0;
+  gap: 6px;
+}
+.compact .versus .player-card {
+  min-height: 0;
+  padding: 6px;
+}
+.compact .versus .portrait {
+  width: 44px;
+}
+.compact .game .thumbs > * {
+  height: 36px;
+}
+@media (max-height: 700px) {
+  .game .scores .alias {
+    display: none;
+  }
+  .game .scores {
+    margin: 2px 0;
+    padding-block: 6px;
+  }
+  .game h1 {
+    margin: 6px;
+  }
+  .game .clock {
+    margin: 4px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .clue-edge,
+  .gain {
+    display: none;
+  }
+}
+/* Reserve feedback space beside the exit control, away from the score. */
+.gain {
+  left: auto;
+  right: 50px;
+  top: 18px;
+  font-size: 17px;
+  background: #092239;
+  padding: 4px 8px;
+  border-radius: 10px;
+}
+@keyframes gain {
+  to {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+.compact .gain {
+  display: none;
+}
+.boss .intro > small,
+.sudden .intro > small {
+  font-size: clamp(18px, 4vw, 28px);
+  letter-spacing: 0.08em;
+  font-style: italic;
+}
+.sudden .intro {
+  box-shadow: inset 0 0 62px #fe637a66;
+}
+.sudden .intro > small {
+  color: #ffacb9;
+}
+.boss .intro {
+  box-shadow: inset 0 0 64px #fda96355;
+}
+.waiting:before,
+.banner:before {
+  content: '';
+  flex: none;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--ice);
+  border-radius: 100%;
+  margin-right: 8px;
+  animation: wave 1.6s infinite;
+}
+.waiting {
+  justify-content: center;
+}
+.compact .game:has(.dock) .frame.pic {
+  min-height: 48px;
+}
+.compact .game .thumbs {
+  margin-top: 4px;
+}
+.game .clock > span {
+  min-width: 0;
+}
+.game .list small {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.identity select {
+  min-height: 44px;
+}
+.identity .player-card small {
+  font-size: 10px;
+}
+.identity .player-card .alias {
+  white-space: normal;
+}
+@media (max-width: 360px) {
+  .scores strong {
+    display: none;
+  }
+  .game .scores div {
+    font-size: 12px;
+  }
+  .clock > span {
+    font-size: 11px;
+  }
+}
+.emblem {
+  display: inline-grid;
+  place-items: center;
+  color: #ffd895;
+  background: currentColor;
+  clip-path: polygon(50% 0, 96% 23%, 91% 73%, 50% 100%, 9% 73%, 4% 23%);
+  width: 34px;
+  aspect-ratio: 1;
+  position: relative;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.emblem:before {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  clip-path: inherit;
+  background: linear-gradient(140deg, #06203bc9, #081326);
+}
+.emblem svg {
+  position: relative;
+  width: 60%;
+  height: 60%;
+}
+.tint1 {
+  color: #8dedff;
+}
+.tint2 {
+  color: #d9bbff;
+}
+.tint3 {
+  color: #ffa79a;
+}
+.tint4 {
+  color: #8dffd1;
+}
+.alias .emblem {
+  width: 1.52em;
+}
+.wardrobe summary {
+  font-size: 14px;
+  color: #c3d9ee;
+}
+.wardrobe summary b,
+.nextLevel,
+.quest .gold {
+  float: right;
+  color: var(--ice);
+}
+.wardrobe button {
+  position: relative;
+  min-height: 46px;
+  outline-offset: 2px;
+  border-radius: 10px;
+  border: var(--line);
+  background: #0a1c33;
+  font-size: 13px;
+  gap: 0;
+}
+.wardrobe button[aria-pressed='true'] {
+  outline: 2px solid var(--ice);
+}
+.wardrobe button .padlock {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  color: #cdd8eb;
+  background: #041629;
+  border-radius: 3px;
+}
+.banner-grid,
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.banner-grid button {
+  background:
+    linear-gradient(90deg, #06162ad9, #06133218),
+    var(--scene) center/cover;
+  justify-content: start;
+  padding: 8px;
+  text-shadow: 0 1px 3px #000;
+  min-height: 58px;
+}
+.banner-grid button:first-child {
+  grid-column: span 2;
+  min-height: 74px;
+}
+.badge-grid {
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+}
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.feat .emblem {
+  width: 42px;
+}
+.feat:not(.earned) .emblem {
+  filter: saturate(0.3);
+  opacity: 0.7;
+}
+.quest {
+  font-size: 14px;
+}
+.quest progress {
+  height: 7px;
+  margin: 5px 0;
+}
+.nextLevel {
+  font-size: 11px;
+}
+.card-level {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.panel .gear-note {
+  color: var(--gold);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+.identity .wardrobe summary {
+  min-height: 44px;
+}

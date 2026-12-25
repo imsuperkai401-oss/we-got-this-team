@@ -126,7 +126,7 @@ const checks: Record<string, () => Promise<string>> = {
     try {
       const p = await open(app.url); await bot(p); await running(p)
       await p.context.setOffline(true); for (const c of app.hub['conns' as keyof typeof app.hub] as unknown as Map<string, any>) c[1].socket.terminate()
-      await p.page.getByText('Reconnecting…').first().waitFor(); await p.page.waitForTimeout(1500); await p.context.setOffline(false)
+      await p.page.getByText('Reconnecting · keeping your seat…').waitFor(); await p.page.waitForTimeout(1500); await p.context.setOffline(false)
       await p.page.waitForFunction(() => !document.querySelector('.banner')); assert.equal(await p.page.locator('.game').count(), 1); await pass(p)
       await p.page.getByText('Passed').waitFor()
       return 'returned to the same question and could still answer'
@@ -136,7 +136,7 @@ const checks: Record<string, () => Promise<string>> = {
     let app = await serve(); const { port } = app
     try {
       const p = await open(app.url); await bot(p); await running(p)
-      await app.stop(); await p.page.getByText('Reconnecting…').first().waitFor(); app = await serve({}, port)
+      await app.stop(); await p.page.getByText('Reconnecting · keeping your seat…').waitFor(); app = await serve({}, port)
       await p.page.getByText('The server restarted').waitFor(); await p.page.getByRole('button', { name: /^Easy/ }).click(); await running(p)
       return 'returned to the menu with an explanation, then started a new match'
     } finally { await app.stop() }

@@ -69,7 +69,7 @@ const friends = async () => {
       await Promise.all([a, b].map(p => p.page.getByRole('heading', { name: title }).waitFor())); if (n === 1) await shot(a, 'reveal-phone')
     }
     await a.page.getByRole('heading', { name: 'Victory' }).waitFor(); await b.page.getByRole('heading', { name: /wins$/ }).waitFor()
-    await a.page.waitForFunction(() => document.querySelectorAll('.result img').length === 3); await a.page.waitForTimeout(300); await shot(a, 'results-phone')
+    await a.page.waitForFunction(() => document.querySelectorAll('.review summary img').length === 3); await a.page.waitForTimeout(300); await shot(a, 'results-phone')
     assert.equal(await a.page.locator('.result h2').textContent(), (await b.page.locator('.result h2').textContent())!.split(' vs ').reverse().join(' vs '))
     await a.page.getByRole('button', { name: 'Rematch' }).click(); await b.page.getByRole('button', { name: 'Accept rematch' }).click(); await Promise.all([playing(a), playing(b)])
     await b.page.getByRole('button', { name: 'Leave match' }).click(); await a.page.getByText('Your rival left the match.').waitFor()
@@ -114,7 +114,7 @@ const solo = async () => {
       else await a.page.getByRole('button', { name: 'Pass' }).click()
       if (n === 1) { await a.page.locator('h1', { hasNotText: 'Name the' }).waitFor(); await shot('bot-reveal-phone') }
     }
-    await a.page.locator('.result h1').waitFor(); await a.page.waitForFunction(() => document.querySelectorAll('.result img').length >= 8); await shot('bot-results-phone')
+    await a.page.locator('.result h1').waitFor(); await a.page.waitForFunction(() => document.querySelectorAll('.review summary img').length >= 8); await shot('bot-results-phone')
     await a.page.waitForTimeout(1200); await a.page.getByRole('button', { name: 'Accept rematch' }).click(); await playing(a)
     await a.page.getByRole('button', { name: 'Leave match' }).click(); await a.page.getByRole('heading', { name: 'Play a Bot' }).waitFor()
     assert.equal(app.hub.counts.rooms, 0); assert.deepEqual(a.problems, [])

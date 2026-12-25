@@ -92,7 +92,7 @@ const starter: Unlock = { by: 'starter' }, level = (n: number): Unlock => ({ by:
 const item = (slot: Slot, key: string, name: string, unlock: Unlock): Cosmetic => ({ id: `${slot}-${key}`, slot, name, unlock })
 /** The numbered starters are the choices already in the profile editor, in the same order. They stay free. */
 export const cosmetics: Cosmetic[] = [
-  ...['Frost', 'Ren', 'Iris', 'Ember', 'Kitsune', 'Rose'].map((n, i) => item('avatar', String(i), n, starter)),
+  ...['Frost', 'Ren', 'Iris', 'Ember', 'Kitsune', 'Rose', 'Nova', 'Wave', 'Ink', 'Sol'].map((n, i) => item('avatar', String(i), n, starter)),
   ...['Halo', 'Orbit', 'Pulse'].map((n, i) => item('frame', String(i), n, starter)),
   item('frame', 'comet', 'Comet', level(5)), item('frame', 'aurora', 'Aurora', level(12)), item('frame', 'eclipse', 'Eclipse', level(20)), item('frame', 'crown', 'Moon Crown', feat('wins-50')),
   item('banner', 'moonrise', 'Moonrise', starter), item('banner', 'tide', 'Silver Tide', level(3)), item('banner', 'starfall', 'Starfall', level(8)), item('banner', 'nebula', 'Nebula', level(15)),

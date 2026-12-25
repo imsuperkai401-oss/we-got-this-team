@@ -27,7 +27,7 @@ try {
   await p.getByRole('button', { name: 'Kitsune' }).click(); await p.getByRole('button', { name: 'Mint' }).click(); await p.getByRole('button', { name: 'Orbit' }).click()
   await p.getByLabel('Player title').selectOption({ label: 'Night Owl' }); await fits(p, 'profile-phone')
   await p.setViewportSize({ width: 320, height: 640 }); await fits(p, 'profile-small'); await p.setViewportSize({ width: 390, height: 844 })
-  await p.getByRole('button', { name: 'Save profile' }).click(); await p.reload(); await p.locator('header img[src="/face2.webp"]').waitFor()
+  await p.getByRole('button', { name: 'Save profile' }).click(); await p.locator('.menu').waitFor(); await p.reload(); await p.locator('header img[src="/face2.webp"]').waitFor()
   await p.getByRole('button', { name: 'Play Versus' }).click(); await p.getByRole('button', { name: 'Create room' }).click()
   const code = await p.locator('.code').textContent()
   assert.equal(await p.getByRole('button', { name: 'Edit player' }).and(p.locator(':enabled')).count(), 0, 'a profile cannot be opened from inside a room')

@@ -32,7 +32,7 @@ export function Picture({ question: q, stage, elapsed, open, reveal, onReady, on
   const others = (reveal ? q.assets.map(a => a.id) : s.assetIds).filter(id => id !== main)
   const visible = open && (reveal || pictureVisible(q.stages, elapsed))
   const next = q.stages[stage + 1]
-  return <><div className="frame pic">
+  return <><div className="frame pic">{visible&&<i key={stage} className="clue-edge"/>}
     {q.assets.map(a => {
       const on = visible && a.id === main, pixel = s.effect === 'pixel' && !!s.pixelWidth && s.pixelWidth < a.width
       const style: CSSProperties = s.crop ? cropStyle(s.crop, s.effect !== 'spotlight') : {}

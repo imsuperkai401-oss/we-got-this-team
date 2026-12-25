@@ -1,6 +1,7 @@
 import { live } from './live.ts'
 let ctx: AudioContext | undefined
 export function ping(freq = 650) {
+  if(live().user.haptics && freq!==650)navigator.vibrate?.(freq>650?24:12)
   if (!live().user.sound || !window.AudioContext) return
   ctx ??= new AudioContext()
   const o = ctx.createOscillator(), g = ctx.createGain()
