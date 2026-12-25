@@ -1,7 +1,7 @@
 {
- "pictures": 4326,
- "questions": 5176,
- "shows": 485,
+ "pictures": 5151,
+ "questions": 6337,
+ "shows": 644,
  "clues": {
   "cards": 1008,
   "dark opening": 0,
@@ -11,7 +11,7 @@
   "any problem": 0
  },
  "connectingImages": {
-  "boards": 1224,
+  "boards": 1219,
   "notOneAnswer": 0,
   "foundByShape": 0,
   "foundByStyle": 0,
@@ -20,164 +20,164 @@
  "decksTooShort": {},
  "questionsByDifficulty": {
   "all": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877
   },
   "cast": {
-   "easy": 735,
-   "medium": 758,
-   "hard": 1140
+   "easy": 748,
+   "medium": 751,
+   "hard": 1134
   },
   "genre: sci-fi": {
-   "easy": 114,
-   "medium": 259,
-   "hard": 350
+   "easy": 123,
+   "medium": 296,
+   "hard": 620
   },
   "genre: classics": {
-   "easy": 53,
-   "medium": 105,
-   "hard": 143
+   "easy": 89,
+   "medium": 129,
+   "hard": 168
   },
   "genre: action": {
-   "easy": 564,
-   "medium": 818,
-   "hard": 807
+   "easy": 630,
+   "medium": 879,
+   "hard": 1233
   },
   "genre: romance": {
-   "easy": 234,
-   "medium": 574,
-   "hard": 682
+   "easy": 261,
+   "medium": 607,
+   "hard": 917
   },
   "genre: slice of life": {
-   "easy": 234,
-   "medium": 664,
-   "hard": 779
+   "easy": 245,
+   "medium": 727,
+   "hard": 1220
   },
   "genre: comedy": {
-   "easy": 358,
-   "medium": 835,
-   "hard": 872
+   "easy": 377,
+   "medium": 938,
+   "hard": 1304
   },
   "genre: fantasy": {
-   "easy": 421,
-   "medium": 757,
-   "hard": 764
+   "easy": 481,
+   "medium": 810,
+   "hard": 1187
   },
   "genre: films": {
    "easy": 19,
-   "medium": 51,
-   "hard": 120
+   "medium": 53,
+   "hard": 118
   },
   "genre: sports": {
-   "easy": 42,
-   "medium": 58,
-   "hard": 74
+   "easy": 47,
+   "medium": 76,
+   "hard": 151
   },
   "genre: mystery": {
-   "easy": 187,
-   "medium": 357,
-   "hard": 409
+   "easy": 211,
+   "medium": 385,
+   "hard": 645
   },
   "scenes": {
-   "easy": 92,
-   "medium": 586,
-   "hard": 624
+   "easy": 133,
+   "medium": 704,
+   "hard": 1151
   },
   "connect": {
-   "easy": 51,
-   "medium": 162,
-   "hard": 126
+   "easy": 72,
+   "medium": 174,
+   "hard": 261
   },
   "dna": {
-   "easy": 71,
-   "medium": 134,
-   "hard": 18
+   "easy": 94,
+   "medium": 147,
+   "hard": 122
   },
   "show": {
-   "easy": 77,
-   "medium": 190,
-   "hard": 72
+   "easy": 96,
+   "medium": 202,
+   "hard": 209
   }
  },
  "questionsByMode": {
   "rush": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "show": {
-   "easy": 77,
-   "medium": 190,
-   "hard": 72,
-   "mixed": 339
+   "easy": 96,
+   "medium": 202,
+   "hard": 209,
+   "mixed": 507
   },
   "mixed": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "dna": {
-   "easy": 71,
-   "medium": 134,
-   "hard": 18,
-   "mixed": 223
+   "easy": 94,
+   "medium": 147,
+   "hard": 122,
+   "mixed": 363
   },
   "connect": {
-   "easy": 51,
-   "medium": 162,
-   "hard": 126,
-   "mixed": 339
+   "easy": 72,
+   "medium": 174,
+   "hard": 261,
+   "mixed": 507
   },
   "memory": {
-   "easy": 827,
-   "medium": 1344,
-   "hard": 1764,
-   "mixed": 3935
+   "easy": 881,
+   "medium": 1455,
+   "hard": 2285,
+   "mixed": 4621
   },
   "survival": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "speedrun": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "tower": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "revenge": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "mastery": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "daily": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   },
   "adaptive": {
-   "easy": 1026,
-   "medium": 1830,
-   "hard": 1980,
-   "mixed": 4836
+   "easy": 1143,
+   "medium": 1978,
+   "hard": 2877,
+   "mixed": 5998
   }
  },
  "seriesFocus": {
@@ -1182,19 +1182,19 @@
   }
  },
  "pictureFlags": {
-  "blurred (review)": 45,
-  "text (review)": 18,
+  "blurred (review)": 49,
+  "text (review)": 22,
   "cut_off_subject (review)": 2,
   "low_resolution (review)": 6,
-  "black_bars (fixed)": 31,
-  "near_black (review)": 29,
+  "black_bars (fixed)": 35,
+  "near_black (review)": 35,
   "low_resolution (block)": 4,
-  "blurred (block)": 4,
+  "blurred (block)": 5,
   "name_visible (block)": 1,
   "curated_exclusion (block)": 11,
   "near_black (block)": 10,
-  "empty (review)": 16,
-  "too_bright (review)": 9,
+  "empty (review)": 17,
+  "too_bright (review)": 11,
   "too_bright (block)": 1,
   "title_visible (block)": 1,
   "duplicate (review)": 2
@@ -1239,6 +1239,16 @@
    "question": "set-dna-jujutsu-kaisen",
    "from": "aw-42765-e5",
    "to": "aw-42765-e8"
+  },
+  {
+   "question": "set-show-noragami",
+   "from": "aw-7881-e8",
+   "to": "aw-7881-e3"
+  },
+  {
+   "question": "set-connect-noragami",
+   "from": "aw-7881-e8",
+   "to": "aw-7881-e3"
   },
   {
    "question": "set-dna-noragami",
@@ -1311,6 +1321,16 @@
    "to": "aw-323-e1"
   },
   {
+   "question": "set-show-btooom",
+   "from": "aw-7113-e1",
+   "to": "aw-7113-e3"
+  },
+  {
+   "question": "set-connect-btooom",
+   "from": "aw-7113-e1",
+   "to": "aw-7113-e3"
+  },
+  {
    "question": "set-dna-btooom",
    "from": "aw-7113-e1",
    "to": "aw-7113-e12"
@@ -1331,9 +1351,19 @@
    "to": "aw-9130-e1"
   },
   {
+   "question": "set-show-paranoia-agent",
+   "from": "aw-290-e5",
+   "to": "aw-290-e2"
+  },
+  {
    "question": "set-connect-paranoia-agent",
    "from": "aw-290-e5",
    "to": "aw-290-e1"
+  },
+  {
+   "question": "set-connect-paranoia-agent",
+   "from": "aw-290-e12",
+   "to": "aw-290-e2"
   },
   {
    "question": "set-show-rainbow",
@@ -1429,6 +1459,26 @@
    "question": "set-connect-afro-samurai",
    "from": "aw-1165-e5",
    "to": "aw-1165-e1"
+  },
+  {
+   "question": "set-show-magical-warfare",
+   "from": "aw-7879-e12",
+   "to": "aw-7879-e4"
+  },
+  {
+   "question": "set-connect-magical-warfare",
+   "from": "aw-7879-e12",
+   "to": "aw-7879-e4"
+  },
+  {
+   "question": "set-show-valkyria-chronicles",
+   "from": "aw-4130-e5",
+   "to": "aw-4130-e8"
+  },
+  {
+   "question": "set-connect-valkyria-chronicles",
+   "from": "aw-4130-e5",
+   "to": "aw-4130-e2"
   }
  ],
  "heldBack": [
@@ -1686,6 +1736,14 @@
    "kind": "picture",
    "reasons": [
     "near_black: Average brightness 22 of 255; 17% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-4130-e5",
+   "animeId": "valkyria-chronicles",
+   "kind": "picture",
+   "reasons": [
+    "blurred: Edge strength 16"
    ]
   },
   {
@@ -2097,67 +2155,19 @@
    ]
   },
   {
-   "id": "set-show-noragami",
-   "animeId": "noragami",
+   "id": "aw-q-13140-c",
+   "animeId": "baki",
    "kind": "question",
    "reasons": [
-    "no replacement for aw-7881-e8"
+    "unusable clues: stage_adds_nothing"
    ]
   },
   {
-   "id": "set-connect-noragami",
-   "animeId": "noragami",
+   "id": "aw-q-4130-e5",
+   "animeId": "valkyria-chronicles",
    "kind": "question",
    "reasons": [
-    "no replacement for aw-7881-e8"
-   ]
-  },
-  {
-   "id": "set-show-btooom",
-   "animeId": "btooom",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-7113-e1"
-   ]
-  },
-  {
-   "id": "set-connect-btooom",
-   "animeId": "btooom",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-7113-e1"
-   ]
-  },
-  {
-   "id": "set-show-paranoia-agent",
-   "animeId": "paranoia-agent",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-290-e5"
-   ]
-  },
-  {
-   "id": "set-connect-paranoia-agent",
-   "animeId": "paranoia-agent",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-290-e12"
-   ]
-  },
-  {
-   "id": "set-show-magical-warfare",
-   "animeId": "magical-warfare",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-7879-e12"
-   ]
-  },
-  {
-   "id": "set-connect-magical-warfare",
-   "animeId": "magical-warfare",
-   "kind": "question",
-   "reasons": [
-    "no replacement for aw-7879-e12"
+    "picture held back: aw-4130-e5"
    ]
   }
  ],
@@ -2786,6 +2796,91 @@
    "picture": "aw-7879-e12",
    "problem": "empty",
    "detail": "Only 20% of it has visible detail"
+  },
+  {
+   "picture": "aw-159-c",
+   "problem": "near_black",
+   "detail": "Average brightness 35 of 255"
+  },
+  {
+   "picture": "aw-431-e8",
+   "problem": "text",
+   "detail": "Text covers 44%: \"KEEP OUT OUT KEE KEEP EEPO\""
+  },
+  {
+   "picture": "aw-539-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 22"
+  },
+  {
+   "picture": "aw-650-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 25"
+  },
+  {
+   "picture": "aw-1099-c",
+   "problem": "empty",
+   "detail": "Only 20% of it has visible detail"
+  },
+  {
+   "picture": "aw-1959-e3",
+   "problem": "text",
+   "detail": "Text covers 6%: \"天次勇子\""
+  },
+  {
+   "picture": "aw-3872-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 26"
+  },
+  {
+   "picture": "aw-4130-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 32 of 255"
+  },
+  {
+   "picture": "aw-7364-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-7544-e3",
+   "problem": "near_black",
+   "detail": "Average brightness 34 of 255"
+  },
+  {
+   "picture": "aw-8155-e5",
+   "problem": "text",
+   "detail": "Text covers 6%: \"DEISS\""
+  },
+  {
+   "picture": "aw-11206-e2",
+   "problem": "near_black",
+   "detail": "Average brightness 32 of 255"
+  },
+  {
+   "picture": "aw-11323-c",
+   "problem": "text",
+   "detail": "Text covers 11%: \"AS MANY THERE- ARE COLORFUL GUYS LOVE PATTERNS.. THEREIS Lov\""
+  },
+  {
+   "picture": "aw-12202-e1",
+   "problem": "too_bright",
+   "detail": "Average brightness 223 of 255"
+  },
+  {
+   "picture": "aw-42094-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 236 of 255"
+  },
+  {
+   "picture": "aw-42130-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 33 of 255"
+  },
+  {
+   "picture": "aw-6203-e2",
+   "problem": "near_black",
+   "detail": "Average brightness 36 of 255"
   },
   {
    "picture": "ac-69147",

@@ -4,7 +4,7 @@
 
 `difficulty.score` runs from 0 to 100: under 38 is Easy, 58 and over is Hard. It mixes two separate halves.
 
-- **Knowledge:** how few people know the answer. Shows use Kitsu library entries, characters use Kitsu favourites (`content/catalogue/prominence.tsv`, 484 shows and 2,639 characters). These are public popularity counts, not gameplay.
+- **Knowledge:** how few people know the answer. Shows use Kitsu library entries, characters use Kitsu favourites (`content/catalogue/prominence.tsv`, 644 shows and 2,639 characters). These are public popularity counts, not gameplay. Kitsu's audience is older, so recent hits and TV classics looked obscure (Frieren, Dandadan, Yu-Gi-Oh!). `content/curation/30-lesser-known-shows.json` corrects 56 shows by judgement.
 - **Picture:** how little the picture helps. Measured from the picture itself: size of the largest face, how much detail is visible, how unlike other shows it looks, key art or not, first episode or not.
 
 Portraits lean on knowledge (82%), scenes split evenly, sets sit between. **These weights are judgement, not measurement**, until enough people have played.
@@ -29,7 +29,7 @@ Free hosting wipes the database on every deploy. Players' own saves bring their 
 - **Held back:** near-black, washed-out, empty, blurred or tiny pictures, and pictures with a readable title or character name. Singles leave play; sets get another scene of the same show. Nothing is deleted.
 - **Fixed:** baked-in black bars are cut off at import.
 - **For review:** milder cases, listed in `content/quality/report.json`.
-- Text and faces come from `content/tools/vision.py`, run once per new picture. It misses some: it found a face in 704 of 1,684 scenes. A `focus` point in the [curation manifest](CURATION.md) fixes a miss.
+- Text and faces come from `content/tools/vision.py`, run once per new picture (it skips pictures it already knows). It misses some faces. A `focus` point in the [curation manifest](CURATION.md) fixes a miss.
 
 `npm run content:audit` plans over 1,000 real questions, draws every clue as a phone would, and checks the pixels.
 

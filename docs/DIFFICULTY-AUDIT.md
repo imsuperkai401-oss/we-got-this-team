@@ -55,3 +55,17 @@ Shows with a full match: 199. Empty show-and-difficulty choices: 200 of 597 befo
 | Connecting Images | 51 / 162 / 126 |
 
 5,176 questions remain, 13 fewer: 11 single scenes, and two BTOOOM! sets with no spare scene.
+
+## After adding lesser-known shows
+
+825 more pictures and 160 more shows with pictures, 644 in all. Every picture was looked at on contact sheets, and all 122 Hard DNA questions were drawn and viewed as players see them. Titles on key art are covered in the pixels.
+
+| Questions | Easy / Medium / Hard |
+|---|---|
+| Characters | 748 / 751 / 1134 |
+| Scenes, with key art | 305 / 861 / 1161 |
+| Guess the Show | 96 / 202 / 209 |
+| Anime DNA | 94 / 147 / 122 |
+| Connecting Images | 72 / 174 / 261 |
+
+BTOOOM!, Noragami, Paranoia Agent and Magical Warfare have their lost sets back. The familiarity of 56 shows is an editorial estimate in `content/curation/30-lesser-known-shows.json`; it moved shows such as Frieren out of Hard. The audit finds 0 clue problems and 0 unfair boards.
