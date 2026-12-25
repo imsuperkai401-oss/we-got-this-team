@@ -93,3 +93,11 @@ Show popularity now comes from AniList. Rarely known shows are always Hard, side
 | Connecting Images | 139 / 208 / 389 |
 
 The audit finds 0 boards without exactly one answer, and 1 weak opening in 1,008 clue sets (`aw-47083-e3`, heavily pixelated; it clears up at the second clue).
+
+## After the 50-chatgpt-review.json picture review
+
+ChatGPT screened the 1,582 new pictures on contact sheets: 27 exclusions, 45 focus points, 53 prominence changes and four characters moved from Easy to Medium.
+
+Replacement scenes were added for the shows that lost sets: Keijo (2), FLCL (2, from Progressive), And You Thought There Is Never a Girl Online? (3, plus key art with its title covered). Baki had only one unusable picture and now has five scenes from Hanma Baki, its sequel.
+
+Connecting Images no longer deals a board whose answer can be picked by look. When the answer set is the most alike or the least alike of all 27 combinations, the planner tries up to 400 sets of decoys from further afield, and otherwise drops that board for a spare. The same 1,375 test boards went from 4 such boards to 0. Kaiba keeps its boards.

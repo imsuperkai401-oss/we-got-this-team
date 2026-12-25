@@ -8,6 +8,7 @@ import type { PlayMode } from '../apps/web/src/modes.ts'
 import { ContentStore } from '../apps/server/src/content.ts'
 import { availability, footprint, planDeck, ramp, towerTiers } from '../apps/server/src/deck.ts'
 import { borders, floorOf, knownBy, showKnowledge } from '../apps/server/src/difficulty.ts'
+import { disguise } from '../apps/server/src/style.ts'
 import { adaptiveTiers, checkRules } from '../apps/server/src/room.ts'
 import { fixtures, World } from './support/world.ts'
 
@@ -69,4 +70,23 @@ test('real content: a full match of every length plays to the end', { skip }, ()
     assert.equal(played, count); assert.equal(w.state.phase, 'results'); assert.deepEqual(w.state.winnerIds, ['a'])
     assert.equal(w.store.review(w.state.matchId!, 'a')!.questions.length, count)
   }
+})
+test('real content: no Connecting Images board gives its answer away by look, even for a very unusual style', { skip }, () => {
+  const check = (seed: string, count: number) => {
+    const d = planDeck({ bundle: real, rules: { ...duel, mode: 'connect', count }, excluded: none, seed }), all = [...d.cards, ...d.reserves]
+    for (const c of all) {
+      const ids = c.presentation.stages[0]!.assetIds, rows = [0, 3, 6].map(i => ids.slice(i, i + 3)), hidden = disguise(rows.map(r => r.map(x => real.styles.get(x)!)), rows.map((r, k) => r.indexOf(c.links![k]!)))
+      assert.ok(hidden > 0 && hidden < 1, `${seed}: ${c.question.answer}`)
+    }
+    return d.cards
+  }
+  assert.equal(check('audit:connect:70', 8).length, 8); for (let i = 0; i < 12; i++) assert.equal(check(`look${i}`, 20).length, 20)
+  // Kaiba as a wanted answer every time: a fair board, or none.
+  const kaiba = real.questions.find(q => q.id === 'set-connect-kaiba')!; let built = 0
+  for (let i = 0; i < 12; i++) {
+    const d = planDeck({ bundle: real, rules: { ...duel, mode: 'connect' }, excluded: none, seed: `kaiba${i}`, required: [kaiba] }); assert.equal(d.cards.length, 8)
+    const c = d.cards.find(c => c.question.id === kaiba.id); if (!c) continue
+    built++; const ids = c.presentation.stages[0]!.assetIds, rows = [0, 3, 6].map(k => ids.slice(k, k + 3)); assert.ok(disguise(rows.map(r => r.map(x => real.styles.get(x)!)), rows.map((r, k) => r.indexOf(c.links![k]!))) < 1)
+  }
+  assert.ok(built >= 6, `Kaiba boards built: ${built} of 12`)
 })

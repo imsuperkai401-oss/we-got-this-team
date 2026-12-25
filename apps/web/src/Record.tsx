@@ -191,7 +191,7 @@ export function Prize({ id }: { id: string }) {
 }
 export function Review({ review, id }: { review: MatchReview; id: string }) {
   return (
-    <div className="review">
+    <div className="review review-list">
       <h3>Picture review</h3>
       {review.questions.map(({ question: q, answer, outcomes, explanation, credits, links }) => {
         const solved = links ? q.assets.filter(a => links.includes(a.id)) : q.assets
@@ -199,6 +199,7 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
         return (
           <details key={q.instanceId}>
             <summary>
+              <span role="img" className="round-index" aria-label={`Round ${q.number}`}>{String(q.number).padStart(2, "0")}</span>
               <img loading="lazy" src={solved.at(-1)?.url} alt="" />
               <span>
                 {answer}

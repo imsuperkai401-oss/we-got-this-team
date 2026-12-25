@@ -75,7 +75,7 @@ function App() {
     </>}
     {modeInfo(user.mode).length && <>
     <small className="ice setup-caption" id="length">Number of questions</small>
-    <div className="segments" role="group" aria-labelledby="length">{lengths.map(n => <button key={n} style={{minHeight:44}} aria-label={`${n} questions`} aria-pressed={user.length === n} onClick={() => save({ length: n })}>{n}</button>)}</div>
+    <div className="segments match-length" role="group" aria-labelledby="length">{lengths.map(n => <button key={n} aria-label={`${n} questions`} aria-pressed={user.length === n} onClick={() => save({ length: n })}>{n}</button>)}</div>
     </>}
     {message && <div role="status" className={blocked ? 'gold' : 'note'} style={{fontSize:14,lineHeight:1.4,marginBottom:10}}>{message}</div>}
     {info?.alternative && !modeInfo(user.mode).fixed && <button className="glass" onClick={()=>save({difficulty:info.alternative!.difficulty})}>Choose {info.alternative.difficulty} · {info.alternative.eligible} pictures</button>}</>

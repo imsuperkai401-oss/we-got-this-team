@@ -958,3 +958,52 @@ summary {
 }
 
 .panel small.setup-caption { display: block; margin: 16px 0 8px; }
+
+/* Match length shares a rail so the current choice reads as one of four. */
+.panel .match-length {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 4px;
+  gap: 3px;
+  background: #041126a8;
+  border: 1px solid #a1f5ff38;
+  border-radius: 16px;
+}
+.panel .match-length button {
+  min-height: 46px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #d3e4f6;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.panel .match-length button[aria-pressed=true] {
+  background: linear-gradient(145deg, #c3faff, #78e6f5);
+  color: #081e32;
+  border-color: #d5fcff;
+  box-shadow: 0 0 14px #64efff30;
+}
+.panel .match-length button:focus-visible { outline: 2px solid #ffc195; outline-offset: 1px; }
+@media (hover:hover) {
+  .panel .match-length button[aria-pressed=false]:hover { background: #9feeff1a; }
+}
+.game > .row:first-child small { font-variant-numeric: tabular-nums; text-wrap: balance; }
+.review-list summary { min-height: 56px; gap: 8px; }
+.review-list .round-index { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ice); flex: none; }
+.review-list summary img { width: 60px; flex: none; border-radius: 6px; }
+.review-list summary b { white-space: nowrap; }
+.review-list details { overflow-wrap: anywhere; }
+@media (max-width: 370px) {
+  .review-list summary { gap: 6px; font-size: 13px; }
+  .review-list summary img { width: 42px; height: 42px; }
+}
+@media (max-height: 680px) and (max-width: 600px) {
+  body:has(.panel .match-length) nav { display: none; }
+  main:has(.match-length) { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .panel:has(.match-length) .bot-intro { display: none; }
+}

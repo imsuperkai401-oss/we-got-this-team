@@ -2,7 +2,7 @@
 
 Real-time, picture-only anime quiz. This repository holds the server, shared contract, client adapter, search, content tools and tests. The web app in `apps/web` was designed by ChatGPT and is connected to the live server.
 
-**There are 0 pictures approved for a public launch.** For private play, `content/packs/anime-wide` lists 4,091 pictures from 864 shows and `content/packs/anime-cast` lists 2,639 characters from 285 shows. They belong to their rights holders, so this repository stores only their addresses; `npm run content:friends` downloads and prepares them (a few minutes). An AI assistant checked them on contact sheets for titles, subtitles and unsuitable images. Difficulty is estimated from public popularity and from each picture, not from testing with players ([how](docs/DIFFICULTY.md)). Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
+**There are 0 pictures approved for a public launch.** For private play, `content/packs/anime-wide` lists 4,104 pictures from 864 shows and `content/packs/anime-cast` lists 2,639 characters from 285 shows. They belong to their rights holders, so this repository stores only their addresses; `npm run content:friends` downloads and prepares them (a few minutes). An AI assistant checked them on contact sheets for titles, subtitles and unsuitable images. Difficulty is estimated from public popularity and from each picture, not from testing with players ([how](docs/DIFFICULTY.md)). Development uses neutral grey images labelled TEST FIXTURE, which never count as content.
 
 ## Run
 

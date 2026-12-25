@@ -1,68 +1,68 @@
 {
- "pictures": 6733,
- "questions": 8398,
- "shows": 863,
+ "pictures": 6746,
+ "questions": 8389,
+ "shows": 864,
  "clues": {
   "cards": 1008,
   "dark opening": 0,
-  "nothing to see at first": 1,
-  "opening shows nearly all": 0,
-  "later clue adds little": 0,
+  "nothing to see at first": 0,
+  "opening shows nearly all": 1,
+  "later clue adds little": 1,
   "any problem": 1
  },
  "connectingImages": {
-  "boards": 1222,
+  "boards": 1221,
   "notOneAnswer": 0,
   "foundByShape": 0,
-  "foundByStyle": 1,
-  "foundAsOddOneOut": 1
+  "foundByStyle": 0,
+  "foundAsOddOneOut": 0
  },
  "decksTooShort": {},
  "questionsByDifficulty": {
   "all": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972
   },
   "cast": {
-   "easy": 457,
-   "medium": 953,
-   "hard": 1223
+   "easy": 452,
+   "medium": 957,
+   "hard": 1224
   },
   "genre: sci-fi": {
-   "easy": 147,
-   "medium": 401,
+   "easy": 146,
+   "medium": 400,
    "hard": 768
   },
   "genre: classics": {
-   "easy": 72,
-   "medium": 174,
-   "hard": 163
+   "easy": 70,
+   "medium": 177,
+   "hard": 162
   },
   "genre: action": {
-   "easy": 755,
-   "medium": 1240,
-   "hard": 1768
+   "easy": 746,
+   "medium": 1249,
+   "hard": 1766
   },
   "genre: romance": {
-   "easy": 356,
-   "medium": 888,
-   "hard": 1352
+   "easy": 352,
+   "medium": 886,
+   "hard": 1351
   },
   "genre: slice of life": {
-   "easy": 327,
-   "medium": 874,
-   "hard": 1547
+   "easy": 326,
+   "medium": 873,
+   "hard": 1548
   },
   "genre: comedy": {
-   "easy": 469,
-   "medium": 1211,
-   "hard": 1958
+   "easy": 457,
+   "medium": 1216,
+   "hard": 1955
   },
   "genre: fantasy": {
-   "easy": 622,
-   "medium": 1201,
-   "hard": 1881
+   "easy": 614,
+   "medium": 1203,
+   "hard": 1874
   },
   "genre: films": {
    "easy": 19,
@@ -70,114 +70,114 @@
    "hard": 125
   },
   "genre: sports": {
-   "easy": 32,
-   "medium": 136,
+   "easy": 33,
+   "medium": 134,
    "hard": 161
   },
   "genre: mystery": {
-   "easy": 251,
-   "medium": 599,
-   "hard": 780
+   "easy": 247,
+   "medium": 600,
+   "hard": 779
   },
   "scenes": {
-   "easy": 527,
-   "medium": 1182,
-   "hard": 1677
+   "easy": 514,
+   "medium": 1188,
+   "hard": 1672
   },
   "connect": {
    "easy": 139,
-   "medium": 208,
+   "medium": 209,
    "hard": 389
   },
   "dna": {
-   "easy": 120,
+   "easy": 121,
    "medium": 150,
    "hard": 298
   },
   "show": {
-   "easy": 146,
+   "easy": 147,
    "medium": 201,
    "hard": 389
   }
  },
  "questionsByMode": {
   "rush": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "show": {
-   "easy": 146,
+   "easy": 147,
    "medium": 201,
    "hard": 389,
-   "mixed": 736
+   "mixed": 737
   },
   "mixed": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "dna": {
-   "easy": 120,
+   "easy": 121,
    "medium": 150,
    "hard": 298,
-   "mixed": 568
+   "mixed": 569
   },
   "connect": {
    "easy": 139,
-   "medium": 208,
+   "medium": 209,
    "hard": 389,
-   "mixed": 736
+   "mixed": 737
   },
   "memory": {
-   "easy": 984,
-   "medium": 2135,
-   "hard": 2900,
-   "mixed": 6019
+   "easy": 966,
+   "medium": 2145,
+   "hard": 2896,
+   "mixed": 6007
   },
   "survival": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "speedrun": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "tower": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "revenge": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "mastery": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "daily": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   },
   "adaptive": {
-   "easy": 1389,
-   "medium": 2694,
-   "hard": 3976,
-   "mixed": 8059
+   "easy": 1373,
+   "medium": 2705,
+   "hard": 3972,
+   "mixed": 8050
   }
  },
  "seriesFocus": {
@@ -1191,7 +1191,7 @@
   "low_resolution (block)": 4,
   "blurred (block)": 4,
   "name_visible (block)": 1,
-  "curated_exclusion (block)": 17,
+  "curated_exclusion (block)": 44,
   "empty (review)": 21,
   "too_bright (review)": 19,
   "near_black (block)": 3,
@@ -1216,6 +1216,16 @@
    "to": "aw-8699-e8"
   },
   {
+   "question": "set-connect-no-game-no-life",
+   "from": "aw-al19815-e10",
+   "to": "aw-7880-e1"
+  },
+  {
+   "question": "set-connect-no-game-no-life",
+   "from": "aw-al19815-e4",
+   "to": "aw-7880-e5"
+  },
+  {
    "question": "set-show-steins-gate",
    "from": "aw-5646-e1",
    "to": "aw-5646-e12"
@@ -1236,6 +1246,16 @@
    "to": "aw-42765-e8"
   },
   {
+   "question": "set-connect-tokyo-ghoul",
+   "from": "aw-al20605-e3",
+   "to": "aw-8271-e1"
+  },
+  {
+   "question": "set-connect-noragami",
+   "from": "aw-al20447-e2",
+   "to": "aw-7881-e1"
+  },
+  {
    "question": "set-show-fate-zero",
    "from": "aw-6028-e5",
    "to": "aw-6028-e12"
@@ -1244,6 +1264,16 @@
    "question": "set-dna-fate-zero",
    "from": "aw-6028-e5",
    "to": "aw-6028-e8"
+  },
+  {
+   "question": "set-connect-bakemonogatari",
+   "from": "aw-al17074-e6",
+   "to": "aw-3919-e1"
+  },
+  {
+   "question": "set-connect-soul-eater",
+   "from": "aw-al3588-e21",
+   "to": "aw-3128-e1"
   },
   {
    "question": "set-connect-spy-x-family",
@@ -1301,9 +1331,29 @@
    "to": "aw-7113-e12"
   },
   {
+   "question": "set-show-plastic-memories",
+   "from": "aw-al20872-e6",
+   "to": "aw-al20872-e8"
+  },
+  {
+   "question": "set-connect-plastic-memories",
+   "from": "aw-al20872-e6",
+   "to": "aw-al20872-e3"
+  },
+  {
+   "question": "set-connect-serial-experiments-lain",
+   "from": "aw-al339-e11",
+   "to": "aw-306-e1"
+  },
+  {
    "question": "set-connect-ajin-demi-human",
    "from": "aw-11368-e12",
    "to": "aw-11368-e1"
+  },
+  {
+   "question": "set-connect-grand-blue-dreaming",
+   "from": "aw-al100922-e3",
+   "to": "aw-14190-e5"
   },
   {
    "question": "set-show-god-eater",
@@ -1319,6 +1369,16 @@
    "question": "set-connect-paranoia-agent",
    "from": "aw-290-e12",
    "to": "aw-290-e1"
+  },
+  {
+   "question": "set-show-rent-a-girlfriend",
+   "from": "aw-al113813-e41",
+   "to": "aw-al113813-e40"
+  },
+  {
+   "question": "set-connect-rent-a-girlfriend",
+   "from": "aw-al113813-e41",
+   "to": "aw-al113813-e38"
   },
   {
    "question": "set-show-rainbow",
@@ -1396,9 +1456,124 @@
    "to": "aw-4130-e2"
   },
   {
+   "question": "set-show-flcl",
+   "from": "aw-al227-e202",
+   "to": "aw-11961-e4"
+  },
+  {
+   "question": "set-dna-flcl",
+   "from": "aw-al227-e202",
+   "to": "aw-202-e204"
+  },
+  {
+   "question": "set-show-trinity-seven",
+   "from": "aw-al20631-e3",
+   "to": "aw-al20631-e2"
+  },
+  {
+   "question": "set-connect-trinity-seven",
+   "from": "aw-al20631-e3",
+   "to": "aw-al20631-e4"
+  },
+  {
+   "question": "set-dna-trinity-seven",
+   "from": "aw-al20631-e3",
+   "to": "aw-al20631-e1"
+  },
+  {
+   "question": "set-connect-monster-musume-everyday-life-with-monster-girls",
+   "from": "aw-10748-e11",
+   "to": "aw-10748-e1"
+  },
+  {
+   "question": "set-connect-akudama-drive",
+   "from": "aw-al116566-e11",
+   "to": "aw-al116566-e10"
+  },
+  {
+   "question": "set-connect-and-you-thought-there-is-never-a-girl-online",
+   "from": "aw-al21290-e10",
+   "to": "aw-al21290-e5"
+  },
+  {
+   "question": "set-connect-and-you-thought-there-is-never-a-girl-online",
+   "from": "aw-al21290-e1",
+   "to": "aw-al21290-e4"
+  },
+  {
    "question": "set-connect-oreimo",
    "from": "aw-al8769-e3",
    "to": "aw-al8769-e10"
+  },
+  {
+   "question": "set-dna-to-love-ru",
+   "from": "aw-al5667-c",
+   "to": "aw-3021-e11"
+  },
+  {
+   "question": "set-show-the-greatest-demon-lord-is-reborn-as-a-typical-nobody",
+   "from": "aw-al130586-e7",
+   "to": "aw-al130586-e11"
+  },
+  {
+   "question": "set-dna-the-greatest-demon-lord-is-reborn-as-a-typical-nobody",
+   "from": "aw-al130586-e7",
+   "to": "aw-al130586-e2"
+  },
+  {
+   "question": "set-show-keijo",
+   "from": "aw-al21639-e1",
+   "to": "aw-al21639-e2"
+  },
+  {
+   "question": "set-connect-keijo",
+   "from": "aw-al21639-e5",
+   "to": "aw-al21639-e3"
+  },
+  {
+   "question": "set-show-love-after-world-domination",
+   "from": "aw-al132010-e8",
+   "to": "aw-al132010-e11"
+  },
+  {
+   "question": "set-dna-love-after-world-domination",
+   "from": "aw-al132010-e8",
+   "to": "aw-al132010-e1"
+  },
+  {
+   "question": "set-show-am-i-actually-the-strongest",
+   "from": "aw-al154391-e2",
+   "to": "aw-al154391-e11"
+  },
+  {
+   "question": "set-connect-am-i-actually-the-strongest",
+   "from": "aw-al154391-e2",
+   "to": "aw-al154391-e9"
+  },
+  {
+   "question": "set-show-do-you-love-your-mom-and-her-two-hit-multi-target-attacks",
+   "from": "aw-al104723-e10",
+   "to": "aw-al104723-e2"
+  },
+  {
+   "question": "set-connect-do-you-love-your-mom-and-her-two-hit-multi-target-attacks",
+   "from": "aw-al104723-e10",
+   "to": "aw-al104723-e7"
+  },
+  {
+   "question": "set-connect-restaurant-to-another-world",
+   "from": "aw-al97617-e1",
+   "to": "aw-al97617-e10"
+  },
+  {
+   "question": "set-show-food-wars",
+   "from": "aw-al20923-e11",
+   "to": "aw-al20923-e10"
+  },
+  {
+   "question": "set-dna-food-wars",
+   "from": "aw-al20923-e11",
+   "to": "aw-al20923-e3"
   }
  ],
  "heldBack": [
@@ -1619,11 +1794,67 @@
    ]
   },
   {
+   "id": "aw-al20631-e3",
+   "animeId": "trinity-seven",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Low camera angle emphasizes the revealing costume."
+   ]
+  },
+  {
+   "id": "aw-10748-e11",
+   "animeId": "monster-musume-everyday-life-with-monster-girls",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Wrapped body and placement of hands make the crop suggestive."
+   ]
+  },
+  {
+   "id": "aw-al116566-e11",
+   "animeId": "akudama-drive",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Restrained figure on a bed is a poor standalone quiz clue."
+   ]
+  },
+  {
+   "id": "aw-al21290-e10",
+   "animeId": "and-you-thought-there-is-never-a-girl-online",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Swimwear lineup with foreground torso framing."
+   ]
+  },
+  {
+   "id": "aw-al21290-e1",
+   "animeId": "and-you-thought-there-is-never-a-girl-online",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Intimate embrace framed around the exposed chest."
+   ]
+  },
+  {
+   "id": "aw-11319-c",
+   "animeId": "and-you-thought-there-is-never-a-girl-online",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Promotional strip foregrounds swimwear and truncates the figures."
+   ]
+  },
+  {
    "id": "aw-al8769-e3",
    "animeId": "oreimo",
    "kind": "picture",
    "reasons": [
     "curated_exclusion: Burned-in subtitle"
+   ]
+  },
+  {
+   "id": "aw-al5667-c",
+   "animeId": "to-love-ru",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Narrow promotional crop cuts through the faces."
    ]
   },
   {
@@ -1643,11 +1874,171 @@
    ]
   },
   {
+   "id": "aw-al130586-e7",
+   "animeId": "the-greatest-demon-lord-is-reborn-as-a-typical-nobody",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Foreground neckline dominates the group composition."
+   ]
+  },
+  {
+   "id": "aw-al21639-e1",
+   "animeId": "keijo",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Swimsuit lineup from a fanservice series."
+   ]
+  },
+  {
+   "id": "aw-al21639-e5",
+   "animeId": "keijo",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Swimsuit framing from a fanservice series."
+   ]
+  },
+  {
+   "id": "aw-al132010-e8",
+   "animeId": "love-after-world-domination",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Seated pose on bench framed around crossed legs and chest."
+   ]
+  },
+  {
+   "id": "aw-al154391-e2",
+   "animeId": "am-i-actually-the-strongest",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Low neckline dominates the centered pose."
+   ]
+  },
+  {
+   "id": "aw-al104723-e10",
+   "animeId": "do-you-love-your-mom-and-her-two-hit-multi-target-attacks",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Revealing costume crop distracts from character identification."
+   ]
+  },
+  {
+   "id": "aw-al97617-e1",
+   "animeId": "restaurant-to-another-world",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Close framing on a sheer costume."
+   ]
+  },
+  {
+   "id": "aw-al20923-e11",
+   "animeId": "food-wars",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Foreshortened serving pose emphasizes the chest."
+   ]
+  },
+  {
+   "id": "aw-al20605-e3",
+   "animeId": "tokyo-ghoul",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Bloody injury reveals the outcome of a confrontation."
+   ]
+  },
+  {
    "id": "aw-al140960-e6",
    "animeId": "spy-x-family",
    "kind": "picture",
    "reasons": [
     "curated_exclusion: On-screen text names the character's role"
+   ]
+  },
+  {
+   "id": "aw-al19815-e9",
+   "animeId": "no-game-no-life",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Revealing stage costumes in a fanservice sequence."
+   ]
+  },
+  {
+   "id": "aw-al19815-e10",
+   "animeId": "no-game-no-life",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Continuation of the same revealing performance."
+   ]
+  },
+  {
+   "id": "aw-al19815-e4",
+   "animeId": "no-game-no-life",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Low angle on a revealing costume."
+   ]
+  },
+  {
+   "id": "aw-al20447-e2",
+   "animeId": "noragami",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Bath scene with foam and implied nudity."
+   ]
+  },
+  {
+   "id": "aw-al3588-e21",
+   "animeId": "soul-eater",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Bare upper bodies against a blank background."
+   ]
+  },
+  {
+   "id": "aw-al17074-e6",
+   "animeId": "bakemonogatari",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Corner text overlay and bright effects obscure the action."
+   ]
+  },
+  {
+   "id": "aw-al113813-e41",
+   "animeId": "rent-a-girlfriend",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Flushed close-up with bare shoulders and ambiguous context."
+   ]
+  },
+  {
+   "id": "aw-al20872-e6",
+   "animeId": "plastic-memories",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Implied undressing in bed."
+   ]
+  },
+  {
+   "id": "aw-al339-e11",
+   "animeId": "serial-experiments-lain",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Bloodied face on the ground gives away a violent outcome."
+   ]
+  },
+  {
+   "id": "aw-al100922-e3",
+   "animeId": "grand-blue-dreaming",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Foreground swimsuit crop cuts off the head."
+   ]
+  },
+  {
+   "id": "aw-al227-e202",
+   "animeId": "flcl",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Narrow banner with oversized partial lettering and clipped figures."
    ]
   },
   {
@@ -1821,14 +2212,6 @@
   {
    "id": "aw-q-13273-e5",
    "animeId": "made-in-abyss",
-   "kind": "question",
-   "reasons": [
-    "unusable clues: stage_adds_nothing"
-   ]
-  },
-  {
-   "id": "aw-q-7821-e1",
-   "animeId": "nisekoi-false-love",
    "kind": "question",
    "reasons": [
     "unusable clues: stage_adds_nothing"
@@ -2083,6 +2466,46 @@
    ]
   },
   {
+   "id": "aw-q-al20631-e3",
+   "animeId": "trinity-seven",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al20631-e3"
+   ]
+  },
+  {
+   "id": "aw-q-10748-e11",
+   "animeId": "monster-musume-everyday-life-with-monster-girls",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-10748-e11"
+   ]
+  },
+  {
+   "id": "aw-q-al116566-e11",
+   "animeId": "akudama-drive",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al116566-e11"
+   ]
+  },
+  {
+   "id": "aw-q-al21290-e10",
+   "animeId": "and-you-thought-there-is-never-a-girl-online",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al21290-e10"
+   ]
+  },
+  {
+   "id": "aw-q-al21290-e1",
+   "animeId": "and-you-thought-there-is-never-a-girl-online",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al21290-e1"
+   ]
+  },
+  {
    "id": "aw-q-al8769-e3",
    "animeId": "oreimo",
    "kind": "question",
@@ -2107,11 +2530,171 @@
    ]
   },
   {
+   "id": "aw-q-al130586-e7",
+   "animeId": "the-greatest-demon-lord-is-reborn-as-a-typical-nobody",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al130586-e7"
+   ]
+  },
+  {
+   "id": "aw-q-al21639-e1",
+   "animeId": "keijo",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al21639-e1"
+   ]
+  },
+  {
+   "id": "aw-q-al21639-e5",
+   "animeId": "keijo",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al21639-e5"
+   ]
+  },
+  {
+   "id": "aw-q-al132010-e8",
+   "animeId": "love-after-world-domination",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al132010-e8"
+   ]
+  },
+  {
+   "id": "aw-q-al154391-e2",
+   "animeId": "am-i-actually-the-strongest",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al154391-e2"
+   ]
+  },
+  {
+   "id": "aw-q-al104723-e10",
+   "animeId": "do-you-love-your-mom-and-her-two-hit-multi-target-attacks",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al104723-e10"
+   ]
+  },
+  {
+   "id": "aw-q-al97617-e1",
+   "animeId": "restaurant-to-another-world",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al97617-e1"
+   ]
+  },
+  {
+   "id": "aw-q-al20923-e11",
+   "animeId": "food-wars",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al20923-e11"
+   ]
+  },
+  {
+   "id": "aw-q-al20605-e3",
+   "animeId": "tokyo-ghoul",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al20605-e3"
+   ]
+  },
+  {
    "id": "aw-q-al140960-e6",
    "animeId": "spy-x-family",
    "kind": "question",
    "reasons": [
     "picture held back: aw-al140960-e6"
+   ]
+  },
+  {
+   "id": "aw-q-al19815-e9",
+   "animeId": "no-game-no-life",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al19815-e9"
+   ]
+  },
+  {
+   "id": "aw-q-al19815-e10",
+   "animeId": "no-game-no-life",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al19815-e10"
+   ]
+  },
+  {
+   "id": "aw-q-al19815-e4",
+   "animeId": "no-game-no-life",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al19815-e4"
+   ]
+  },
+  {
+   "id": "aw-q-al20447-e2",
+   "animeId": "noragami",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al20447-e2"
+   ]
+  },
+  {
+   "id": "aw-q-al3588-e21",
+   "animeId": "soul-eater",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al3588-e21"
+   ]
+  },
+  {
+   "id": "aw-q-al17074-e6",
+   "animeId": "bakemonogatari",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al17074-e6"
+   ]
+  },
+  {
+   "id": "aw-q-al113813-e41",
+   "animeId": "rent-a-girlfriend",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al113813-e41"
+   ]
+  },
+  {
+   "id": "aw-q-al20872-e6",
+   "animeId": "plastic-memories",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al20872-e6"
+   ]
+  },
+  {
+   "id": "aw-q-al339-e11",
+   "animeId": "serial-experiments-lain",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al339-e11"
+   ]
+  },
+  {
+   "id": "aw-q-al100922-e3",
+   "animeId": "grand-blue-dreaming",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al100922-e3"
+   ]
+  },
+  {
+   "id": "aw-q-al227-e202",
+   "animeId": "flcl",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al227-e202"
    ]
   },
   {

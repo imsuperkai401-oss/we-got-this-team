@@ -227,15 +227,16 @@ export const planDeck = (input: PlanInput): Deck => {
             // Older shows are narrower; a lone one could be found without knowing it.
             20 * Math.min(...[0, 1, 2].map(k => Math.abs(questionAssets(g.q).filter(i => shape(i) === k).length - mine.filter(i => shape(i) === k).length))) + random() * 14 }
         })
-        .sort((a, b) => a.cost - b.cost).slice(0, 40)
+        .sort((a, b) => a.cost - b.cost).slice(0, 160)
       if (rank.length < 3) return []
       const goal = { easy: 0.15, medium: 0.3, hard: 0.42 }[q.tier], styled = [...mine, ...rank.flatMap(g => questionAssets(g.q))].every(i => bundle.styles.has(i))
-      let best: { rows: string[][]; links: string[]; cost: number } | undefined
-      for (let attempt = 0; attempt < 72; attempt++) {
+      let best: { rows: string[][]; links: string[]; cost: number; exposed: boolean } | undefined
+      // Some shows look so unusual that their own pictures always stand out. Those boards get more tries, with decoys from further afield.
+      for (let attempt = 0; attempt < 72 || (best?.exposed && attempt < 400); attempt++) {
         // Lean towards the best decoys, and look further down the list only when the board gives itself away.
         const chosen: typeof rank = []
         for (let k = 0; k < 40 && chosen.length < 3; k++) {
-          const g = rank[Math.floor(random() ** 1.6 * Math.min(rank.length, 8 + attempt))]!
+          const g = rank[Math.floor(random() ** 1.6 * Math.min(rank.length, attempt < 72 ? Math.min(40, 8 + attempt) : attempt - 32))]!
           if (!chosen.some(x => x.q.franchise === g.q.franchise || x.q.animeId === g.q.animeId || x.q.acceptedIds.some(id => g.q.acceptedIds.includes(id)))) chosen.push(g)
         }
         if (chosen.length < 3) continue
@@ -245,12 +246,14 @@ export const planDeck = (input: PlanInput): Deck => {
         shuffle(pairs, random)
         const rows = pairs.map((pair, i) => { const row = [links[i]!, ...pair]; shuffle(row, random); return row })
         const alone = rows.filter((row, i) => row.every(x => x === links[i] || shape(x) !== shape(links[i]!))).length
-        const hidden = styled ? disguise(rows.map(r => r.map(i => bundle.styles.get(i)!)), rows.map((r, i) => r.indexOf(links[i]!))) : 1
+        const hidden: number = styled ? disguise(rows.map(r => r.map(i => bundle.styles.get(i)!)), rows.map((r, i) => r.indexOf(links[i]!))) : 1
         const cost = chosen.reduce((n, g) => n + g.cost, 0) / 3 + (alone === 3 ? 1000 : alone * 25) + (hidden < goal ? 400 + (goal - hidden) * 200 : hidden > 0.94 ? 300 : 0)
-        if (!best || cost < best.cost) best = { rows, links, cost }
-        if (attempt >= 11 && best.cost < 300) break
+        // At either end the answer is the most alike or the least alike set on the board, so it can be picked by eye.
+        const exposed = styled && (hidden === 0 || hidden === 1)
+        if (!best || (exposed === best.exposed ? cost < best.cost : best.exposed)) best = { rows, links, cost, exposed }
+        if (attempt >= 11 && best.cost < 300 && !best.exposed) break
       }
-      if (!best || best.cost >= 1000) return [] // a board that shows its answer by shape is worse than one board fewer
+      if (!best || best.cost >= 1000 || best.exposed) return [] // a board that shows its answer by shape or style is worse than one board fewer
       const { rows, links } = best
       const presentation: Presentation = { ...c.presentation, notes: ['One from each row'], stages: [{ atMs: 0, effect: 'still', assetIds: rows.flat() }] }
       const question = {

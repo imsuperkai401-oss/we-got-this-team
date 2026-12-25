@@ -200,7 +200,7 @@ export function Duel({ room }: { room: Room }) {
       <div className="row">
         <small>
           {q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : modeName(room.rules.mode)}
-          　/　{String(q.number).padStart(2, '0')}
+          {' · '}{String(q.number).padStart(2, '0')}
           {room.rules.mode === 'speedrun'
             ? ''
             : ` of ${String(Math.max(q.number, room.rules.count)).padStart(2, '0')}`}

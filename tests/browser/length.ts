@@ -33,7 +33,10 @@ const play = (length: number, mode: PlayMode) => async () => {
     if (now === 'result') break
     last = now; n++; assert.match(now, new RegExp(`${String(n).padStart(2, '0')} of ${String(length).padStart(2, '0')}`))
     if (n === 1) tiers = (await roomOf(page)).match.deck.map((c: any) => rank[c.question.tier as 'easy']); if (n === length - 1) { await wide(page); await page.waitForTimeout(500); await page.screenshot({ path: `${shots}/length-${length}.png` }) }
-    await page.getByRole('button', { name: 'Pass' }).click()
+    // On a busy computer the short round can end by itself during the tap. That is fine, as long as the match has moved on.
+    await page.getByRole('button', { name: 'Pass' }).click({ timeout: 6000 }).catch(async (e: Error) => {
+      const at = await page.evaluate(() => document.querySelector('.result h1') ? 'result' : document.querySelector('.game small')?.textContent ?? ''); if (at === now) throw e
+    })
   }
   assert.equal(n, length); assert.ok(tiers.slice(0, length * 3 / 4).every(t => t < 2)); assert.deepEqual(tiers, [...tiers].sort())
   await wide(page); await page.screenshot({ path: `${shots}/length-${length}-result.png`, fullPage: true }); assert.deepEqual(problems, []); return `${n} questions played to the result, only the last ${length / 4} hard`

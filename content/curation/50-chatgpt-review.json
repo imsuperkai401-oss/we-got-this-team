@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "note": "Thumbnail screening of the 9bc6f7d additions with selected larger checks. Character tiers are editorial estimates.",
+  "assets": {
+    "aw-al20631-e3": {
+      "exclude": "Low camera angle emphasizes the revealing costume."
+    },
+    "aw-10748-e11": {
+      "exclude": "Wrapped body and placement of hands make the crop suggestive."
+    },
+    "aw-al116566-e11": {
+      "exclude": "Restrained figure on a bed is a poor standalone quiz clue."
+    },
+    "aw-al21290-e10": {
+      "exclude": "Swimwear lineup with foreground torso framing."
+    },
+    "aw-al21290-e1": {
+      "exclude": "Intimate embrace framed around the exposed chest."
+    },
+    "aw-11319-c": {
+      "exclude": "Promotional strip foregrounds swimwear and truncates the figures."
+    },
+    "aw-al5667-c": {
+      "exclude": "Narrow promotional crop cuts through the faces."
+    },
+    "aw-al130586-e7": {
+      "exclude": "Foreground neckline dominates the group composition."
+    },
+    "aw-al21639-e1": {
+      "exclude": "Swimsuit lineup from a fanservice series."
+    },
+    "aw-al21639-e5": {
+      "exclude": "Swimsuit framing from a fanservice series."
+    },
+    "aw-al132010-e8": {
+      "exclude": "Seated pose on bench framed around crossed legs and chest."
+    },
+    "aw-al154391-e2": {
+      "exclude": "Low neckline dominates the centered pose."
+    },
+    "aw-al104723-e10": {
+      "exclude": "Revealing costume crop distracts from character identification."
+    },
+    "aw-al97617-e1": {
+      "exclude": "Close framing on a sheer costume."
+    },
+    "aw-al20923-e11": {
+      "exclude": "Foreshortened serving pose emphasizes the chest."
+    },
+    "aw-al20605-e3": {
+      "exclude": "Bloody injury reveals the outcome of a confrontation."
+    },
+    "aw-al19815-e9": {
+      "exclude": "Revealing stage costumes in a fanservice sequence."
+    },
+    "aw-al19815-e10": {
+      "exclude": "Continuation of the same revealing performance."
+    },
+    "aw-al19815-e4": {
+      "exclude": "Low angle on a revealing costume."
+    },
+    "aw-al20447-e2": {
+      "exclude": "Bath scene with foam and implied nudity."
+    },
+    "aw-al3588-e21": {
+      "exclude": "Bare upper bodies against a blank background."
+    },
+    "aw-al17074-e6": {
+      "exclude": "Corner text overlay and bright effects obscure the action."
+    },
+    "aw-al113813-e41": {
+      "exclude": "Flushed close-up with bare shoulders and ambiguous context."
+    },
+    "aw-al20872-e6": {
+      "exclude": "Implied undressing in bed."
+    },
+    "aw-al339-e11": {
+      "exclude": "Bloodied face on the ground gives away a violent outcome."
+    },
+    "aw-al100922-e3": {
+      "exclude": "Foreground swimsuit crop cuts off the head."
+    },
+    "aw-al227-e202": {
+      "exclude": "Narrow banner with oversized partial lettering and clipped figures."
+    },
+    "aw-al15809-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al21804-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al13357-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al116006-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al8074-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al178025-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al20807-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al116267-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al147105-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al108463-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-48915-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al181444-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al99629-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al162804-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al131646-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al154965-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-202-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al151970-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al163270-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al114232-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al106479-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al174576-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al128546-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al143338-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al97994-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al125206-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al105190-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-47759-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-45401-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al131565-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-46299-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al116566-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al131083-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al114888-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-48239-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al114124-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al1195-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al103632-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al153845-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al112609-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al108241-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al115113-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al128547-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al185407-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-48893-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-50023-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al147103-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al8769-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al166794-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al97832-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al112443-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al126546-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al117612-c": {
+      "prominence": 88,
+      "note": "Save the wide cast or key visual for the reveal."
+    },
+    "aw-al21804-e1": {
+      "focus": [
+        0.52,
+        0.29
+      ]
+    },
+    "aw-al21804-e5": {
+      "focus": [
+        0.47,
+        0.27
+      ]
+    },
+    "aw-6550-e5": {
+      "focus": [
+        0.46,
+        0.34
+      ]
+    },
+    "aw-al116006-e10": {
+      "focus": [
+        0.47,
+        0.39
+      ]
+    },
+    "aw-al178025-e2": {
+      "focus": [
+        0.5,
+        0.36
+      ]
+    },
+    "aw-al20807-e11": {
+      "focus": [
+        0.54,
+        0.34
+      ]
+    },
+    "aw-al116267-e6": {
+      "focus": [
+        0.46,
+        0.44
+      ]
+    },
+    "aw-al116267-e2": {
+      "focus": [
+        0.53,
+        0.42
+      ]
+    },
+    "aw-al108463-e2": {
+      "focus": [
+        0.3,
+        0.28
+      ]
+    },
+    "aw-48915-e4": {
+      "focus": [
+        0.35,
+        0.27
+      ]
+    },
+    "aw-49205-e9": {
+      "focus": [
+        0.55,
+        0.35
+      ]
+    },
+    "aw-al131646-e17": {
+      "focus": [
+        0.49,
+        0.35
+      ]
+    },
+    "aw-al131646-e22": {
+      "focus": [
+        0.34,
+        0.35
+      ]
+    },
+    "aw-al151970-e38": {
+      "focus": [
+        0.53,
+        0.31
+      ]
+    },
+    "aw-al20631-e2": {
+      "focus": [
+        0.44,
+        0.27
+      ]
+    },
+    "aw-al174576-e3": {
+      "focus": [
+        0.53,
+        0.34
+      ]
+    },
+    "aw-al131565-e11": {
+      "focus": [
+        0.43,
+        0.35
+      ]
+    },
+    "aw-48239-e11": {
+      "focus": [
+        0.65,
+        0.38
+      ]
+    },
+    "aw-al153845-e5": {
+      "focus": [
+        0.29,
+        0.44
+      ]
+    },
+    "aw-al185407-e5": {
+      "focus": [
+        0.48,
+        0.47
+      ]
+    },
+    "aw-al101168-e17": {
+      "focus": [
+        0.47,
+        0.32
+      ]
+    },
+    "aw-al132126-e5": {
+      "focus": [
+        0.43,
+        0.32
+      ]
+    },
+    "aw-46415-e5": {
+      "focus": [
+        0.51,
+        0.36
+      ]
+    },
+    "aw-al117343-e8": {
+      "focus": [
+        0.51,
+        0.36
+      ]
+    },
+    "aw-al145665-e8": {
+      "focus": [
+        0.48,
+        0.42
+      ]
+    },
+    "aw-al145665-e16": {
+      "focus": [
+        0.41,
+        0.34
+      ]
+    },
+    "aw-al143085-e3": {
+      "focus": [
+        0.38,
+        0.38
+      ]
+    },
+    "aw-al7088-e8": {
+      "focus": [
+        0.47,
+        0.33
+      ]
+    },
+    "aw-al134732-e17": {
+      "focus": [
+        0.49,
+        0.33
+      ]
+    },
+    "aw-al134732-e1": {
+      "focus": [
+        0.61,
+        0.43
+      ]
+    },
+    "aw-al148048-e7": {
+      "focus": [
+        0.6,
+        0.36
+      ]
+    },
+    "aw-al166617-e1": {
+      "focus": [
+        0.5,
+        0.38
+      ]
+    },
+    "aw-al120608-e11": {
+      "focus": [
+        0.51,
+        0.3
+      ]
+    },
+    "aw-al153288-e13": {
+      "focus": [
+        0.54,
+        0.38
+      ]
+    },
+    "aw-al16498-e1": {
+      "focus": [
+        0.33,
+        0.4
+      ]
+    },
+    "aw-al113415-e3": {
+      "focus": [
+        0.7,
+        0.36
+      ]
+    },
+    "aw-al11061-e60": {
+      "focus": [
+        0.72,
+        0.34
+      ]
+    },
+    "aw-al21087-e5": {
+      "focus": [
+        0.45,
+        0.3
+      ]
+    },
+    "aw-al21507-e5": {
+      "focus": [
+        0.52,
+        0.34
+      ]
+    },
+    "aw-al140960-e3": {
+      "focus": [
+        0.29,
+        0.36
+      ]
+    },
+    "aw-al269-e7": {
+      "focus": [
+        0.5,
+        0.39
+      ]
+    },
+    "aw-al20623-e13": {
+      "focus": [
+        0.48,
+        0.32
+      ]
+    },
+    "aw-al20832-e11": {
+      "focus": [
+        0.64,
+        0.28
+      ]
+    },
+    "aw-al918-e1": {
+      "focus": [
+        0.55,
+        0.35
+      ]
+    },
+    "aw-al20727-e3": {
+      "focus": [
+        0.47,
+        0.42
+      ]
+    }
+  },
+  "questions": {
+    "ac-q-1176": {
+      "tier": "medium",
+      "note": "Judeau requires Band of the Hawk cast knowledge."
+    },
+    "ac-q-10841": {
+      "tier": "medium",
+      "note": "Mori is less distinctive alone than the central Ouran pair."
+    },
+    "ac-q-17645": {
+      "tier": "medium",
+      "note": "Kotomi is harder to distinguish from the other Clannad students in isolation."
+    },
+    "ac-q-191": {
+      "tier": "medium",
+      "note": "Recognizing Lunge requires more specific knowledge of Monster than Tenma or Johan."
+    }
+  }
+}
