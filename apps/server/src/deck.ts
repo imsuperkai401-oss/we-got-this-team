@@ -1,11 +1,12 @@
 // Pure deck planning. Same input and seed always gives the same deck.
+import { challenge, lateOnly } from './challenge.ts'
 import { createHash } from 'node:crypto'
 import type { Mode, Rules, Tier } from '../../../packages/contracts/index.ts'
 import type { Bundle, LiveQuestion } from './content.ts'
 import { categories, presentationAssets, questionAssets, visualCategories } from './content-schema.ts'
 import type { Presentation } from './content-schema.ts'
 
-export type Card = { question: LiveQuestion; presentation: Presentation }
+export type Card = { question: LiveQuestion; presentation: Presentation; links?: string[] }
 export type Deck = { cards: Card[]; reserves: Card[]; boss: Card | null; bossReserves: Card[] }
 export type PlanInput = {
   bundle: Bundle; rules: Rules; excluded: ReadonlySet<string>; seed: string
@@ -49,7 +50,7 @@ const flash = (p: Presentation): Presentation => {
 }
 
 const allowed: Partial<Record<Mode, (q: LiveQuestion, r: Rules) => boolean>> = {
-  show: q => q.target === 'anime' && (q.category === 'show' || q.category === 'dna'),
+  show: q => q.target === 'anime' && (q.category === 'show'),
   dna: q => q.category === 'dna',
   connect: q => q.category === 'connect',
   memory: q => (visualCategories as readonly string[]).includes(q.category),
@@ -60,6 +61,7 @@ const allowed: Partial<Record<Mode, (q: LiveQuestion, r: Rules) => boolean>> = {
 /** Everything the current rules and everyone's exclusions permit. */
 export const eligible = (bundle: Bundle, rules: Rules, excluded: ReadonlySet<string>): LiveQuestion[] =>
   bundle.questions.filter(q =>
+    !(q.category === 'scenes' && (q.id.endsWith('-c') || lateOnly.has(q.presentations[0]!.stages[0]!.assetIds[0]!))) &&
     !q.spoilerScope.some(s => excluded.has(s)) && !excluded.has(q.franchise) &&
     (rules.difficulty === 'mixed' || rules.mode === 'tower' || q.tier === rules.difficulty) &&
     (!rules.genres.length || rules.genres.some(g => q.genres.includes(g))) &&
@@ -99,14 +101,16 @@ export const planDeck = (input: PlanInput): Deck => {
     franchises.set(q.franchise, (franchises.get(q.franchise) ?? 0) + 1)
     formats.set(q.category, (formats.get(q.category) ?? 0) + 1)
     subjects.add(`${q.target}:${q.subjectId}:${q.category}`)
-    const options = presentationsFor(q, rules)
+    const fits = presentationsFor(q, rules)
+    const staged = fits.filter(p => p.kind !== 'still')
+    const options = rules.hints && staged.length && ['cast','scenes'].includes(q.category) ? staged : fits
     // A given effect appears at most twice when feasible; plain images stay in the mix.
     const fresh = options.filter(p => (effects.get(p.kind) ?? 0) < 2)
     const from = plain ? options.filter(p => p.kind === 'still') : fresh
     const list = from.length ? from : options.filter(p => p.kind === 'still').length ? options.filter(p => p.kind === 'still') : options
     const presentation = list[Math.floor(random() * list.length)]!
     if (presentation.kind !== 'still') effects.set(presentation.kind, (effects.get(presentation.kind) ?? 0) + 1)
-    return { question: q, presentation }
+    return { question: q, presentation: rules.mode === 'connect' ? presentation : challenge(q, presentation, rules, random) }
   }
   const next = (tier?: Tier, only: (q: LiveQuestion) => boolean = () => true, from = pool): LiveQuestion | undefined => {
     let best: LiveQuestion | undefined, low = Infinity
@@ -147,6 +151,100 @@ export const planDeck = (input: PlanInput): Deck => {
   // Two spares of every difficulty in the deck, so a replacement is worth the same as the picture it replaces.
   const spare = [...new Set(cards.map(c => c.question.tier))]
   while (reserves.length < 9) { const q = next(spare[reserves.length % spare.length]); if (!q) break; reserves.push(take(q)) }
+  if (rules.mode === 'connect') {
+    const donors = eligible(
+      bundle,
+      { ...rules, mode: 'show', difficulty: 'mixed', categories: [] },
+      input.excluded,
+    )
+    const candidates = [...eligible(bundle, { ...rules, difficulty: 'mixed' }, input.excluded), ...donors]
+    // Reserve targets before spending any distractors. In a small catalogue,
+    // release spares first, then shorten the deck rather than repeat pictures.
+    const blocked = new Set<string>()
+    const groups = candidates
+      .filter((q) => !q.options && questionAssets(q).length === 3)
+      .map((q) => ({ q, marks: footprint(bundle, q) }))
+    const wide = (q: LiveQuestion) => questionAssets(q).every((id) => bundle.assets.get(id)!.width / bundle.assets.get(id)!.height > 1.55)
+    const build = (c: Card): Card[] => {
+      const q = c.question
+      const chosen = [q]
+      const rank = groups
+        .filter((g) => !g.marks.some((f) => blocked.has(f)))
+        .map((g) => ({
+          ...g,
+          cost:
+            (g.marks.some((f) => recent.has(f)) ? 100 : 0) +
+            (q.tier === g.q.tier ? 0 : 30) +
+            // Older shows have black bars at the sides; a lone one could be found without knowing it.
+            (wide(q) === wide(g.q) ? 0 : 60) +
+            (q.genres.some((x) => g.q.genres.includes(x)) ? 0 : 10) +
+            (targets.some((c) => c.question.animeId === g.q.animeId) ? 50 : 0) +
+            random(),
+        }))
+        .sort((a, b) => a.cost - b.cost)
+      for (const g of rank) {
+        if (
+          chosen.some(
+            (x) =>
+              x.franchise === g.q.franchise ||
+              x.animeId === g.q.animeId ||
+              x.acceptedIds.some((id) => g.q.acceptedIds.includes(id)),
+          )
+        )
+          continue
+        chosen.push(g.q)
+        if (chosen.length === 4) break
+      }
+      if (chosen.length !== 4) return []
+      const [links, b, d, e] = chosen.map((x) => {
+        const ids = questionAssets(x)
+        shuffle(ids, random)
+        return ids
+      }) as [string[], string[], string[], string[]]
+      // Every two rows have a second plausible intersection. Only the
+      // intersection of all three identifies the solution.
+      const pairs = [
+        [b[0]!, d[0]!],
+        [b[1]!, e[0]!],
+        [d[1]!, e[1]!],
+      ]
+      shuffle(pairs, random)
+      const rows = pairs.map((pair, i) => {
+        const row = [links[i]!, ...pair]
+        shuffle(row, random)
+        return row
+      })
+      const presentation: Presentation = {
+        ...c.presentation,
+        notes: ['One from each row'],
+        stages: [{ atMs: 0, effect: 'still', assetIds: rows.flat() }],
+      }
+      const key = rows.map((row, i) => row.indexOf(links[i]!) + 1).join(' / ')
+      const question = {
+        ...q,
+        prompt: 'Pick one per row. Name their anime.',
+        explanation: q.explanation + ' · Columns ' + key,
+        presentations: [presentation],
+      }
+      for (const f of footprint(bundle, question)) blocked.add(f)
+      return [{ question, presentation, links }]
+    }
+    const targets = [...cards, ...(boss ? [boss] : []), ...reserves, ...bossReserves]
+    // Protect regular and boss targets. Release reserves when supply is tight.
+    const capacity = new Set(groups.map((g) => g.q.franchise)).size
+    const protect = targets.slice(0, Math.max(1, Math.floor(capacity / 4)))
+    for (const c of protect) for (const f of footprint(bundle, c.question)) blocked.add(f)
+    const grid = (c: Card) =>
+      protect.includes(c) || !footprint(bundle, c.question).some((f) => blocked.has(f)) ? build(c) : []
+    const regular = cards.flatMap(grid)
+    const final = boss ? (grid(boss)[0] ?? null) : null
+    return {
+      cards: regular,
+      boss: final,
+      reserves: reserves.flatMap(grid),
+      bossReserves: bossReserves.flatMap(grid),
+    }
+  }
   return { cards, reserves, boss, bossReserves }
 }
 

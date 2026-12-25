@@ -224,7 +224,7 @@ export class Hub {
     this.depart(guest.id)
     this.sweep()
     const room = this.open(rules, true), bot = new BotPlayer(level, this.clock, {
-      send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id)
+      send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id), links: id => this.roomOf(id)?.solutionLinks(id)
     })
     this.bots.set(bot.guest.id, bot)
     this.enter(room, guest); this.enter(room, bot.guest) // the person is the host

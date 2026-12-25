@@ -15,9 +15,14 @@ function Pixels({ image, width }: { image: HTMLImageElement | null; width: numbe
   return <canvas ref={ref} />
 }
 /** Mounts every image of the question once, decodes those elements, and only then reports ready. */
-export function Picture({ question: q, stage, elapsed, open, reveal, onReady, onFault }: {
+export function Picture({ question: q, picks, choose, stage, elapsed, open, reveal, onReady, onFault }: {
+  picks?: string[]; choose?: (row: number, id: string) => void
   question: Question; stage: number; elapsed: number; open: boolean; reveal: boolean; onReady: () => void; onFault: () => void
 }) {
+  // Holding a tile only enlarges it. A timer, because touch screens drop :active during a long press.
+  const [big, enlarge] = useState<string | null>(null), hold = useRef<ReturnType<typeof setTimeout>>(undefined), wasHeld = useRef(false)
+  const release = () => { clearTimeout(hold.current); enlarge(null) }
+  useEffect(() => () => clearTimeout(hold.current), [])
   const images = useRef(new Map<string, HTMLImageElement>()), [picked, pick] = useState<string | null>(null), [attempt, again] = useState(0)
   useEffect(() => {
     let off = false
@@ -32,6 +37,22 @@ export function Picture({ question: q, stage, elapsed, open, reveal, onReady, on
   const others = (reveal ? q.assets.map(a => a.id) : s.assetIds).filter(id => id !== main)
   const visible = open && (reveal || pictureVisible(q.stages, elapsed))
   const next = q.stages[stage + 1]
+  if (q.category === 'connect' && q.assets.length === 9) {
+    return <div className="frame pic link-grid" role="group" aria-label="Find one picture from the same anime in each row">
+      {q.assets.map((a, i) => {
+        const row = Math.floor(i / 3), marked = picks?.[row] === a.id
+        return <button type="button" key={a.id} aria-label={`Row ${row + 1}, column ${i % 3 + 1}`}
+          style={{'--preview': `url("${a.url}")`, visibility: visible ? 'visible' : 'hidden'} as CSSProperties} aria-pressed={marked}
+          onContextMenu={e=>e.preventDefault()} disabled={!visible || reveal} className={big === a.id ? 'held' : ''}
+          onPointerDown={() => { clearTimeout(hold.current); wasHeld.current = false; hold.current = setTimeout(() => { wasHeld.current = true; enlarge(a.id) }, 250) }}
+          onPointerUp={release} onPointerCancel={release} onPointerLeave={release}
+          onClick={e => { if (e.detail && wasHeld.current) return; choose?.(row, a.id) }}>
+          <img ref={e => { if(e) images.current.set(a.id, e) }} draggable={false} src={a.url} fetchPriority="high" alt="" />
+          {marked && <b aria-hidden="true">{reveal ? '✓' : row + 1}</b>}
+        </button>
+      })}
+    </div>
+  }
   return <><div className="frame pic">{visible&&<i key={stage} className="clue-edge"/>}
     {q.assets.map(a => {
       const on = visible && a.id === main, pixel = s.effect === 'pixel' && !!s.pixelWidth && s.pixelWidth < a.width
@@ -47,5 +68,9 @@ export function Picture({ question: q, stage, elapsed, open, reveal, onReady, on
   </div>
   {visible && others.length > 0 && <div className="thumbs">{others.map(id => { const a = q.assets.find(a => a.id === id)!; return together || reveal
     ? <button key={id} type="button" aria-label="Enlarge this picture" onPointerDown={e => e.preventDefault()} onClick={() => pick(id)}><img src={a.url} alt="" /></button>
-    : <span key={id}><img src={a.url} alt="Earlier clue" /></span> })}</div>}</>
+    : <span key={id} style={{position:'relative'}}><img src={a.url} alt="Earlier clue" />
+      {q.stages.find(step => step.assetIds.at(-1) === id)?.tiles?.length &&
+        Array.from({length:16}, (_,i) => q.stages.find(step=>step.assetIds.at(-1)===id)?.tiles?.includes(i) ? null :
+          <i key={i} style={{position:'absolute',background:'#0b223f',width:'25.2%',height:'25.2%',left:(i%4)*25+'%',top:Math.floor(i/4)*25+'%'}} />)}
+      </span> })}</div>}</>
 }

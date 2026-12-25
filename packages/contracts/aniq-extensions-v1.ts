@@ -37,6 +37,7 @@ export type MatchReview = {
   questions: {
     question: Question
     answer: string
+    links?: string[]
     explanation: string
     credits: { assetId: string; source: string; credit: string }[]
     outcomes: Outcome[]

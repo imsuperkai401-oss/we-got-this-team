@@ -24,6 +24,7 @@ export const botPlan = (level: BotLevel, tier: Tier, durationMs: number, random:
 type Seat = {
   send(id: string, c: Command): void
   /** An accepted answer for the current question. */
+  links?(id: string): string[] | undefined
   solution(id: string): string | undefined
 }
 export class BotPlayer {
@@ -56,7 +57,8 @@ export class BotPlayer {
     if (this.plan.at !== null) {
       this.after(room.startAt! + this.plan.at - this.clock.now(), () => {
         const selectedId = this.seat.solution(me.id)
-        if (selectedId) this.seat.send(me.id, { type: 'guess', selectedId, ...target })
+        const links = this.seat.links?.(me.id)
+        if (selectedId) this.seat.send(me.id, { type: 'guess', selectedId, ...(links ? { links } : {}), ...target })
       })
     } else if (room.players.every(p => p.id === me.id || p.locked || p.eliminated)) soon(800, { type: 'pass', ...target }) // nobody waits for a bot that is stuck
   }

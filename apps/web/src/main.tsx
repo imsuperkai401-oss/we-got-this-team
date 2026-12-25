@@ -77,7 +77,7 @@ function Lobby({ room, busy }: { room: Room; busy: boolean }) {
   return <><div className="row"><h2>Your room</h2><button aria-label="Leave room" className="circle" onClick={leave}><X size={18} /></button></div>
     <div className="code ice">{room.code}</div>
     <button className="glass" onClick={async () => say(await invite(room.code))}>Invite a friend</button>{note && <p role="status" style={{ wordBreak: 'break-all' }}>{note}</p>}
-    <p>{modeName(room.rules.mode)} · {room.rules.mode === 'speedrun' ? '60 seconds in total' : `${room.rules.mode === 'survival' ? 'Up to ' : ''}${Math.min(room.rules.count, room.eligible)} pictures, 20 seconds each`}{room.rules.hints ? '' : ' · Full pictures only'}</p>
+    <p>{modeName(room.rules.mode)} · {room.rules.mode === 'speedrun' ? '60 seconds in total' : `${room.rules.mode === 'survival' ? 'Up to ' : ''}${Math.min(room.rules.count, room.eligible)} rounds, 20 seconds each`}{room.rules.hints ? '' : ' · Full pictures only'}</p>
     {room.players.map(p => <div className="item row" key={p.id}><div className="seat"><Portrait id={p.avatarId} gear={look(p.id)?.equipped} bot={p.id.startsWith('bot:')} legacy={p.id!==client.selfId}/><div>{p.name}{p.id === client.selfId ? ' (you)' : ''}<Title id={p.avatarId} gear={look(p.id)?.equipped}/></div></div><b className={p.ready ? 'ice' : ''}>{!p.connected ? 'Offline' : p.ready ? 'Ready' : 'Not ready'}</b></div>)}
     {!full && <div className="item row">Waiting for a rival…</div>}
     {lobbyNotes[room.reason ?? ''] && <p role="status">{lobbyNotes[room.reason!]}</p>}

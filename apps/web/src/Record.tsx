@@ -193,12 +193,13 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
   return (
     <div className="review">
       <h3>Picture review</h3>
-      {review.questions.map(({ question: q, answer, outcomes, explanation, credits }) => {
+      {review.questions.map(({ question: q, answer, outcomes, explanation, credits, links }) => {
+        const solved = links ? q.assets.filter(a => links.includes(a.id)) : q.assets
         const o = outcomes.find((v) => v.playerId === id)
         return (
           <details key={q.instanceId}>
             <summary>
-              <img loading="lazy" src={q.assets.at(-1)?.url} alt="" />
+              <img loading="lazy" src={solved.at(-1)?.url} alt="" />
               <span>
                 {answer}
                 <span>
@@ -209,7 +210,7 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
               </span>
               <b className={o?.result === 'correct' ? 'ice' : 'gold'}>{o && signed(o.delta)}</b>
             </summary>
-            {q.assets.map((a) => (
+            {solved.map((a) => (
               <img key={a.id} loading="lazy" src={a.url} alt={answer} />
             ))}
             <p>{explanation}</p>

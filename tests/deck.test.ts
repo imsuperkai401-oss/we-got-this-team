@@ -7,7 +7,7 @@ import type { Card } from '../apps/server/src/deck.ts'
 import { decided, leaders } from '../apps/server/src/standings.ts'
 import type { Standing } from '../apps/server/src/standings.ts'
 import { adaptiveTiers } from '../apps/server/src/room.ts'
-import { fixtures } from './support/world.ts'
+import { fixtures, World } from './support/world.ts'
 
 const bundle = fixtures().current
 const plan = (rules: Partial<Rules>, seed = 's', extra = {}) => planDeck({ bundle, rules: { ...duel, ...rules }, excluded: new Set<string>(), seed, ...extra })
@@ -43,7 +43,7 @@ test('filters, spoilers, focus and static rules', () => {
   assert.ok(plan({ hints: false }).cards.every(c => c.presentation.kind === 'still'))
   assert.ok(plan({ mode: 'memory' }).cards.every(c => c.presentation.stages.length === 3 && c.presentation.stages[0]!.visibleMs === 1000))
   assert.ok(plan({ mode: 'dna' }).cards.every(c => c.presentation.kind === 'dna'))
-  assert.ok(plan({ mode: 'connect' }).cards.every(c => c.presentation.stages.length === 1 && c.presentation.stages[0]!.assetIds.length === 3))
+  assert.ok(plan({ mode: 'connect' }).cards.every(c => c.presentation.stages.length === 1 && c.presentation.stages[0]!.assetIds.length === 9))
   assert.ok(plan({ boss: true, difficulty: 'easy' }).boss, 'boss is hard even in an easy match')
 })
 test('a narrow pool gives a shorter deck, never a duplicate', () => {
@@ -68,4 +68,54 @@ test('winner rules', () => {
   assert.deepEqual(leaders('tower', [s('a', { lives: 2, score: 1 }), s('b', { lives: 1, score: 99 })]), ['a'])
   assert.ok(decided('mastery', [s('a', { unaided: 3 }), s('b')])); assert.ok(!decided('mastery', [s('a', { unaided: 2 }), s('b')]))
   assert.deepEqual(leaders('mastery', [s('a', { unaided: 3, score: 1 }), s('b', { unaided: 2, score: 999 })]), ['a'])
+})
+
+test('Connecting Images needs all three rows, including on spare boards', () => {
+  for (let k = 0; k < 12; k++) {
+    const { cards, reserves } = plan({ mode: 'connect' }, 'board' + k)
+    assert.equal(cards.length, 8)
+    const all = [...cards, ...reserves]
+    assert.equal(new Set(frames(all)).size, frames(all).length)
+    for (const c of all) {
+      const ids = c.presentation.stages[0]!.assetIds
+      const rows = [0, 3, 6].map((start) =>
+        ids.slice(start, start + 3).map((id) => bundle.assets.get(id)!.animeId),
+      )
+      rows.forEach((row, i) => {
+        assert.equal(new Set(row).size, 3)
+        assert.equal(row.filter((a) => rows[(i + 1) % 3]!.includes(a)).length, 2)
+        assert.equal(ids[i * 3 + row.indexOf(c.question.animeId)], c.links![i])
+      })
+      assert.deepEqual(
+        rows[0]!.filter((a) => rows.every((row) => row.includes(a))),
+        [c.question.animeId],
+      )
+    }
+  }
+})
+test('server accepts only a correct title and a complete ordered link, with retries', () => {
+  const w = new World(['a', 'b'], { mode: 'connect' })
+  w.start()
+  w.open()
+  const cmd = { type: 'guess' as const, ...w.target, selectedId: w.room.solution('a')! }
+  const links = w.room.solutionLinks('a')!
+  assert.equal(links.length, 3)
+  assert.equal(w.state.reveal, null)
+  assert.equal(w.send('a', cmd), 'retry')
+  assert.equal(w.send('a', { ...cmd, links: [...links].reverse() }), 'retry')
+  assert.equal(w.send('a', { ...cmd, links }), 'locked')
+  w.answer('b', 'pass')
+  assert.deepEqual(w.room.view().reveal?.links, links)
+})
+test('staged clues keep the original clear frame for the last step', () => {
+  for (const mode of ['show', 'dna', 'memory', 'mastery', 'speedrun'] as const) {
+    const d = plan({ mode, categories: mode === 'mastery' ? ['scenes'] : [] })
+    for (const c of d.cards) {
+      const steps = c.presentation.stages
+      if (!['scenes', 'cast', 'dna', 'show', 'connect'].includes(c.question.category)) continue
+      assert.notEqual(steps[0]!.effect, 'still')
+      assert.equal(steps[2]!.effect, 'still')
+      assert.equal(steps[2]!.atMs, mode === 'speedrun' ? 6500 : 14000)
+    }
+  }
 })

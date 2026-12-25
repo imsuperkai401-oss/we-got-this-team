@@ -50,6 +50,9 @@ Socket close codes: `4001` opened in another tab (do not reconnect), `1008` floo
 - **Adaptations.** `content/catalogue/equivalents.tsv` lists versions that accept each other's answer. Set `exact: true` on a question where only one is right.
 - **Progression** has its own file, `aniq-progress-v1.ts`, and [handoff](FRONTEND-HANDOFF.md).
 
+- **Connecting Images.** `question.assets` holds nine pictures, three rows of three. A `guess` must also carry `links`: one public asset ID per row, in row order. A wrong title or tile answers `retry`, without saying which. `reveal.links` and `review.questions[].links` give the solution; nothing carries it earlier. A page loaded before this change cannot win a board until it is refreshed.
+- **Clues.** `apps/server/src/challenge.ts` builds the staged openings. The clear picture is always the last stage. Key art no longer appears as a scene by itself.
+
 **Storage.** SQLite, migrated automatically at start (`user_version`; version 2 adds `profiles` and `history`). Adding a counter to a profile needs no migration. On a free host the disk is wiped on every deploy, so each browser keeps a signed copy of its player and sends it with `POST /api/v1/guest` when the server has lost it. It holds all totals, the last 50 matches and the last 3,000 answers.
 
 - `ANIQ_SAVE_KEY` signs the copies. Without one, a key derived from `ANIQ_PASSWORD` is used; without either, saves are off. Changing the key (or that password) makes old copies useless.

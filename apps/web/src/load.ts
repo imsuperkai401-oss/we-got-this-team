@@ -19,7 +19,7 @@ export const decodeInto = async (img: HTMLImageElement, asset: Asset, wanted: ()
 }
 
 /** The next pictures, decoded and held so the browser cannot drop them. Never more than `keep` at once. */
-const keep = 6, held = new Map<string, HTMLImageElement>()
+const keep = 9, held = new Map<string, HTMLImageElement>()
 let looking = 0
 export const lookAhead = async () => {
   const mine = ++looking

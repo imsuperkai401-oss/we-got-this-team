@@ -841,3 +841,64 @@ summary {
 .history-entry>span{min-width:0;overflow-wrap:anywhere}
 .history-entry>b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .older{min-height:48px}
+
+.game .frame.pic.link-grid {
+  position: relative;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  place-items: stretch;
+  background: #08162b;
+}
+.link-grid button {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid #233753;
+  background: #020b18;
+}
+.frame.link-grid button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.link-grid button[aria-pressed=true] {
+  border-color: var(--ice);
+  box-shadow: inset 0 0 14px #56deff47;
+}
+.link-grid button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -5px;
+}
+.link-grid button:disabled {opacity:1}
+.link-grid button b {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: #071426;
+  background: var(--ice);
+  border-radius: 8px 0 0;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+.compact .game .frame.pic.link-grid {gap: 2px; padding: 1px}
+.link-grid button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.link-grid button img {pointer-events:none}
+.link-grid button.held {position: static}
+.link-grid button.held::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #020b18 var(--preview) center / contain no-repeat;
+  pointer-events: none;
+}

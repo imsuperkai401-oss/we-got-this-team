@@ -42,7 +42,7 @@ const commands: Record<ClientMessage['type'], Check> = {
   start: obj({ revision: count }),
   prepared: obj({ ...target, hashes: arr(str(128), 32) }),
   fault: obj({ ...target, reason: oneOf('decode', 'load', 'presentation') }),
-  guess: obj({ ...target, selectedId: id }),
+  guess: obj({ ...target, selectedId: id, links: opt(arr(id, 3)) }),
   pass: obj(target),
   wager: obj({ matchId: id, amount: or(int(0, 100), oneOf('skip')) }),
   rematch: obj({ matchId: id }),
@@ -73,7 +73,7 @@ const outcome = obj({
   elapsedMs: nil(num), stage: nil(count), baseAward: num, speedAward: num, stakeDelta: num, delta: num, total: num
 })
 const reveal = obj({
-  instanceId: id, answer: str(300), explanation: str(2000, 0),
+  instanceId: id, answer: str(300), links: opt(arr(id, 3)), explanation: str(2000, 0),
   credits: arr(obj({ assetId: id, source: str(1000, 0), credit: str(1000, 0) }), 32), outcomes: arr(outcome, 8)
 })
 const room = obj({

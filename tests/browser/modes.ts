@@ -40,7 +40,12 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
       last = now
       if (now === 'boss') { boss = true; await page.screenshot({ path: `${shots}/mode-boss.png` }); await page.getByRole('button', { name: /^Risk|Play free/ }).first().click(); continue }
       if (++n === (mode === 'survival' ? 3 : 1)) { await page.waitForTimeout(250); await page.screenshot({ path: `${shots}/mode-${mode}.png` }) }
-      if (solve(n)) {
+      if (solve(n) && mode === 'connect') {
+        const id = await page.evaluate(() => fetch('/api/v1/me/progress').then(r => r.json()).then(p => p.playerId)), room = (app.hub as any).roomOf(id)
+        for (const l of room.solutionLinks(id)) await page.locator('.link-grid button').nth(room.view().question.assets.findIndex((a: any) => a.id === l)).click()
+        const { answer: text, acceptedIds } = room.match.live.card.question, detail = content.current.catalogues.anime!.entries.find(e => e.id === acceptedIds[0])!.detail ?? ''
+        await page.getByRole('combobox', { name: /anime/ }).fill(text); await page.getByRole('option').filter({ hasText: text }).filter({ hasText: detail }).first().click()
+      } else if (solve(n)) {
         const hash = /([0-9a-f]{32})/.exec((await page.locator('.shot img').first().getAttribute('src'))!)![1]!
         const { text, detail } = answers.get(hash)!; await page.getByRole('combobox', { name: /^Name/ }).fill(text)
         await page.getByRole('option').filter({ hasText: text }).filter({ hasText: detail }).first().click()
@@ -60,7 +65,7 @@ const run = async (list: [PlayMode, (n: number) => boolean][]) => {
 }
 const all = () => true, none = () => false, some = (n: number) => n % 3 !== 0
 const plan: [PlayMode, (n: number) => boolean][][] = [
-  [['rush', none], ['connect', none], ['revenge', all]], [['show', some], ['dna', some], ['adaptive', all]], [['memory', some], ['survival', none], ['speedrun', all]], [['tower', all], ['mastery', all]], [['mixed', all], ['daily', some]], [['focus', some]]
+  [['rush', none], ['connect', some], ['revenge', all]], [['show', some], ['dna', some], ['adaptive', all]], [['memory', some], ['survival', none], ['speedrun', all]], [['tower', all], ['mastery', all]], [['mixed', all], ['daily', some]], [['focus', some]]
 ]
 assert.equal(new Set(plan.flat().map(p => p[0])).size, Object.keys(modes).length, 'every mode in the menu is played')
 const results = await Promise.allSettled(plan.map(run))

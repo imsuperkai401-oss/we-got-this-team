@@ -24,6 +24,9 @@ export function Duel({ room }: { room: Room }) {
     reveal = room.reveal,
     me = room.players.find((p) => p.id === client.selfId)!,
     rival = room.players.find((p) => p.id !== me.id)!
+  const grid = q.category === 'connect' && q.assets.length === 9
+  const [links, setLinks] = useState(['', '', ''])
+  const remaining = links.filter(x => !x).length
   const [elapsed, time] = useState(-1),
     [text, type] = useState(''),
     [selected, select] = useState(-1),
@@ -84,7 +87,9 @@ export function Duel({ room }: { room: Room }) {
     say('')
     setPoints(null)
     time(-1)
-    input.current?.focus({ preventScroll: true })
+    setLinks(['', '', ''])
+    if (grid) input.current?.blur()
+    else input.current?.focus({ preventScroll: true })
   }, [q.instanceId])
   useEffect(() => {
     if (q.input.kind !== 'search') return
@@ -111,7 +116,7 @@ export function Duel({ room }: { room: Room }) {
     return () => cancelAnimationFrame(frame)
   }, [room.startAt, q.instanceId, !!reveal])
   useEffect(() => {
-    if (started) input.current?.focus({ preventScroll: true })
+    if (started && !grid) input.current?.focus({ preventScroll: true })
   }, [started])
 
   const ready = () => {
@@ -132,10 +137,11 @@ export function Duel({ room }: { room: Room }) {
   }
   const answer = async (entry: Pick<SearchEntry, 'id' | 'label'>) => {
     if (busy.current || me.locked || !started || status !== 'online') return
+    if (grid && remaining) { say('Pick one picture in each row'); return }
     const typed = input.current?.value
     busy.current = true
     try {
-      const r = await send({ type: 'guess', selectedId: entry.id, ...target })
+      const r = await send({ type: 'guess', selectedId: entry.id, ...(grid ? { links } : {}), ...target })
       if (current.current !== target.instanceId || r.type !== 'ack') return
       if (r.status === 'retry') {
         say(`${entry.label} · Try again`)
@@ -246,6 +252,14 @@ export function Duel({ room }: { room: Room }) {
       <Picture
         key={q.instanceId}
         question={q}
+        picks={reveal?.links ?? links}
+        choose={(row, id) => {
+          if (me.locked || watching || !started || reveal || busy.current) return
+          const next = links.map((x, i) => i === row ? id : x)
+          setLinks(next)
+          say('')
+          if (next.every(Boolean) && remaining && matchMedia('(pointer:fine)').matches) input.current?.focus({ preventScroll: true })
+        }}
         stage={stage}
         elapsed={Math.max(0, ms)}
         open={ms >= 0 || !!reveal}
@@ -324,7 +338,7 @@ export function Duel({ room }: { room: Room }) {
               autoCorrect="off"
               spellCheck={false}
               enterKeyHint="go"
-              placeholder={q.input.target === 'anime' ? 'Search anime…' : `Search ${q.input.target}s…`}
+              placeholder={grid && remaining ? 'Pick one per row…' : q.input.target === 'anime' ? 'Search anime…' : `Search ${q.input.target}s…`}
               value={text}
               onChange={(e) => {
                 type(e.target.value)
@@ -388,7 +402,7 @@ export function Duel({ room }: { room: Room }) {
               {msg ||
                 (text.trim() && catalogue && !rows.length
                   ? 'No match · Keep typing'
-                  : (reasons[room.reason ?? ''] ?? 'Unlimited guesses'))}
+                  : (reasons[room.reason ?? ''] ?? (grid ? remaining ? `${3-remaining}/3 · Hold to enlarge` : '3 picked · Enter the anime' : 'Unlimited guesses')))}
             </span>
             <button
               disabled={!started}

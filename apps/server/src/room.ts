@@ -296,6 +296,7 @@ export class Room {
       return lock(q.acceptedIds.includes(c.selectedId) ? 'correct' : 'miss')
     }
     if (!m.bundle.members[input.target]?.has(c.selectedId)) throw new CommandError('unknown_entry', 'That entry is not in this catalogue')
+    if (live.card.links?.some((a, i) => live.publicIds.get(a) !== c.links?.[i])) return 'retry'
     return q.acceptedIds.includes(c.selectedId) ? lock('correct') : 'retry'
   }
 
@@ -467,6 +468,7 @@ export class Room {
     for (const p of m.players.values()) p.deficit = Math.max(p.deficit, top - p.score)
     if (m.speedLeft !== null && live.kind === 'regular') m.speedLeft -= Math.min(now, this.endAt!) - this.startAt!
     this.reveal = {
+      ...(live.card.links ? { links: live.card.links.map(a => live.publicIds.get(a)!) } : {}),
       instanceId: q.instanceId, answer: live.card.question.answer, explanation: live.card.question.explanation,
       credits: [...live.publicIds].map(([a, assetId]) => { const { source, credit } = m.bundle.assets.get(a)!; return { assetId, source, credit } }),
       outcomes
@@ -555,7 +557,7 @@ export class Room {
       players: [...m.players.values()].map(({ id, name, score, correct, unaided, forfeited }) => ({ id, name, score, correct, unaided, forfeited })),
       awards: { biggestComeback: contest && comeback ? { playerId: comeback.id, deficit: comeback.deficit } : null, earliestUnaided: contest ? solves[0] ?? null : null },
       ...(m.daily ? { daily: { ...m.daily, firstAttempt: false } } : {}),
-      questions: m.log.map(s => ({ question: s.asked, answer: s.reveal.answer, explanation: s.reveal.explanation, credits: s.reveal.credits, outcomes: s.reveal.outcomes }))
+      questions: m.log.map(s => ({ question: s.asked, answer: s.reveal.answer, ...(s.reveal.links ? { links: s.reveal.links } : {}), explanation: s.reveal.explanation, credits: s.reveal.credits, outcomes: s.reveal.outcomes }))
     }, m.frames)
   }
 
@@ -682,6 +684,7 @@ export class Room {
     const m = this.match
     if (!m || !this.live) return { matchId: null, assets: [] }
     const cards = m.sudden ? m.reserves.slice(0, 1) : m.deck.slice(m.index + 1, m.index + 3)
+    if (m.rules.mode === 'connect') cards.splice(1)
     if (cards.length < 2 && !m.sudden && m.boss) cards.push(m.boss)
     return {
       matchId: m.id, assets: cards.flatMap(cardAssets).map(a => {
@@ -691,6 +694,10 @@ export class Room {
     }
   }
   /** An accepted answer to the question being played, for computer rivals only. Never sent to a client. */
+  solutionLinks(id: string) {
+    const live = this.match?.live
+    return this.phase === 'active' && live?.players.has(id) ? live.card.links?.map(a => live.publicIds.get(a)!) : undefined
+  }
   solution(id: string) {
     const live = this.match?.live
     return this.phase === 'active' && live?.players.has(id) ? live.card.question.acceptedIds[0] : undefined
