@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
 import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room, SaveReply } from '../../../packages/contracts/index.ts'
 import { warmSearch } from './load.ts'
-import { isPlayMode, rulesFor } from './modes.ts'
+import { isPlayMode, lengths, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
 
 export type User = { avatarId:string; name: string; haptics?:boolean; sound: boolean; games: number; best: number } & Setup
@@ -20,10 +20,11 @@ const texts: Record<string, string> = {
 export const client = createAniqClient(location.origin)
 type State = { waiting?: Waiting; user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
 let state: State = {
-  user: load<User>('aniq1', { avatarId:'lg-0-0-0-0', name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece' }),
+  user: load<User>('aniq1', { avatarId:'lg-0-0-0-0', name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece', length: 8 }),
   room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
 }
 if (!isPlayMode(state.user.mode)) state.user.mode = 'rush'
+if (!lengths.includes(state.user.length)) state.user.length = 8
 const listeners = new Set<() => void>()
 const patch = (p: Partial<State>) => { state = { ...state, ...p }; for (const l of [...listeners]) l() }
 export const useLive = () => useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l) } }, () => state)

@@ -1,183 +1,183 @@
 {
- "pictures": 5151,
- "questions": 6339,
- "shows": 644,
+ "pictures": 6733,
+ "questions": 8398,
+ "shows": 863,
  "clues": {
   "cards": 1008,
   "dark opening": 0,
-  "nothing to see at first": 0,
+  "nothing to see at first": 1,
   "opening shows nearly all": 0,
   "later clue adds little": 0,
-  "any problem": 0
+  "any problem": 1
  },
  "connectingImages": {
-  "boards": 1219,
+  "boards": 1222,
   "notOneAnswer": 0,
   "foundByShape": 0,
-  "foundByStyle": 0,
-  "foundAsOddOneOut": 0
+  "foundByStyle": 1,
+  "foundAsOddOneOut": 1
  },
  "decksTooShort": {},
  "questionsByDifficulty": {
   "all": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976
   },
   "cast": {
-   "easy": 748,
-   "medium": 751,
-   "hard": 1134
+   "easy": 457,
+   "medium": 953,
+   "hard": 1223
   },
   "genre: sci-fi": {
-   "easy": 123,
-   "medium": 292,
-   "hard": 624
+   "easy": 147,
+   "medium": 401,
+   "hard": 768
   },
   "genre: classics": {
-   "easy": 89,
-   "medium": 129,
-   "hard": 168
+   "easy": 72,
+   "medium": 174,
+   "hard": 163
   },
   "genre: action": {
-   "easy": 630,
-   "medium": 876,
-   "hard": 1237
+   "easy": 755,
+   "medium": 1240,
+   "hard": 1768
   },
   "genre: romance": {
-   "easy": 261,
-   "medium": 601,
-   "hard": 924
+   "easy": 356,
+   "medium": 888,
+   "hard": 1352
   },
   "genre: slice of life": {
-   "easy": 245,
-   "medium": 723,
-   "hard": 1226
+   "easy": 327,
+   "medium": 874,
+   "hard": 1547
   },
   "genre: comedy": {
-   "easy": 377,
-   "medium": 933,
-   "hard": 1308
+   "easy": 469,
+   "medium": 1211,
+   "hard": 1958
   },
   "genre: fantasy": {
-   "easy": 481,
-   "medium": 806,
-   "hard": 1190
+   "easy": 622,
+   "medium": 1201,
+   "hard": 1881
   },
   "genre: films": {
    "easy": 19,
-   "medium": 53,
-   "hard": 118
+   "medium": 63,
+   "hard": 125
   },
   "genre: sports": {
-   "easy": 47,
-   "medium": 76,
-   "hard": 151
+   "easy": 32,
+   "medium": 136,
+   "hard": 161
   },
   "genre: mystery": {
-   "easy": 211,
-   "medium": 380,
-   "hard": 651
+   "easy": 251,
+   "medium": 599,
+   "hard": 780
   },
   "scenes": {
-   "easy": 133,
-   "medium": 704,
-   "hard": 1153
+   "easy": 527,
+   "medium": 1182,
+   "hard": 1677
   },
   "connect": {
-   "easy": 72,
-   "medium": 174,
-   "hard": 261
+   "easy": 139,
+   "medium": 208,
+   "hard": 389
   },
   "dna": {
-   "easy": 94,
-   "medium": 136,
-   "hard": 133
+   "easy": 120,
+   "medium": 150,
+   "hard": 298
   },
   "show": {
-   "easy": 96,
-   "medium": 202,
-   "hard": 209
+   "easy": 146,
+   "medium": 201,
+   "hard": 389
   }
  },
  "questionsByMode": {
   "rush": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "show": {
-   "easy": 96,
-   "medium": 202,
-   "hard": 209,
-   "mixed": 507
+   "easy": 146,
+   "medium": 201,
+   "hard": 389,
+   "mixed": 736
   },
   "mixed": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "dna": {
-   "easy": 94,
-   "medium": 136,
-   "hard": 133,
-   "mixed": 363
+   "easy": 120,
+   "medium": 150,
+   "hard": 298,
+   "mixed": 568
   },
   "connect": {
-   "easy": 72,
-   "medium": 174,
-   "hard": 261,
-   "mixed": 507
+   "easy": 139,
+   "medium": 208,
+   "hard": 389,
+   "mixed": 736
   },
   "memory": {
-   "easy": 881,
-   "medium": 1455,
-   "hard": 2287,
-   "mixed": 4623
+   "easy": 984,
+   "medium": 2135,
+   "hard": 2900,
+   "mixed": 6019
   },
   "survival": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "speedrun": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "tower": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "revenge": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "mastery": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "daily": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   },
   "adaptive": {
-   "easy": 1143,
-   "medium": 1967,
-   "hard": 2890,
-   "mixed": 6000
+   "easy": 1389,
+   "medium": 2694,
+   "hard": 3976,
+   "mixed": 8059
   }
  },
  "seriesFocus": {
@@ -1182,18 +1182,18 @@
   }
  },
  "pictureFlags": {
-  "blurred (review)": 50,
-  "text (review)": 22,
+  "blurred (review)": 51,
+  "text (review)": 30,
   "cut_off_subject (review)": 2,
-  "low_resolution (review)": 6,
-  "black_bars (fixed)": 35,
-  "near_black (review)": 42,
+  "low_resolution (review)": 7,
+  "black_bars (fixed)": 54,
+  "near_black (review)": 43,
   "low_resolution (block)": 4,
   "blurred (block)": 4,
   "name_visible (block)": 1,
-  "curated_exclusion (block)": 13,
-  "empty (review)": 17,
-  "too_bright (review)": 11,
+  "curated_exclusion (block)": 17,
+  "empty (review)": 21,
+  "too_bright (review)": 19,
   "near_black (block)": 3,
   "too_bright (block)": 1,
   "title_visible (block)": 1,
@@ -1231,11 +1231,6 @@
    "to": "aw-42765-e12"
   },
   {
-   "question": "set-connect-jujutsu-kaisen",
-   "from": "aw-42765-e5",
-   "to": "aw-42765-e1"
-  },
-  {
    "question": "set-dna-jujutsu-kaisen",
    "from": "aw-42765-e5",
    "to": "aw-42765-e8"
@@ -1246,14 +1241,14 @@
    "to": "aw-6028-e12"
   },
   {
-   "question": "set-connect-fate-zero",
-   "from": "aw-6028-e5",
-   "to": "aw-6028-e1"
-  },
-  {
    "question": "set-dna-fate-zero",
    "from": "aw-6028-e5",
    "to": "aw-6028-e8"
+  },
+  {
+   "question": "set-connect-spy-x-family",
+   "from": "aw-al140960-e6",
+   "to": "aw-45398-e1"
   },
   {
    "question": "set-show-vinland-saga",
@@ -1269,11 +1264,6 @@
    "question": "set-show-danganronpa-the-animation",
    "from": "aw-7469-e8",
    "to": "aw-7469-e12"
-  },
-  {
-   "question": "set-connect-danganronpa-the-animation",
-   "from": "aw-7469-e8",
-   "to": "aw-7469-e1"
   },
   {
    "question": "set-show-kokoro-connect",
@@ -1302,11 +1292,6 @@
   },
   {
    "question": "set-show-btooom",
-   "from": "aw-7113-e1",
-   "to": "aw-7113-e3"
-  },
-  {
-   "question": "set-connect-btooom",
    "from": "aw-7113-e1",
    "to": "aw-7113-e3"
   },
@@ -1409,6 +1394,11 @@
    "question": "set-connect-valkyria-chronicles",
    "from": "aw-4130-e5",
    "to": "aw-4130-e2"
+  },
+  {
+   "question": "set-connect-oreimo",
+   "from": "aw-al8769-e3",
+   "to": "aw-al8769-e10"
   }
  ],
  "heldBack": [
@@ -1629,6 +1619,38 @@
    ]
   },
   {
+   "id": "aw-al8769-e3",
+   "animeId": "oreimo",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Burned-in subtitle"
+   ]
+  },
+  {
+   "id": "aw-46214-e1",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Too dark on a phone"
+   ]
+  },
+  {
+   "id": "aw-46214-e11",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Almost nothing to see"
+   ]
+  },
+  {
+   "id": "aw-al140960-e6",
+   "animeId": "spy-x-family",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: On-screen text names the character's role"
+   ]
+  },
+  {
    "id": "ac-q-34914",
    "animeId": "haganai-i-don-t-have-many-friends",
    "kind": "question",
@@ -1797,6 +1819,22 @@
    ]
   },
   {
+   "id": "aw-q-13273-e5",
+   "animeId": "made-in-abyss",
+   "kind": "question",
+   "reasons": [
+    "unusable clues: stage_adds_nothing"
+   ]
+  },
+  {
+   "id": "aw-q-7821-e1",
+   "animeId": "nisekoi-false-love",
+   "kind": "question",
+   "reasons": [
+    "unusable clues: stage_adds_nothing"
+   ]
+  },
+  {
    "id": "aw-q-8053-e5",
    "animeId": "the-irregular-at-magic-high-school",
    "kind": "question",
@@ -1882,6 +1920,14 @@
    "kind": "question",
    "reasons": [
     "picture held back: aw-7113-e1"
+   ]
+  },
+  {
+   "id": "aw-q-306-e5",
+   "animeId": "serial-experiments-lain",
+   "kind": "question",
+   "reasons": [
+    "unusable clues: stage_adds_nothing"
    ]
   },
   {
@@ -2034,6 +2080,54 @@
    "kind": "question",
    "reasons": [
     "picture held back: aw-4130-e5"
+   ]
+  },
+  {
+   "id": "aw-q-al8769-e3",
+   "animeId": "oreimo",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al8769-e3"
+   ]
+  },
+  {
+   "id": "aw-q-46214-e1",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-46214-e1"
+   ]
+  },
+  {
+   "id": "aw-q-46214-e11",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-46214-e11"
+   ]
+  },
+  {
+   "id": "aw-q-al140960-e6",
+   "animeId": "spy-x-family",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-al140960-e6"
+   ]
+  },
+  {
+   "id": "set-show-orb-on-the-movements-of-the-earth",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-46214-e1"
+   ]
+  },
+  {
+   "id": "set-connect-orb-on-the-movements-of-the-earth",
+   "animeId": "orb-on-the-movements-of-the-earth",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-46214-e11"
    ]
   }
  ],
@@ -2787,6 +2881,121 @@
    "picture": "aw-6203-e2",
    "problem": "near_black",
    "detail": "Average brightness 36 of 255"
+  },
+  {
+   "picture": "aw-48915-e4",
+   "problem": "text",
+   "detail": "Text covers 14%: \"KNGKING\""
+  },
+  {
+   "picture": "aw-202-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 230 of 255"
+  },
+  {
+   "picture": "aw-al114888-c",
+   "problem": "empty",
+   "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-al141911-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 232 of 255"
+  },
+  {
+   "picture": "aw-al126192-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 222 of 255"
+  },
+  {
+   "picture": "aw-46214-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-46214-e1",
+   "problem": "empty",
+   "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-46214-e11",
+   "problem": "too_bright",
+   "detail": "Average brightness 227 of 255"
+  },
+  {
+   "picture": "aw-7715-c",
+   "problem": "text",
+   "detail": "Text covers 5%: \"第心\""
+  },
+  {
+   "picture": "aw-al151252-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 233 of 255"
+  },
+  {
+   "picture": "aw-al118419-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 230 of 255"
+  },
+  {
+   "picture": "aw-al112802-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 237 of 255"
+  },
+  {
+   "picture": "aw-al126791-e4",
+   "problem": "text",
+   "detail": "Text covers 7%: \"究造高校 青心高校 119 021\""
+  },
+  {
+   "picture": "aw-al11785-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 235 of 255"
+  },
+  {
+   "picture": "aw-al11785-c",
+   "problem": "empty",
+   "detail": "Only 19% of it has visible detail"
+  },
+  {
+   "picture": "aw-al47-e202",
+   "problem": "empty",
+   "detail": "Only 19% of it has visible detail"
+  },
+  {
+   "picture": "aw-al20755-e3",
+   "problem": "text",
+   "detail": "Text covers 7%: \"暗殺 暗毅\""
+  },
+  {
+   "picture": "aw-al163146-e26",
+   "problem": "text",
+   "detail": "Text covers 7%: \"27 15\""
+  },
+  {
+   "picture": "aw-al918-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 18"
+  },
+  {
+   "picture": "aw-al918-e1",
+   "problem": "low_resolution",
+   "detail": "200 by 150"
+  },
+  {
+   "picture": "aw-al11771-e16",
+   "problem": "text",
+   "detail": "Text covers 7%: \"桐皇 GAKUEN CEIRIN\""
+  },
+  {
+   "picture": "aw-al10165-e21",
+   "problem": "text",
+   "detail": "Text covers 10%: \"HOBBY 3倍\""
+  },
+  {
+   "picture": "aw-al20727-e1",
+   "problem": "text",
+   "detail": "Text covers 6%: \"IBRARY HEN A.SCHWAI BUILDING\""
   },
   {
    "picture": "ac-69147",

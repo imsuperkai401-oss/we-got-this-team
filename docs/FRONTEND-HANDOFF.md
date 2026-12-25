@@ -101,3 +101,7 @@ No web file changed, and nothing below is required for the app to keep working.
 4. **Openings vary more.** Any crop window and any set of tiles can now appear, up to 10 tiles at the start. The effects are the same as before.
 5. **Smaller pictures on boards.** Nine full-size pictures are heavy. `/assets/<hash>/480.webp` is enough for tiles, with the full one for holding. `GET /api/v1/upcoming` already gives the small address for boards, so load `url` as it is. Keep reporting the contract `hash`. Not every picture has a 480 version; the server then sends the full one.
 6. **Curation.** Send focal points, difficulty and exclusions as a file in `content/curation/`. See `docs/CURATION.md`. Your 17 late-clue pictures were moved there from `challenge.ts`, unchanged in effect.
+
+## Match length
+
+`Setup.length` in `apps/web/src/modes.ts` is 8, 12, 16 or 20 (saved with the other settings, 8 by default). `rulesFor` turns it into `Rules.count`, which already existed, so the contract is unchanged. Modes with `length: true` offer it: Visual Rush, Mixed Arcade, Guess the Show, Anime DNA, Connecting Images, Memory Flash, Revenge and Adaptive. The others have a fixed length and ignore it. Quick Match only pairs equal lengths. `POST /api/v1/availability` says when a length cannot be filled, and the home and setup screens show its message.

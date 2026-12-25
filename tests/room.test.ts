@@ -37,7 +37,7 @@ test('question is hidden until preparing and answers until reveal', () => {
   }
 })
 test('private retries, independent scoring, fixed public totals, shared reveal', () => {
-  const w = new World(['a', 'b']); w.start(); w.open()
+  const all = fixtures().current, w = new World(['a', 'b'], {}, { bundle: { ...all, questions: all.questions.filter(q => !q.options) } }); w.start(); w.open() // a choice cannot be retried
   const q = w.state.question!, before = w.state.revision
   for (let i = 0; i < 5; i++) assert.equal(w.answer('a', 'wrong'), 'retry')
   assert.equal(w.state.revision, before, 'a wrong guess is invisible to the rival')

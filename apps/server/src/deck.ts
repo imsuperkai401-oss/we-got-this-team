@@ -101,9 +101,11 @@ export const footprint = (bundle: Bundle, q: LiveQuestion): string[] => [...new 
   return ['f:' + a.frameId, 'y:' + (a.family ?? a.frameId)]
 }))]
 
-/** Mixed Arcade and other ramps: rising difficulty across the deck. */
-const ramp = (n: number): Tier[] => Array.from({ length: n }, (_, i) => i < n * 3 / 8 ? 'easy' : i < n * 6 / 8 ? 'medium' : 'hard')
-export const towerTiers: Tier[] = ['easy', 'easy', 'easy', 'medium', 'medium', 'medium', 'medium', 'hard', 'hard', 'hard']
+/** Mixed matches of any length: easy, then medium, and only the last quarter hard, because rarely known shows are always Hard. */
+export const ramp = (n: number): Tier[] => Array.from({ length: n }, (_, i) => i < n * 3 / 8 ? 'easy' : i < n * 6 / 8 ? 'medium' : 'hard')
+export const towerTiers: Tier[] = ['easy', 'easy', 'easy', 'medium', 'medium', 'medium', 'medium', 'medium', 'hard']
+
+const rank: Record<Tier, number> = { easy: 0, medium: 1, hard: 2 }
 
 export const planDeck = (input: PlanInput): Deck => {
   const { bundle, rules, seed } = input
@@ -151,7 +153,7 @@ export const planDeck = (input: PlanInput): Deck => {
       const marks = prints.get(q.id)!
       if (marks.some(m => used.has(m))) continue // never repeat a source frame, hidden stages included
       const cost = (franchises.get(q.franchise) ?? 0) * 40 + (formats.get(q.category) ?? 0) * 12 + ((formats.get(q.category) ?? 0) >= 2 ? 30 : 0) +
-        (marks.some(m => recent.has(m)) ? 100 : 0) + (tier && q.tier !== tier ? 60 : 0) +
+        (marks.some(m => recent.has(m)) ? 100 : 0) + (tier ? Math.abs(rank[q.tier] - rank[tier]) * 150 : 0) +
         (subjects.has(`${q.target}:${q.subjectId}:${q.category}`) ? 25 : 0) + order.get(q.id)! * 10
       if (cost < low) { low = cost; best = q }
     }
@@ -179,6 +181,12 @@ export const planDeck = (input: PlanInput): Deck => {
     cards.push(take(q))
   }
   if (input.required?.length) shuffle(cards, random)
+  // Within each step the easier question comes first, so the climb is gradual.
+  else if (tiers.length) for (let i = 0; i < cards.length;) {
+    let j = i + 1
+    while (j < cards.length && tiers[j] === tiers[i]) j++
+    cards.splice(i, j - i, ...cards.slice(i, j).sort((a, b) => a.question.difficulty.score - b.question.difficulty.score)); i = j
+  }
   const reserves: Card[] = []
   // Two spares of every difficulty in the deck, so a replacement is worth the same as the picture it replaces.
   const spare = [...new Set(cards.map(c => c.question.tier))]

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "author": "Claude",
+  "note": "Found while checking the pictures added with the AniList and Crunchyroll sources.",
+  "assets": {
+    "aw-al8769-e3": {"exclude": "Burned-in subtitle"},
+    "aw-al140960-e6": {"exclude": "On-screen text names the character's role"},
+    "aw-46214-e1": {"exclude": "Too dark on a phone"},
+    "aw-46214-e11": {"exclude": "Almost nothing to see"}
+  }
+}

@@ -77,3 +77,19 @@ ChatGPT looked at 110 flagged pictures: 106 approved, 2 more excluded, 54 focus 
 The 29 Hard DNA sets of that review were checked on this larger catalogue. All are dealt with the right clue order and key art last. 23 are Hard. Six of the 18 that were already Hard have moved: Solo Leveling and Cyberpunk: Edgerunners to Easy and Golden Kamuy to Medium, because their fame was corrected, and Humanity Has Declined, The Eccentric Family and Yowamushi Pedal to Medium at 57, one point under Hard, because fame is ranked against 160 more shows.
 
 BTOOOM! uses `aw-7113-e3` and `aw-7113-e9` as spare scenes. `aw-7113-e1` stays excluded.
+
+## After adding new shows and match lengths
+
+220 more shows and 1,582 more pictures, now also from AniList and Crunchyroll, 864 shows in all. Every picture was looked at on contact sheets; titles, subtitles, swimwear and sexual poses were left out, and files that were tiny or blurred were replaced or dropped. Niche shows got no characters.
+
+Show popularity now comes from AniList. Rarely known shows are always Hard, side characters are never Easy, and Easy needs a widely known show, so the counts below moved even where nothing was added.
+
+| Questions | Easy / Medium / Hard |
+|---|---|
+| Characters | 457 / 953 / 1223 |
+| Scenes | 527 / 1182 / 1677 |
+| Guess the Show | 146 / 201 / 389 |
+| Anime DNA | 120 / 150 / 298 |
+| Connecting Images | 139 / 208 / 389 |
+
+The audit finds 0 boards without exactly one answer, and 1 weak opening in 1,008 clue sets (`aw-47083-e3`, heavily pixelated; it clears up at the second clue).

@@ -4,10 +4,17 @@
 
 `difficulty.score` runs from 0 to 100: under 38 is Easy, 58 and over is Hard. It mixes two separate halves.
 
-- **Knowledge:** how few people know the answer. Shows use Kitsu library entries, characters use Kitsu favourites (`content/catalogue/prominence.tsv`, 644 shows and 2,639 characters). These are public popularity counts, not gameplay. Kitsu's audience is older, so recent hits and TV classics looked obscure (Frieren, Dandadan, Yu-Gi-Oh!). `content/curation/30-lesser-known-shows.json` corrects 56 shows by judgement.
+- **Knowledge:** how few people know the answer. Shows use the number of people who have them on their AniList list, taken from the best-known season (`content/catalogue/anilist.tsv`). Characters use Kitsu favourites (`content/catalogue/prominence.tsv`). These are public popularity counts, not gameplay. AniList undercounts what people watched on TV as children, so `content/curation/30-lesser-known-shows.json` raises shows like Sailor Moon and Yu-Gi-Oh! by judgement.
 - **Picture:** how little the picture helps. Measured from the picture itself: size of the largest face, how much detail is visible, how unlike other shows it looks, key art or not, first episode or not.
 
 Portraits lean on knowledge (82%), scenes split evenly, sets sit between. **These weights are judgement, not measurement**, until enough people have played.
+
+Two limits apply whatever the picture shows (`floorOf` in `difficulty.ts`):
+
+- **Shows:** Easy needs about 250,000 people on AniList. Below about 125,000 a show is rarely known, and every question about it is Hard.
+- **Characters:** only leads, and side characters with 300 or more favourites, can be Easy. Everyone else counts as clearly less known than their show.
+
+**Mixed matches** climb: three eighths Easy, three eighths Medium, and only the last quarter Hard. So rarely known shows can only come at the end: the last 2 of 8, 3 of 12, 4 of 16 or 5 of 20. Within each step the easier question comes first. Adaptive follows the same rule, and Tower keeps Hard for its last two floors. If filters leave too few pictures, the nearest difficulty fills in.
 
 **Series Focus** already names the show, so its characters are ranked against each other: best-known third Easy, middle third Medium, least-known third Hard. A small cast gives a short match, and the server says so beforehand.
 

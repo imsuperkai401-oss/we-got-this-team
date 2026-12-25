@@ -11,7 +11,7 @@ import { ArrowRight, BookOpen, Bot, ChartNoAxesColumn, Check, ChevronRight, Imag
 import type { Room } from '../../../packages/contracts/index.ts'
 import { Duel } from './Duel.tsx'
 import { boot, clearError, client, createRoom, invite, joinRoom, leave, loadCollection, playBot, quickMatch, rematch, save, setReady, useLive } from './live.ts'
-import { difficulties, focusReady, modeInfo, modeName, modes, pictures } from './modes.ts'
+import { difficulties, focusReady, lengths, modeInfo, modeName, modes, pictures } from './modes.ts'
 import type { PlayMode } from './modes.ts'
 import { ping } from './sound.ts'
 
@@ -46,7 +46,7 @@ function App() {
   const rules = rulesFor(user)
   const key = JSON.stringify(rules)
   const [preview, setPreview] = useState<{key:string; data:AvailabilityReply}>()
-  const setup = !active && (page === 'Play Versus' || page === 'Play a Bot')
+  const setup = !active && (page === 'Play' || page === 'Play Versus' || page === 'Play a Bot')
   useEffect(() => {
     if (!setup || (rules.mode === 'focus' && !selected)) return
     let stale = false
@@ -73,6 +73,10 @@ function App() {
     <small className="ice setup-caption">Character difficulty</small>
     {difficulty}
     </>}
+    {modeInfo(user.mode).length && <>
+    <small className="ice setup-caption" id="length">Number of questions</small>
+    <div className="segments" role="group" aria-labelledby="length">{lengths.map(n => <button key={n} style={{minHeight:44}} aria-label={`${n} questions`} aria-pressed={user.length === n} onClick={() => save({ length: n })}>{n}</button>)}</div>
+    </>}
     {message && <div role="status" className={blocked ? 'gold' : 'note'} style={{fontSize:14,lineHeight:1.4,marginBottom:10}}>{message}</div>}
     {info?.alternative && !modeInfo(user.mode).fixed && <button className="glass" onClick={()=>save({difficulty:info.alternative!.difficulty})}>Choose {info.alternative.difficulty} · {info.alternative.eligible} pictures</button>}</>
   return <div className={(active ? 'playing ' : '') + (compact && on ? 'compact' : '')} >
@@ -85,7 +89,8 @@ function App() {
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
         <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><img className="bot-mini" src="/bot.webp" alt="" />Play a Bot</button>
         <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
-        <button className="glass daily" disabled={busy || empty} onClick={() => { if (blocked) {go('Play Versus'); return} ping(); void quickMatch() }}><span><small>Quick match</small>{blocked ? 'Review settings' : 'Find a rival'}</span><ArrowRight /></button>
+        <button className="glass daily" disabled={busy || empty} onClick={() => { if (blocked) {go('Play Versus'); return} ping(); void quickMatch() }}><span><small>Quick match{modeInfo(user.mode).length ? ` · ${user.length} questions` : ''}</small>{blocked ? 'Review settings' : 'Find a rival'}</span><ArrowRight /></button>
+        {info && !info.enough && !blocked && <div role="status" className="note">{info.message}</div>}
         <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Private game · ${content.draftPictures.toLocaleString()} pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
       : <section className="panel"><div className="row"><h2>{page}</h2>{page === 'Game modes' ? <button aria-label="Back" className="circle" onClick={() => go(back)}><X size={18} /></button> : close}</div>
         {page === 'Play Versus' && <><p>Create a room or enter a friend's code. You both see the same clues. Press Enter to submit the highlighted match and retry until time runs out.</p>{chooser}

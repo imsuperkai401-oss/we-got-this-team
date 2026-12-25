@@ -7,7 +7,7 @@ import type { PackSource } from '../../apps/server/src/content-schema.ts'
 
 const dir = process.argv[2]
 if (!dir || !existsSync(join(dir, 'pack.json'))) { console.error('Usage: npm run content:fetch -- <pack directory>'); process.exit(2) }
-const hosts = new Set(['media.kitsu.app']), out = resolve(dir, 'originals')
+const hosts = new Set(['media.kitsu.app', 's4.anilist.co', 'img1.ak.crunchyroll.com']), out = resolve(dir, 'originals')
 mkdirSync(out, { recursive: true })
 const pack = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8')) as PackSource
 const todo = pack.assets.filter(a => {
@@ -19,7 +19,7 @@ if (todo.length) {
   const list = join(out, '.download')
   writeFileSync(list, todo.map(a => `url = "${a.source}"\noutput = "${resolve(out, a.file)}"`).join('\n'))
   // Six at a time, to be a considerate client. curl also honours any proxy settings.
-  try { execFileSync('curl', ['-sfLg', '--proto', '=https', '--retry', '2', '--parallel', '--parallel-max', '6', '--max-filesize', '12000000', '-K', list], { stdio: 'inherit' }) } catch { /* reported below */ }
+  try { execFileSync('curl', ['-sfLg', '--proto', '=https', '--retry', '4', '--parallel', '--parallel-max', '6', '--max-filesize', '12000000', '-K', list], { stdio: 'inherit' }) } catch { /* reported below */ }
 }
 const missing = pack.assets.filter(a => !existsSync(resolve(out, a.file)))
 console.log(`${pack.assets.length - missing.length} of ${pack.assets.length} pictures ready${missing.length ? `; missing: ${missing.slice(0, 10).map(a => a.id).join(', ')}` : ''}`)

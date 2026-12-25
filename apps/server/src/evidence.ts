@@ -45,11 +45,17 @@ export const readCuration = (raw: unknown, where: string, into = emptyCuration()
 
 export const loadEvidence = (root: string): Evidence => {
   const e: Evidence = { shows: new Map(), characters: new Map(), vision: new Map(), curation: emptyCuration(), issues: [] }
-  const popularity = join(root, 'catalogue/prominence.tsv'), vision = join(root, 'quality/vision.json'), dir = join(root, 'curation')
+  const popularity = join(root, 'catalogue/prominence.tsv'), current = join(root, 'catalogue/anilist.tsv'), vision = join(root, 'quality/vision.json'), dir = join(root, 'curation')
   if (existsSync(popularity)) for (const l of readFileSync(popularity, 'utf8').split('\n')) {
     if (!l || l.startsWith('#')) continue
     const [kind, id, people, year] = l.split('\t')
     if (kind === 'anime') e.shows.set(id!, { people: Number(people), year: Number(year) || 0 }); else e.characters.set(id!, Number(people))
+  }
+  // The AniList counts are newer and kinder to recent shows, so they replace the older ones.
+  if (existsSync(current)) for (const l of readFileSync(current, 'utf8').split('\n')) {
+    if (!l || l.startsWith('#')) continue
+    const [id, , people, year] = l.split('\t')
+    e.shows.set(id!, { people: Number(people), year: Number(year) || e.shows.get(id!)?.year || 0 })
   }
   if (existsSync(vision)) e.vision = new Map(Object.entries(JSON.parse(readFileSync(vision, 'utf8')) as Record<string, Vision>))
   // Files apply in name order, so a later one can refine an earlier one.

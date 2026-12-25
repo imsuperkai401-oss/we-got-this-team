@@ -11,14 +11,22 @@ export type Difficulty = {
   /** Correction learned from real matches, already inside `score`. */
   shift: number
   source: 'estimate' | 'measured' | 'curated' | 'pack'
+  /** Never scored easier than this: rarely known shows stay Hard and side characters are never Easy. */
+  floor?: number
 }
 export const borders = { medium: 38, hard: 58 } as const
 export const tierOf = (score: number): Tier => score < borders.medium ? 'easy' : score < borders.hard ? 'medium' : 'hard'
 export const midpoint: Record<Tier, number> = { easy: 24, medium: 48, hard: 74 }
 const unit = (v: number) => Math.min(1, Math.max(0, v))
 
-/** From library entries on a public anime site: 600,000 is as famous as it gets, 10,000 is obscure. */
-export const showKnowledge = (people: number) => 100 * unit(1 - (Math.log10(Math.max(1, people)) - 4) / 1.8) ** 1.35
+/** From how many people keep a show on their AniList list: a million is as famous as it gets, 20,000 is obscure. */
+export const showKnowledge = (people: number) => 100 * unit(1 - (Math.log10(Math.max(1, people)) - 4.3) / 1.7) ** 1.2
+/** Easy is for shows most casual fans know (about 250,000 people or more). Below about 125,000 a show is rarely known, and always Hard. */
+export const knownBy = { easy: showKnowledge(250_000), medium: showKnowledge(125_000) }
+/** From this many favourites a character is famous without being a lead. */
+export const famousCharacter = 300
+/** The lowest score a question may have, whatever its picture shows. `star`: a leading or famous character, or no character at all. */
+export const floorOf = (title: number, star: boolean) => title > knownBy.medium ? borders.hard : title > knownBy.easy || !star ? borders.medium : 0
 /** From how many people named the character a favourite. */
 export const characterKnowledge = (favourites: number) => 100 * unit(1 - Math.log10(1 + favourites) / Math.log10(1201)) ** 1.35
 

@@ -83,7 +83,7 @@ test('quick match pairs compatible players and starts when both are ready', asyn
   const [a, b, c] = await Promise.all(['Ada', 'Bo', 'Cy'].map(n => new Bot(app.url, n).enter())) as [Bot, Bot, Bot]
   const rules = { ...duel, count: 3 }
   assert.equal((await a.client.post<QueueStatus>('/api/v1/queue', { rules })).status, 'waiting')
-  assert.equal((await c.client.post<QueueStatus>('/api/v1/queue', { rules: { ...rules, count: 5 } })).status, 'waiting', 'different rules do not pair')
+  assert.equal((await c.client.post<QueueStatus>('/api/v1/queue', { rules: { ...rules, count: 12 } })).status, 'waiting', 'a different match length does not pair')
   const mb = await b.client.post<QueueStatus>('/api/v1/queue', { rules }), ma = await a.client.get<QueueStatus>('/api/v1/queue')
   assert.ok(ma.status === 'matched' && mb.status === 'matched' && ma.code === mb.code)
   if (ma.status !== 'matched') return

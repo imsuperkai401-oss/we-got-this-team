@@ -28,9 +28,9 @@ const view = (s: Sight, faces: View['faces'] = []): View => ({ sight: s, faces, 
 const single = (kind: Presentation['kind']): Presentation => ({ id: kind, version: 1, kind, notes: [''], stages: [{ atMs: 0, assetIds: ['x'], effect: 'still' }] })
 
 test('show and picture difficulty are separate halves', () => {
-  assert.ok(showKnowledge(600_000) < 5 && showKnowledge(10_000) > 95); assert.ok(characterKnowledge(2000) < 5 && characterKnowledge(0) === 100)
+  assert.ok(showKnowledge(1_000_000) < 5 && showKnowledge(20_000) > 95); assert.ok(characterKnowledge(2000) < 5 && characterKnowledge(0) === 100)
   const clear = { face: 0.1, richness: 0.6, unique: 1, keyArt: false, early: true }, plain = { face: 0, richness: 0.3, unique: 0, keyArt: false, early: false }
-  assert.equal(tierOf(blend('scenes', showKnowledge(600_000), pictureDifficulty(plain, 'scenes'))), 'medium', 'a famous show can have a harder picture')
+  assert.equal(tierOf(blend('scenes', showKnowledge(1_000_000), pictureDifficulty(plain, 'scenes'))), 'medium', 'a famous show can have a harder picture')
   assert.ok(blend('scenes', 70, pictureDifficulty(clear, 'scenes')) < blend('scenes', 70, pictureDifficulty(plain, 'scenes')) - 20, 'an obscure show can have an accessible one')
 })
 test('what a stage shows is worked out from the crop, tiles or effect on screen', () => {

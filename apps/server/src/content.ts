@@ -10,7 +10,7 @@ import type { View } from './clues.ts'
 import { categories, presentationAssets, questionAssets, validatePacks } from './content-schema.ts'
 import type { Anime, BuiltAsset, Issue, Named, Pack, QuestionSource } from './content-schema.ts'
 import { eligible } from './deck.ts'
-import { blend, characterKnowledge, midpoint, pictureDifficulty, showKnowledge, tierOf } from './difficulty.ts'
+import { blend, characterKnowledge, famousCharacter, floorOf, midpoint, pictureDifficulty, showKnowledge, tierOf } from './difficulty.ts'
 import type { Difficulty } from './difficulty.ts'
 import { loadEvidence } from './evidence.ts'
 import type { Evidence } from './evidence.ts'
@@ -205,11 +205,13 @@ const uniqueOf = (id: string, assets: Map<string, BuiltAsset>, styles: Map<strin
 const grade = (q: LiveQuestion, evidence: Evidence, assets: Map<string, BuiltAsset>, views: Map<string, View>, styles: Map<string, Style>) => {
   const { curation } = evidence, authored = midpoint[q.tier], show = evidence.shows.get(q.animeId), familiar = curation.anime[q.animeId]?.familiarity
   const title = familiar !== undefined ? 100 - familiar : show ? showKnowledge(show.people) : authored
-  let knowledge = title
+  let knowledge = title, star = true
   if (q.target === 'character') {
     const count = evidence.characters.get(q.subjectId), prominent = curation.characters[q.subjectId]?.prominence
     const person = prominent !== undefined ? 100 - prominent : count !== undefined ? characterKnowledge(count) : authored
-    knowledge = 0.7 * person + 0.3 * title
+    // Knowing a show is not knowing everyone in it: only its leads and famous faces can be as easy as the show itself.
+    star = /leading character/.test(q.rationale) || (count ?? 0) >= famousCharacter || (prominent ?? 0) >= 70
+    knowledge = Math.max(0.7 * person + 0.3 * title, star ? title : title + 12)
   }
   const pictures = questionAssets(q).map(id => {
     const note = curation.assets[id], view = views.get(id)!, part = parts(id)
@@ -222,10 +224,11 @@ const grade = (q: LiveQuestion, evidence: Evidence, assets: Map<string, BuiltAss
   // Several pictures: the easiest one matters most, because one recognised scene is enough.
   const picture = pictures.length === 1 ? pictures[0]! : Math.min(...pictures) * 0.6 + pictures.reduce((a, b) => a + b, 0) / pictures.length * 0.4
   const note = curation.questions[q.id]
-  let score = blend(q.category, knowledge, picture), source: Difficulty['source'] = 'estimate'
+  const floor = show || familiar !== undefined ? floorOf(title, star) : 0
+  let score = Math.min(100, Math.max(floor, blend(q.category, knowledge, picture))), source: Difficulty['source'] = 'estimate'
   if (note?.difficulty !== undefined) { score = note.difficulty; source = 'curated' }
   else if (note?.tier && tierOf(score) !== note.tier) { score = midpoint[note.tier]; source = 'curated' }
-  q.difficulty = { score: Math.round(score), knowledge: Math.round(knowledge), picture: Math.round(picture), shift: 0, source }
+  q.difficulty = { score: Math.round(score), knowledge: Math.round(knowledge), picture: Math.round(picture), shift: 0, source, ...(floor ? { floor } : {}) }
   q.tier = note?.tier ?? tierOf(q.difficulty.score)
   // Only a genuinely hard board can be the Final Boss.
   delete q.boss; if (q.category === 'connect' && q.tier === 'hard') q.boss = true
@@ -246,7 +249,7 @@ export const recalibrate = (bundle: Bundle, shifts: ReadonlyMap<string, number>)
   const questions = base.questions.map((q): LiveQuestion => {
     const shift = Math.round(shifts.get(q.id) ?? 0)
     if (!shift || q.fixture || q.difficulty.source === 'curated') return { ...q }
-    const score = Math.min(100, Math.max(0, q.difficulty.score + shift)), tier = tierOf(score), next: LiveQuestion = { ...q, tier, difficulty: { ...q.difficulty, score, shift, source: 'measured' } }
+    const score = Math.min(100, Math.max(q.difficulty.floor ?? 0, q.difficulty.score + shift)), tier = tierOf(score), next: LiveQuestion = { ...q, tier, difficulty: { ...q.difficulty, score, shift, source: 'measured' } }
     if (q.category === 'connect') { delete next.boss; if (tier === 'hard') next.boss = true }
     return next
   })
