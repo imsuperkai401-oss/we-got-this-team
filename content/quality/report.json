@@ -1,6 +1,6 @@
 {
  "pictures": 4326,
- "questions": 5189,
+ "questions": 5176,
  "shows": 485,
  "clues": {
   "cards": 1008,
@@ -11,7 +11,7 @@
   "any problem": 0
  },
  "connectingImages": {
-  "boards": 1219,
+  "boards": 1224,
   "notOneAnswer": 0,
   "foundByShape": 0,
   "foundByStyle": 0,
@@ -20,49 +20,49 @@
  "decksTooShort": {},
  "questionsByDifficulty": {
   "all": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980
   },
   "cast": {
-   "easy": 736,
-   "medium": 757,
+   "easy": 735,
+   "medium": 758,
    "hard": 1140
   },
   "genre: sci-fi": {
-   "easy": 116,
-   "medium": 261,
-   "hard": 351
+   "easy": 114,
+   "medium": 259,
+   "hard": 350
   },
   "genre: classics": {
-   "easy": 51,
-   "medium": 107,
+   "easy": 53,
+   "medium": 105,
    "hard": 143
   },
   "genre: action": {
    "easy": 564,
-   "medium": 822,
-   "hard": 813
+   "medium": 818,
+   "hard": 807
   },
   "genre: romance": {
-   "easy": 228,
-   "medium": 580,
-   "hard": 684
+   "easy": 234,
+   "medium": 574,
+   "hard": 682
   },
   "genre: slice of life": {
-   "easy": 235,
-   "medium": 661,
-   "hard": 783
+   "easy": 234,
+   "medium": 664,
+   "hard": 779
   },
   "genre: comedy": {
-   "easy": 356,
-   "medium": 843,
-   "hard": 870
+   "easy": 358,
+   "medium": 835,
+   "hard": 872
   },
   "genre: fantasy": {
-   "easy": 419,
-   "medium": 759,
-   "hard": 769
+   "easy": 421,
+   "medium": 757,
+   "hard": 764
   },
   "genre: films": {
    "easy": 19,
@@ -70,114 +70,114 @@
    "hard": 120
   },
   "genre: sports": {
-   "easy": 41,
-   "medium": 60,
-   "hard": 73
+   "easy": 42,
+   "medium": 58,
+   "hard": 74
   },
   "genre: mystery": {
-   "easy": 185,
-   "medium": 364,
-   "hard": 410
+   "easy": 187,
+   "medium": 357,
+   "hard": 409
   },
   "scenes": {
-   "easy": 84,
-   "medium": 602,
-   "hard": 627
+   "easy": 92,
+   "medium": 586,
+   "hard": 624
   },
   "connect": {
    "easy": 51,
-   "medium": 161,
-   "hard": 128
+   "medium": 162,
+   "hard": 126
   },
   "dna": {
-   "easy": 76,
-   "medium": 130,
-   "hard": 17
+   "easy": 71,
+   "medium": 134,
+   "hard": 18
   },
   "show": {
-   "easy": 73,
-   "medium": 194,
-   "hard": 73
+   "easy": 77,
+   "medium": 190,
+   "hard": 72
   }
  },
  "questionsByMode": {
   "rush": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "show": {
-   "easy": 73,
-   "medium": 194,
-   "hard": 73,
-   "mixed": 340
+   "easy": 77,
+   "medium": 190,
+   "hard": 72,
+   "mixed": 339
   },
   "mixed": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "dna": {
-   "easy": 76,
-   "medium": 130,
-   "hard": 17,
+   "easy": 71,
+   "medium": 134,
+   "hard": 18,
    "mixed": 223
   },
   "connect": {
    "easy": 51,
-   "medium": 161,
-   "hard": 128,
-   "mixed": 340
+   "medium": 162,
+   "hard": 126,
+   "mixed": 339
   },
   "memory": {
-   "easy": 820,
-   "medium": 1359,
-   "hard": 1767,
-   "mixed": 3946
+   "easy": 827,
+   "medium": 1344,
+   "hard": 1764,
+   "mixed": 3935
   },
   "survival": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "speedrun": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "tower": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "revenge": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "mastery": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "daily": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   },
   "adaptive": {
-   "easy": 1020,
-   "medium": 1844,
-   "hard": 1985,
-   "mixed": 4849
+   "easy": 1026,
+   "medium": 1830,
+   "hard": 1980,
+   "mixed": 4836
   }
  },
  "seriesFocus": {
@@ -1191,6 +1191,7 @@
   "low_resolution (block)": 4,
   "blurred (block)": 4,
   "name_visible (block)": 1,
+  "curated_exclusion (block)": 11,
   "near_black (block)": 10,
   "empty (review)": 16,
   "too_bright (review)": 9,
@@ -1199,6 +1200,46 @@
   "duplicate (review)": 2
  },
  "replacedInsideSets": [
+  {
+   "question": "set-show-the-seven-deadly-sins",
+   "from": "aw-8699-e5",
+   "to": "aw-8699-e12"
+  },
+  {
+   "question": "set-connect-the-seven-deadly-sins",
+   "from": "aw-8699-e5",
+   "to": "aw-8699-e1"
+  },
+  {
+   "question": "set-dna-the-seven-deadly-sins",
+   "from": "aw-8699-e5",
+   "to": "aw-8699-e8"
+  },
+  {
+   "question": "set-show-steins-gate",
+   "from": "aw-5646-e1",
+   "to": "aw-5646-e12"
+  },
+  {
+   "question": "set-dna-steins-gate",
+   "from": "aw-5646-e1",
+   "to": "aw-5646-e8"
+  },
+  {
+   "question": "set-show-jujutsu-kaisen",
+   "from": "aw-42765-e5",
+   "to": "aw-42765-e12"
+  },
+  {
+   "question": "set-connect-jujutsu-kaisen",
+   "from": "aw-42765-e5",
+   "to": "aw-42765-e1"
+  },
+  {
+   "question": "set-dna-jujutsu-kaisen",
+   "from": "aw-42765-e5",
+   "to": "aw-42765-e8"
+  },
   {
    "question": "set-dna-noragami",
    "from": "aw-7881-e8",
@@ -1223,6 +1264,56 @@
    "question": "set-connect-soul-eater",
    "from": "aw-3128-e12",
    "to": "aw-3128-e1"
+  },
+  {
+   "question": "set-show-vinland-saga",
+   "from": "aw-41084-e1",
+   "to": "aw-41084-e12"
+  },
+  {
+   "question": "set-dna-vinland-saga",
+   "from": "aw-41084-e1",
+   "to": "aw-41084-e8"
+  },
+  {
+   "question": "set-show-danganronpa-the-animation",
+   "from": "aw-7469-e8",
+   "to": "aw-7469-e12"
+  },
+  {
+   "question": "set-connect-danganronpa-the-animation",
+   "from": "aw-7469-e8",
+   "to": "aw-7469-e1"
+  },
+  {
+   "question": "set-show-kokoro-connect",
+   "from": "aw-6626-e5",
+   "to": "aw-6626-e12"
+  },
+  {
+   "question": "set-connect-kokoro-connect",
+   "from": "aw-6626-e5",
+   "to": "aw-6626-e1"
+  },
+  {
+   "question": "set-dna-kokoro-connect",
+   "from": "aw-6626-e5",
+   "to": "aw-6626-e8"
+  },
+  {
+   "question": "set-show-fate-stay-night-2006",
+   "from": "aw-323-e8",
+   "to": "aw-323-e12"
+  },
+  {
+   "question": "set-connect-fate-stay-night-2006",
+   "from": "aw-323-e8",
+   "to": "aw-323-e1"
+  },
+  {
+   "question": "set-dna-btooom",
+   "from": "aw-7113-e1",
+   "to": "aw-7113-e12"
   },
   {
    "question": "set-connect-grimgar-ashes-and-illusions",
@@ -1278,6 +1369,36 @@
    "question": "set-dna-c-control",
    "from": "aw-6061-e4",
    "to": "aw-6061-e8"
+  },
+  {
+   "question": "set-show-fate-apocrypha",
+   "from": "aw-13066-e8",
+   "to": "aw-13066-e12"
+  },
+  {
+   "question": "set-connect-fate-apocrypha",
+   "from": "aw-13066-e8",
+   "to": "aw-13066-e1"
+  },
+  {
+   "question": "set-show-asobi-asobase-workshop-of-fun",
+   "from": "aw-41149-e1",
+   "to": "aw-41149-e11"
+  },
+  {
+   "question": "set-dna-asobi-asobase-workshop-of-fun",
+   "from": "aw-41149-e1",
+   "to": "aw-41149-e8"
+  },
+  {
+   "question": "set-show-chaos-head",
+   "from": "aw-3871-e1",
+   "to": "aw-3871-e12"
+  },
+  {
+   "question": "set-dna-chaos-head",
+   "from": "aw-3871-e1",
+   "to": "aw-3871-e8"
   },
   {
    "question": "set-show-ef-a-tale-of-memories",
@@ -1360,6 +1481,30 @@
    ]
   },
   {
+   "id": "aw-8699-e5",
+   "animeId": "the-seven-deadly-sins",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: A blood pool dominates the action and adds an unnecessary spoiler."
+   ]
+  },
+  {
+   "id": "aw-5646-e1",
+   "animeId": "steins-gate",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Dark foreground and a major story event make this unsuitable."
+   ]
+  },
+  {
+   "id": "aw-42765-e5",
+   "animeId": "jujutsu-kaisen",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Very dark portrait with scattered blood and insufficient context."
+   ]
+  },
+  {
    "id": "aw-7881-e8",
    "animeId": "noragami",
    "kind": "picture",
@@ -1381,6 +1526,46 @@
    "kind": "picture",
    "reasons": [
     "near_black: Average brightness 19 of 255; 19% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-41084-e1",
+   "animeId": "vinland-saga",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: A blond child against blank white gives very little unique evidence."
+   ]
+  },
+  {
+   "id": "aw-7469-e8",
+   "animeId": "danganronpa-the-animation",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: The blue muscular silhouette resembles another franchise and needs source confirmation."
+   ]
+  },
+  {
+   "id": "aw-6626-e5",
+   "animeId": "kokoro-connect",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Sunset side portrait lacks a distinct feature tying it to this title."
+   ]
+  },
+  {
+   "id": "aw-323-e8",
+   "animeId": "fate-stay-night-2006",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: The profile is both dim and hard to distinguish from related adaptations."
+   ]
+  },
+  {
+   "id": "aw-7113-e1",
+   "animeId": "btooom",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Outside the moon the image is too dark to decode reliably."
    ]
   },
   {
@@ -1437,6 +1622,30 @@
    "kind": "picture",
    "reasons": [
     "blurred: Edge strength 11"
+   ]
+  },
+  {
+   "id": "aw-13066-e8",
+   "animeId": "fate-apocrypha",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: The pale outline alone gives too little evidence against the dark profile."
+   ]
+  },
+  {
+   "id": "aw-41149-e1",
+   "animeId": "asobi-asobase-workshop-of-fun",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: Classroom whites obscure the second face and make corner crops generic."
+   ]
+  },
+  {
+   "id": "aw-3871-e1",
+   "animeId": "chaos-head",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: A dark, graphic story event risks spoilers."
    ]
   },
   {
@@ -1592,6 +1801,30 @@
    ]
   },
   {
+   "id": "aw-q-8699-e5",
+   "animeId": "the-seven-deadly-sins",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-8699-e5"
+   ]
+  },
+  {
+   "id": "aw-q-5646-e1",
+   "animeId": "steins-gate",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-5646-e1"
+   ]
+  },
+  {
+   "id": "aw-q-42765-e5",
+   "animeId": "jujutsu-kaisen",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-42765-e5"
+   ]
+  },
+  {
    "id": "aw-q-7881-e8",
    "animeId": "noragami",
    "kind": "question",
@@ -1669,6 +1902,46 @@
    "kind": "question",
    "reasons": [
     "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-41084-e1",
+   "animeId": "vinland-saga",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-41084-e1"
+   ]
+  },
+  {
+   "id": "aw-q-7469-e8",
+   "animeId": "danganronpa-the-animation",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-7469-e8"
+   ]
+  },
+  {
+   "id": "aw-q-6626-e5",
+   "animeId": "kokoro-connect",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-6626-e5"
+   ]
+  },
+  {
+   "id": "aw-q-323-e8",
+   "animeId": "fate-stay-night-2006",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-323-e8"
+   ]
+  },
+  {
+   "id": "aw-q-7113-e1",
+   "animeId": "btooom",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-7113-e1"
    ]
   },
   {
@@ -1760,6 +2033,30 @@
    ]
   },
   {
+   "id": "aw-q-13066-e8",
+   "animeId": "fate-apocrypha",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-13066-e8"
+   ]
+  },
+  {
+   "id": "aw-q-41149-e1",
+   "animeId": "asobi-asobase-workshop-of-fun",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-41149-e1"
+   ]
+  },
+  {
+   "id": "aw-q-3871-e1",
+   "animeId": "chaos-head",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-3871-e1"
+   ]
+  },
+  {
    "id": "aw-q-2649-e8",
    "animeId": "ef-a-tale-of-memories",
    "kind": "question",
@@ -1813,6 +2110,22 @@
    "kind": "question",
    "reasons": [
     "no replacement for aw-7881-e8"
+   ]
+  },
+  {
+   "id": "set-show-btooom",
+   "animeId": "btooom",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7113-e1"
+   ]
+  },
+  {
+   "id": "set-connect-btooom",
+   "animeId": "btooom",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7113-e1"
    ]
   },
   {

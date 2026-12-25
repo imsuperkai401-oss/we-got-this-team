@@ -269,6 +269,9 @@ test('eight-player party reaches one identical result', () => {
   const views = ids.map(id => { const m = w.last(id)!; return m.type === 'snapshot' ? JSON.stringify(m.room) : '' })
   assert.equal(new Set(views).size, 1)
 })
+test('boards are preloaded small, everything else full size', () => {
+  for (const mode of ['connect', 'rush'] as const) { const w = new World(['a', 'b'], { mode, count: 2 }); w.start(); const u = w.room.upcoming(); assert.ok(u.assets.length); assert.ok(u.assets.every(a => a.url.endsWith('/480.webp') === (mode === 'connect')), mode) }
+})
 test('upcoming exposes only opaque images for the next two questions', () => {
   const w = new World(['a', 'b']); w.start(); const u = w.room.upcoming()
   assert.ok(u.assets.length >= 2); assert.deepEqual(Object.keys(u.assets[0]!).sort(), ['hash', 'height', 'id', 'url', 'width'])

@@ -5,20 +5,20 @@ import type { Mode, Rules } from '../../../packages/contracts/index.ts'
 type Choice = { name: string; about: string; rules: Partial<Rules>; fixed?: true; still?: true; pictures?: true }
 /** `fixed`: the mode sets its own difficulty. `still`: can also be played with full pictures only. `pictures`: shows, characters or both. */
 export const modes = {
-  rush: { name: 'Visual Rush', about: '8 pictures in mixed styles', rules: {}, still: true, pictures: true },
-  mixed: { name: 'Mixed Arcade', about: 'Gets harder, then a Final Boss where you can risk points', rules: { boss: true } },
-  show: { name: 'Guess the Show', about: 'A new scene every 7 seconds', rules: {} },
-  dna: { name: 'Anime DNA', about: 'Clues build up, ending with the key art', rules: {} },
-  connect: { name: 'Connecting Images', about: 'Pick one scene in each row from the same anime, then type its title.', rules: {} },
-  memory: { name: 'Memory Flash', about: 'Flash of detail, then 2 seconds of the full picture, then it stays', rules: {}, pictures: true },
-  survival: { name: 'Survival', about: '3 lives each. Last one standing wins', rules: { count: 20 }, still: true, pictures: true },
-  speedrun: { name: 'Speedrun', about: 'One 60-second clock for the whole match', rules: { count: 20 }, still: true, pictures: true },
-  tower: { name: 'Tower', about: '10 floors, 3 lives, and a boss at the top', rules: { count: 10 }, fixed: true },
-  mastery: { name: 'Mastery Clash', about: 'First to 3 correct answers before a hint', rules: { categories: ['scenes'] }, pictures: true },
-  daily: { name: 'Daily Duel', about: 'One set of 8 pictures for the whole day', rules: {}, fixed: true },
-  focus: { name: 'Series Focus', about: 'Pick one show and name its characters', rules: {} },
-  revenge: { name: 'Revenge', about: 'Shows you missed before, with new pictures', rules: {} },
-  adaptive: { name: 'Adaptive', about: 'Gets harder or easier to match how you play', rules: {}, fixed: true }
+  rush: { name: 'Visual Rush', about: 'Race through 8 rounds of changing picture styles', rules: {}, still: true, pictures: true },
+  mixed: { name: 'Mixed Arcade', about: 'Take on a mixed deck, then wager on the Final Boss', rules: { boss: true } },
+  show: { name: 'Guess the Show', about: 'Follow a detail through three scenes and name the anime', rules: {} },
+  dna: { name: 'Anime DNA', about: 'Compare the clues as they build toward the key art', rules: {} },
+  connect: { name: 'Connecting Images', about: 'Link one scene per row, then type the anime. Hold to inspect.', rules: {} },
+  memory: { name: 'Memory Flash', about: 'Catch a detail in 1 second. The next look lasts 2 seconds.', rules: {}, pictures: true },
+  survival: { name: 'Survival', about: 'Three lives. Outlast your rival or finish with more lives.', rules: { count: 20 }, still: true, pictures: true },
+  speedrun: { name: 'Speedrun', about: 'Share one 60-second clock. A quick solve saves time.', rules: { count: 20 }, still: true, pictures: true },
+  tower: { name: 'Tower', about: 'Climb 10 floors on 3 lives. A boss guards the last floor.', rules: { count: 10 }, fixed: true },
+  mastery: { name: 'Mastery Clash', about: 'Win by solving 3 rounds on the first clue', rules: { categories: ['scenes'] }, pictures: true },
+  daily: { name: 'Daily Duel', about: 'Play the same 8-picture challenge all day', rules: {}, fixed: true },
+  focus: { name: 'Series Focus', about: 'Choose a show and identify its characters', rules: {} },
+  revenge: { name: 'Revenge', about: 'Revisit past misses with fresh pictures. Needs earlier misses.', rules: {} },
+  adaptive: { name: 'Adaptive', about: 'Recent performance sets the difficulty mix for this duel', rules: {}, fixed: true }
 } satisfies Partial<Record<Mode, Choice>>
 export type PlayMode = keyof typeof modes
 export const isPlayMode = (v: unknown): v is PlayMode => typeof v === 'string' && Object.hasOwn(modes, v)

@@ -175,13 +175,15 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       res.end(req.method === 'HEAD' ? undefined : reportPage(report)); return
     }
 
-    const me = need(req)
+    // Also for first-time visitors, who have no identity until they start a match.
     if (on === 'POST /api/v1/availability') {
       const rules = (await readJson(req))?.rules
       if (!isRules(rules)) throw new HttpError(400, 'bad_rules', 'Invalid rules')
       throttle(req, 'availability', 120)
-      return reply(res, hub.available(me.id, rules))
+      return reply(res, hub.available(guestOf(req)?.id ?? null, rules))
     }
+
+    const me = need(req)
     if (on === 'POST /api/v1/me/link') return reply(res, store.createLink(me.id))
     if (on === 'GET /api/v1/me/collection') return reply(res, store.collection(me.id, content.current))
     if (on === 'GET /api/v1/me/progress') return reply(res, progressView(me.id, store.profile(me.id), Date.now()))

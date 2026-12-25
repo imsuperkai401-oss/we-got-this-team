@@ -1,0 +1,963 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "note": "Visual sample. Relative recognition labels are estimates. Retain native face and quality checks.",
+  "assets": {
+    "aw-41370-e1": {
+      "note": "Snowy shopfronts and power lines on the left give context before the centred lead.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-41370-e5": {
+      "note": "The signature rectangular earring and profile are an immediate giveaway.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41370-e8": {
+      "note": "Floral kimono echoes the sparkling flowers and adds a second visual cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-41370-c": {
+      "note": "Save the sibling portrait for the final reveal. Most of the right side is white.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8699-e1": {
+      "note": "The pig and blond lead together identify the tavern too quickly.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8699-e5": {
+      "note": "A blood pool dominates the action and adds an unnecessary spoiler.",
+      "exclude": "A blood pool dominates the action and adds an unnecessary spoiler."
+    },
+    "aw-8699-e8": {
+      "note": "Metal gauntlets contrast against the cliff. Preserve enough context to read both.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8699-c": {
+      "note": "The central hero and dragon hilt resolve the identity.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-12-e1": {
+      "note": "The hat and red vest give away the answer. Avoid cropped side borders.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-12-e5": {
+      "note": "The painted pirate insignia is a strong follow-up cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-12-e8": {
+      "note": "Start on the triangular cap pattern and rigging before the clown profile.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-12-c": {
+      "note": "The crowded pirate panorama only works as a wide final clue.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8133-e1": {
+      "note": "Green opponent kits and numerals establish the court without the lead.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-8133-e5": {
+      "note": "Distinctive orange spikes and eyes identify the lead instantly.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8133-e8": {
+      "note": "The grin and net establish a more recognisable player and volleyball context.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8133-c": {
+      "note": "The team colours and banner make this a final reveal.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-7880-e1": {
+      "note": "Yellow top and violet sky provide palette evidence before the duo is fully visible.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-7880-e5": {
+      "note": "The central duo and companion make a clear final scene.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-7880-e12": {
+      "note": "Focus on the luminous geometric wall and star field. The left is washed out.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-7880-c": {
+      "note": "Giant chess pieces resolve the setting if the upper skyline remains visible.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "aw-5646-e1": {
+      "note": "Dark foreground and a major story event make this unsuitable.",
+      "exclude": "Dark foreground and a major story event make this unsuitable."
+    },
+    "aw-5646-e5": {
+      "note": "Three recognisable faces around a monitor give a decisive group reveal.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-5646-e8": {
+      "note": "Two aprons in a dim room add wardrobe evidence. Keep both figures in view.",
+      "difficulty": 70,
+      "prominence": 52
+    },
+    "aw-5646-c": {
+      "note": "The lineup from behind needs enough width to retain the white coat and hats.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "aw-42765-e1": {
+      "note": "Facial markings against a dark background immediately identify the series.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-42765-e5": {
+      "note": "Very dark portrait with scattered blood and insufficient context.",
+      "exclude": "Very dark portrait with scattered blood and insufficient context."
+    },
+    "aw-42765-e8": {
+      "note": "A stern supporting character against a bright opening makes a useful second clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-42765-c": {
+      "note": "Familiar uniforms and hair colours make the right side a clear cast reveal.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8403-e1": {
+      "note": "Golden street and silhouetted figures give a readable atmospheric clue.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-8403-e4": {
+      "note": "The two leads fill the whole image and identify the story quickly.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8403-e6": {
+      "note": "Use the school tie and classroom framing before revealing the glasses.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8403-c": {
+      "note": "Violin and grand piano together resolve the music motif.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41312-e1": {
+      "note": "A white uniform in the dark woods establishes a useful colour contrast.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-41312-e5": {
+      "note": "Warm side lighting introduces a second child and changes the mood.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-41312-e8": {
+      "note": "The caregiver and high collar are unmistakable to viewers.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41312-c": {
+      "note": "The height chart and central face resolve the cast.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3532-e1": {
+      "note": "Intense expression and golden fringe are immediately recognisable.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3532-e5": {
+      "note": "Drinks and booth seating offer a contextual restaurant clue before the faces.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-3532-e8": {
+      "note": "Preserve the expression and blue sky as a stronger cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-3532-c": {
+      "note": "The whole cast in uniform belongs at the end.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41084-e1": {
+      "note": "A blond child against blank white gives very little unique evidence.",
+      "exclude": "A blond child against blank white gives very little unique evidence."
+    },
+    "aw-41084-e5": {
+      "note": "The brooch and fur trim suggest the period before faces appear.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-41084-e8": {
+      "note": "The helmet and metal nose guard reinforce the historical setting.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-41084-c": {
+      "note": "Cast faces and the central weapon provide a clear final clue.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-13051-e1": {
+      "note": "Village rooftops and the passing train distinguish this setting from its predecessor.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-13051-e5": {
+      "note": "Gold eyes and pale hair introduce a supporting character.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-13051-e8": {
+      "note": "Cheek marks and blond hair make this a recognisable lead portrait.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-13051-c": {
+      "note": "Running silhouettes and bright jackets resolve the cast.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-7469-e1": {
+      "note": "The enormous courtyard emblem and assembled class give away the premise.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-7469-e5": {
+      "note": "The sailor uniform and spotlight distinguish the staging. Avoid empty black margins.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-7469-e8": {
+      "note": "The blue muscular silhouette resembles another franchise and needs source confirmation.",
+      "exclude": "The blue muscular silhouette resembles another franchise and needs source confirmation."
+    },
+    "aw-7469-c": {
+      "note": "The coloured class strips are a clear end clue when shown together.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3725-e1": {
+      "note": "A bright side portrait with a school collar works after the contextual clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-3725-e5": {
+      "note": "Keep the low bed and window in frame. Dark corners hide the room.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-3725-e8": {
+      "note": "Blue energy spheres around the arched figure add supernatural evidence.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-3725-c": {
+      "note": "White backdrop and the spiky-haired lead are too direct for an opener.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8052-e1": {
+      "note": "The centred barrel and visible face are instantly recognisable to fans.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8052-e5": {
+      "note": "Start on the police cap and formal uniform before disclosing the student.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-8052-e8": {
+      "note": "Cold blue lighting and wide eyes supply a second character cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8052-c": {
+      "note": "The rooftop outfits and city add a final setting anchor.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3-e1": {
+      "note": "Green mohawk and heavy leather straps give a recognisable supporting cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-3-e5": {
+      "note": "Desert buildings and the long horizontal weapon establish the world.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-3-e8": {
+      "note": "The red framing and extreme expression give away the lead.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3-c": {
+      "note": "Red coat and round glasses make decisive closing evidence.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-6626-e1": {
+      "note": "Five school uniforms together are a clear cast lineup.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-6626-e5": {
+      "note": "Sunset side portrait lacks a distinct feature tying it to this title.",
+      "exclude": "Sunset side portrait lacks a distinct feature tying it to this title."
+    },
+    "aw-6626-e8": {
+      "note": "The grabbed collar and contrasting ties add social context beyond a face.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-6626-c": {
+      "note": "Winter scarves supply a costume contrast with the school lineup.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "aw-323-e1": {
+      "note": "The white-haired pair immediately suggests the franchise.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-323-e5": {
+      "note": "Dark ribbons and glowing red background provide a second clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-323-e8": {
+      "note": "The profile is both dim and hard to distinguish from related adaptations.",
+      "exclude": "The profile is both dim and hard to distinguish from related adaptations."
+    },
+    "aw-323-c": {
+      "note": "Blue armour and sword reveal the franchise but allow equivalent adaptations.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8026-e1": {
+      "note": "Child clinging to the adult provides a relationship clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8026-e5": {
+      "note": "Sunflowers and insect nets establish the rural summer setting.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-8026-e8": {
+      "note": "Use the bright sparklers and lanterns against the night sky.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8026-c": {
+      "note": "The central adult surrounded by children confirms the ensemble.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-7113-e1": {
+      "note": "Outside the moon the image is too dark to decode reliably.",
+      "exclude": "Outside the moon the image is too dark to decode reliably."
+    },
+    "aw-7113-e5": {
+      "note": "The raised weapon and canopy suggest the survival conflict.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-7113-e12": {
+      "note": "The cyan-lit glass backdrop and silhouettes provide a scene clue together.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-7113-c": {
+      "note": "The handheld device and blonde lead give a stronger final cue.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-2035-e1": {
+      "note": "The large coloured circles and paper texture establish the distinctive style.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-2035-e5": {
+      "note": "Ornate clothing and theatrical staging add a character clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-2035-e8": {
+      "note": "Overhead black geometry and muted robes establish the stylised setting.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-2035-c": {
+      "note": "The hat and wave motif confirm the central figure.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-6701-e1": {
+      "note": "Start on the photo strip and decorative paw marks before showing the pair.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-6701-e5": {
+      "note": "The crouching figures and luminous green backdrop add a comic cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-6701-e8": {
+      "note": "Blue fringe and simplified blushing face resolve the lead.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-6701-c": {
+      "note": "The blue-haired figure and beach setting confirm the character design.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "aw-13066-e1": {
+      "note": "Sunglasses and goatee are readable while the left corner is nearly black.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-13066-e5": {
+      "note": "Paired profiles disclose two prominent designs at once.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-13066-e8": {
+      "note": "The pale outline alone gives too little evidence against the dark profile.",
+      "exclude": "The pale outline alone gives too little evidence against the dark profile."
+    },
+    "aw-13066-c": {
+      "note": "The two armoured teams and storm sky work only at full width.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "aw-6244-e1": {
+      "note": "Glowing green monitors surrounding a silhouette give a strong location clue.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-6244-e5": {
+      "note": "Sunglasses and an open wardrobe bring supporting cast context.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-6244-e8": {
+      "note": "The rifle sight and prone figure add an action clue but are ambiguous alone.",
+      "difficulty": 70,
+      "prominence": 52
+    },
+    "aw-6244-c": {
+      "note": "The screen wall and long-haired central figure resolve the tableau.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41149-e1": {
+      "note": "Classroom whites obscure the second face and make corner crops generic.",
+      "exclude": "Classroom whites obscure the second face and make corner crops generic."
+    },
+    "aw-41149-e4": {
+      "note": "The three exaggerated expressions quickly disclose the comedy.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-41149-e8": {
+      "note": "Use the pink toy and pale hair contrast before revealing the unusual pairing.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-41149-c": {
+      "note": "Bright group portrait repeats the trio and belongs at the end.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-3871-e1": {
+      "note": "A dark, graphic story event risks spoilers.",
+      "exclude": "A dark, graphic story event risks spoilers."
+    },
+    "aw-3871-e5": {
+      "note": "The oversized decorated weapon and bow provide a distinctive object clue.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-3871-e8": {
+      "note": "The metallic mask inside the pink hood adds a supernatural contrast.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-3871-c": {
+      "note": "Neon blades over the city give a clear ensemble reveal.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-40944-e1": {
+      "note": "The smiling lead and red hood fill the frame.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-40944-e5": {
+      "note": "The lab coat and blue-haired companion add a relationship clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-40944-e8": {
+      "note": "Begin on the blue tie and high collar against the masonry.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-40944-c": {
+      "note": "Keep the sword and cast visible. The left edge is mostly white.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-759-e1": {
+      "note": "Four distinct supporting faces make a strong group reveal.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-759-e5": {
+      "note": "Metallic chest decorations and headphones are unusual costume evidence.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-759-e8": {
+      "note": "Hair ribbons and pigtails add a second character design.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-759-c": {
+      "note": "The dark wing and blue T-shirt resolve the lead.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8017-e1": {
+      "note": "The oversized hat and bespectacled lead are immediate clues.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-8017-e5": {
+      "note": "Golden walls and maid headwear supply setting and costume context.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-8017-e8": {
+      "note": "Matching bows against blossom trees add a school clue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-8017-c": {
+      "note": "Fire and the witch silhouette identify the premise.",
+      "difficulty": 26,
+      "prominence": 85
+    },
+    "aw-10051-e1": {
+      "note": "Seated pair in a wood-panelled room provides a supporting cast cue.",
+      "difficulty": 48,
+      "prominence": 52
+    },
+    "aw-10051-e5": {
+      "note": "Traditional shopfront and hanging sign establish period before the performers.",
+      "difficulty": 70,
+      "prominence": 25
+    },
+    "aw-10051-e8": {
+      "note": "Curved blue lettering and the bar entrance offer contrasting urban evidence.",
+      "difficulty": 70,
+      "prominence": 52
+    },
+    "aw-10051-c": {
+      "note": "Preserve the audience and centre stage to resolve the performance setting.",
+      "difficulty": 48,
+      "prominence": 85
+    },
+    "ac-885": {
+      "note": "Orange bead necklace and hat badges offer two separate costume clues.",
+      "difficulty": 48
+    },
+    "ac-410": {
+      "note": "Bow and formal coat before the skull and crown.",
+      "difficulty": 26
+    },
+    "ac-415": {
+      "note": "Blue ponytail and painted cheek before the red nose.",
+      "difficulty": 26
+    },
+    "ac-852": {
+      "note": "Feathered collar and pointed lenses give this one away quickly.",
+      "difficulty": 26
+    },
+    "ac-837": {
+      "note": "Long gold hoop beside dark hair.",
+      "difficulty": 48
+    },
+    "ac-498": {
+      "note": "Chest emblem below the jaw.",
+      "difficulty": 48
+    },
+    "ac-864": {
+      "note": "Spotted hat and the fur trim on the right.",
+      "difficulty": 26
+    },
+    "ac-853": {
+      "note": "Embroidered sleeve crosses the image below the brim.",
+      "difficulty": 48
+    },
+    "ac-704": {
+      "note": "Paired goggles are more useful than a generic child portrait.",
+      "difficulty": 48
+    },
+    "ac-416": {
+      "note": "Scar through the brow and red hair reveal the answer quickly.",
+      "difficulty": 26
+    },
+    "ac-38505": {
+      "note": "Scarf and uniform patch before the centred face.",
+      "difficulty": 26
+    },
+    "ac-39796": {
+      "note": "Shoulder patch and side profile require a second clue.",
+      "difficulty": 70
+    },
+    "ac-39831": {
+      "note": "Spectacles and tied hair distinguish this portrait.",
+      "difficulty": 48
+    },
+    "ac-38512": {
+      "note": "Blonde fringe and blue eyes are weak without the series context.",
+      "difficulty": 48
+    },
+    "ac-38507": {
+      "note": "Green cloak and intense eyes reveal a lead.",
+      "difficulty": 26
+    },
+    "ac-38506": {
+      "note": "Rounded fringe and side glance under warm light.",
+      "difficulty": 48
+    },
+    "ac-39556": {
+      "note": "Short fringe and distinctive eyes give this away quickly.",
+      "difficulty": 26
+    },
+    "ac-38509": {
+      "note": "Bow and arm position give action context.",
+      "difficulty": 48
+    },
+    "ac-39811": {
+      "note": "Short blond cut and thick eyebrows.",
+      "difficulty": 48
+    },
+    "ac-38513": {
+      "note": "Closely shaven head above the uniform collar.",
+      "difficulty": 48
+    },
+    "ac-15786": {
+      "note": "Hand held against the mouth gives away the pose.",
+      "difficulty": 26
+    },
+    "ac-15783": {
+      "note": "Eye sockets and spiked silhouette are immediate giveaways.",
+      "difficulty": 26
+    },
+    "ac-15788": {
+      "note": "Side profile and red light identify the lead.",
+      "difficulty": 26
+    },
+    "ac-15785": {
+      "note": "Leather straps and headphones below the blond fringe.",
+      "difficulty": 48
+    },
+    "ac-15787": {
+      "note": "White fringe and raised hand.",
+      "difficulty": 48
+    },
+    "ac-15784": {
+      "note": "Dark lace and crossed arms beneath blonde hair.",
+      "difficulty": 48
+    },
+    "ac-15807": {
+      "note": "Angular fringe and red glint need the series context.",
+      "difficulty": 70
+    },
+    "ac-15789": {
+      "note": "Layered pale hair and yellow eye.",
+      "difficulty": 48
+    },
+    "ac-15805": {
+      "note": "Cheek bandage in a very dim frame.",
+      "difficulty": 70
+    },
+    "ac-15818": {
+      "note": "Rectangular glasses and moustache in a monochrome frame.",
+      "difficulty": 48
+    }
+  },
+  "questions": {
+    "set-show-demon-slayer": {
+      "clueOrder": [
+        "aw-41370-e1",
+        "aw-41370-e8",
+        "aw-41370-e5"
+      ]
+    },
+    "set-dna-demon-slayer": {
+      "clueOrder": [
+        "aw-41370-e1",
+        "aw-41370-e5",
+        "aw-41370-c"
+      ]
+    },
+    "set-show-one-piece": {
+      "clueOrder": [
+        "aw-12-e8",
+        "aw-12-e5",
+        "aw-12-e1"
+      ]
+    },
+    "set-show-haikyu": {
+      "clueOrder": [
+        "aw-8133-e1",
+        "aw-8133-e8",
+        "aw-8133-e5"
+      ]
+    },
+    "set-dna-haikyu": {
+      "clueOrder": [
+        "aw-8133-e1",
+        "aw-8133-e5",
+        "aw-8133-c"
+      ]
+    },
+    "set-show-no-game-no-life": {
+      "clueOrder": [
+        "aw-7880-e12",
+        "aw-7880-e1",
+        "aw-7880-e5"
+      ]
+    },
+    "set-show-your-lie-in-april": {
+      "clueOrder": [
+        "aw-8403-e1",
+        "aw-8403-e6",
+        "aw-8403-e4"
+      ]
+    },
+    "set-dna-your-lie-in-april": {
+      "clueOrder": [
+        "aw-8403-e1",
+        "aw-8403-e4",
+        "aw-8403-c"
+      ]
+    },
+    "set-show-the-promised-neverland": {
+      "clueOrder": [
+        "aw-41312-e1",
+        "aw-41312-e5",
+        "aw-41312-e8"
+      ]
+    },
+    "set-dna-the-promised-neverland": {
+      "clueOrder": [
+        "aw-41312-e1",
+        "aw-41312-e5",
+        "aw-41312-c"
+      ]
+    },
+    "set-show-toradora": {
+      "clueOrder": [
+        "aw-3532-e5",
+        "aw-3532-e8",
+        "aw-3532-e1"
+      ]
+    },
+    "set-dna-toradora": {
+      "clueOrder": [
+        "aw-3532-e5",
+        "aw-3532-e1",
+        "aw-3532-c"
+      ]
+    },
+    "set-show-boruto": {
+      "clueOrder": [
+        "aw-13051-e1",
+        "aw-13051-e5",
+        "aw-13051-e8"
+      ]
+    },
+    "set-dna-boruto": {
+      "clueOrder": [
+        "aw-13051-e1",
+        "aw-13051-e5",
+        "aw-13051-c"
+      ]
+    },
+    "set-show-a-certain-magical-index": {
+      "clueOrder": [
+        "aw-3725-e5",
+        "aw-3725-e1",
+        "aw-3725-e8"
+      ]
+    },
+    "set-dna-a-certain-magical-index": {
+      "clueOrder": [
+        "aw-3725-e5",
+        "aw-3725-e1",
+        "aw-3725-c"
+      ]
+    },
+    "set-show-black-bullet": {
+      "clueOrder": [
+        "aw-8052-e5",
+        "aw-8052-e8",
+        "aw-8052-e1"
+      ]
+    },
+    "set-dna-black-bullet": {
+      "clueOrder": [
+        "aw-8052-e5",
+        "aw-8052-e1",
+        "aw-8052-c"
+      ]
+    },
+    "set-show-trigun": {
+      "clueOrder": [
+        "aw-3-e5",
+        "aw-3-e1",
+        "aw-3-e8"
+      ]
+    },
+    "set-dna-trigun": {
+      "clueOrder": [
+        "aw-3-e5",
+        "aw-3-e1",
+        "aw-3-c"
+      ]
+    },
+    "set-show-barakamon": {
+      "clueOrder": [
+        "aw-8026-e5",
+        "aw-8026-e1",
+        "aw-8026-e8"
+      ]
+    },
+    "set-dna-barakamon": {
+      "clueOrder": [
+        "aw-8026-e5",
+        "aw-8026-e1",
+        "aw-8026-c"
+      ]
+    },
+    "set-show-mononoke": {
+      "clueOrder": [
+        "aw-2035-e1",
+        "aw-2035-e8",
+        "aw-2035-e5"
+      ]
+    },
+    "set-dna-mononoke": {
+      "clueOrder": [
+        "aw-2035-e1",
+        "aw-2035-e5",
+        "aw-2035-c"
+      ]
+    },
+    "set-show-place-to-place": {
+      "clueOrder": [
+        "aw-6701-e1",
+        "aw-6701-e5",
+        "aw-6701-e8"
+      ]
+    },
+    "set-dna-place-to-place": {
+      "clueOrder": [
+        "aw-6701-e1",
+        "aw-6701-e5",
+        "aw-6701-c"
+      ]
+    },
+    "set-show-heaven-s-memo-pad": {
+      "clueOrder": [
+        "aw-6244-e1",
+        "aw-6244-e8",
+        "aw-6244-e5"
+      ]
+    },
+    "set-dna-heaven-s-memo-pad": {
+      "clueOrder": [
+        "aw-6244-e1",
+        "aw-6244-e5",
+        "aw-6244-c"
+      ]
+    },
+    "set-show-wise-man-s-grandchild": {
+      "clueOrder": [
+        "aw-40944-e8",
+        "aw-40944-e5",
+        "aw-40944-e1"
+      ]
+    },
+    "set-show-air-gear": {
+      "clueOrder": [
+        "aw-759-e5",
+        "aw-759-e8",
+        "aw-759-e1"
+      ]
+    },
+    "set-dna-air-gear": {
+      "clueOrder": [
+        "aw-759-e5",
+        "aw-759-e1",
+        "aw-759-c"
+      ]
+    },
+    "set-show-witch-craft-works": {
+      "clueOrder": [
+        "aw-8017-e5",
+        "aw-8017-e8",
+        "aw-8017-e1"
+      ]
+    },
+    "set-dna-witch-craft-works": {
+      "clueOrder": [
+        "aw-8017-e5",
+        "aw-8017-e1",
+        "aw-8017-c"
+      ]
+    },
+    "set-show-showa-genroku-rakugo-shinju": {
+      "clueOrder": [
+        "aw-10051-e5",
+        "aw-10051-e8",
+        "aw-10051-e1"
+      ]
+    },
+    "set-dna-showa-genroku-rakugo-shinju": {
+      "clueOrder": [
+        "aw-10051-e5",
+        "aw-10051-e1",
+        "aw-10051-c"
+      ]
+    }
+  }
+}

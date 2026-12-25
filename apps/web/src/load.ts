@@ -10,7 +10,8 @@ const within = <T,>(ms: number, p: Promise<T>) => { let t: ReturnType<typeof set
 export const decodeInto = async (img: HTMLImageElement, asset: Asset, wanted: () => boolean) => {
   for (let n = 0; ; n++) {
     try {
-      if (n) img.src = `${asset.url.replace(/\.webp$/, '/480.webp')}?try=${n}`
+      if (n && img.closest('.link-grid')) img.src = asset.url
+      else if (n) img.src = `${asset.url.replace(/\.webp$/, '/480.webp')}?try=${n}`
       await within(n ? 4_000 : 6_000, img.decode())
       if (!img.naturalWidth) throw new Error('Empty picture')
       return
@@ -19,14 +20,14 @@ export const decodeInto = async (img: HTMLImageElement, asset: Asset, wanted: ()
 }
 
 /** The next pictures, decoded and held so the browser cannot drop them. Never more than `keep` at once. */
-const keep = 9, held = new Map<string, HTMLImageElement>()
+const keep = 12, held = new Map<string, HTMLImageElement>()
 let looking = 0
 export const lookAhead = async () => {
   const mine = ++looking
   const { assets } = await client.upcoming()
   for (const a of assets) { // one at a time and at low priority, so the picture being played always comes first
     if (mine !== looking) return
-    if (held.has(a.url)) continue
+    if (held.has(a.url)) continue // the server names the size the next question will show
     const i = new Image()
     i.fetchPriority = 'low'; i.src = a.url
     held.set(a.url, i)

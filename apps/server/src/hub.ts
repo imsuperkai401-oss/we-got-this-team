@@ -235,9 +235,9 @@ export class Hub {
   }
 
   /** What a match under these rules would offer this player. */
-  available(id: string, rules: Rules): AvailabilityReply {
+  available(id: string | null, rules: Rules): AvailabilityReply {
     checkRules(rules, this.content.current)
-    const excluded = this.store.excluded(id), bundle = this.content.current, key = excluded.length ? '' : JSON.stringify({ ...rules, capacity: 2 })
+    const excluded = id ? this.store.excluded(id) : [], bundle = this.content.current, key = excluded.length ? '' : JSON.stringify({ ...rules, capacity: 2 })
     if (this.offers?.bundle !== bundle) this.offers = { bundle, seen: new Map() }
     const kept = key && this.offers.seen.get(key)
     if (kept) return kept

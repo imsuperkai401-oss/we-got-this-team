@@ -53,7 +53,7 @@ const friends = async () => {
       await Promise.all([playing(a), playing(b)])
       const { title } = await answerOf(app, a), input = a.page.getByRole('combobox')
       if (n === 1) {
-        await input.fill('jjk'); await shot(a, 'typing-phone'); await input.press('Enter'); await a.page.getByText('Jujutsu Kaisen · Try again').waitFor()
+        await input.fill('jjk'); await shot(a, 'typing-phone'); await input.press('Enter'); await a.page.getByText('Try again · Jujutsu Kaisen').waitFor()
         assert.equal(await input.inputValue(), ''); assert.ok(!(await b.page.locator('.scores').textContent()).includes('Locked'))
         await shot(b, 'play-desktop')
       }

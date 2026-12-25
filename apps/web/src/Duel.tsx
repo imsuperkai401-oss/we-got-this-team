@@ -1,3 +1,4 @@
+import { ClueTrack } from './ClueTrack.tsx'
 import { Count, Dial, Intro, useLooks } from './Record.tsx'
 import { useLayoutEffect } from 'react'
 import { Portrait, Title } from './Identity.tsx'
@@ -40,7 +41,9 @@ export function Duel({ room }: { room: Room }) {
     current = useRef(q.instanceId)
   const ms = current.current === q.instanceId && room.startAt !== null ? elapsed : -1
   const look = useLooks(room),
-    gap = me.score - rival.score,
+    livesFirst = room.rules.mode === 'tower' || room.rules.mode === 'survival',
+    byLives = livesFirst && me.lives !== rival.lives,
+    gap = byLives ? (me.lives! - rival.lives!) * 1000 : me.score - rival.score,
     last = useRef(gap)
   const [lead, announce] = useState('')
   useEffect(() => {
@@ -144,14 +147,16 @@ export function Duel({ room }: { room: Room }) {
       const r = await send({ type: 'guess', selectedId: entry.id, ...(grid ? { links } : {}), ...target })
       if (current.current !== target.instanceId || r.type !== 'ack') return
       if (r.status === 'retry') {
-        say(`${entry.label} · Try again`)
+        say(grid ? 'Try again · Check rows and title' : `Try again · ${entry.label}`)
         ping(230)
         input.current?.focus({ preventScroll: true })
       } else {
         ping(880)
         setPoints((r as Partial<Receipt>).points?.total ?? null)
       } // the server's own figure, never an estimate
-      if (input.current?.value === typed) {
+      if (grid && r.status === 'retry' && input.current?.value === typed) {
+        input.current?.select()
+      } else if (input.current?.value === typed) {
         type('')
         select(-1)
       } // keep anything typed since
@@ -220,7 +225,7 @@ export function Duel({ room }: { room: Room }) {
           </b>
           <Lives n={me.lives} />
         </div>
-        <small>{lead || (q.number > 1 && Math.abs(gap) <= 50 ? (gap ? 'Close' : 'Tied') : 'VS')}</small>
+        <small>{room.rules.mode === 'mastery' ? 'VS' : lead || (q.number > 1 && Math.abs(gap) <= 50 ? (gap ? 'Close' : 'Tied') : 'VS')}</small>
         <div className="gold">
           {!rival.connected ? (
             'Reconnecting…'
@@ -242,7 +247,7 @@ export function Duel({ room }: { room: Room }) {
           legacy
         />
       </div>
-      <h1>{reveal ? reveal.answer : q.prompt}</h1>
+      <h1>{reveal ? reveal.answer : grid ? 'Find the same anime in every row' : q.prompt}</h1>
       {ms < 0 && !reveal && <Intro room={room} look={look} />}
       {(points !== null || mine?.result === 'correct') && (
         <strong aria-hidden="true" className="gain" key={q.instanceId}>
@@ -260,6 +265,7 @@ export function Duel({ room }: { room: Room }) {
           say('')
           if (next.every(Boolean) && remaining && matchMedia('(pointer:fine)').matches) input.current?.focus({ preventScroll: true })
         }}
+        frozen={me.locked || watching}
         stage={stage}
         elapsed={Math.max(0, ms)}
         open={ms >= 0 || !!reveal}
@@ -293,9 +299,9 @@ export function Duel({ room }: { room: Room }) {
             {ms < 0 ? 'Preparing…' : `${(remain / 1000).toFixed(3)}s`}
             <span>
               {room.roundRemainingAtStartMs !== undefined
-                ? `${Math.ceil(Math.max(0, room.roundRemainingAtStartMs - Math.max(0, ms)) / 1000)}s left in total · `
+                ? `${Math.ceil(Math.max(0, room.roundRemainingAtStartMs - Math.max(0, ms)) / 1000)}s total · `
                 : ''}
-              {q.stages.length > 1 ? `Clue ${stage + 1}/${q.stages.length} · ` : ''}
+              {room.roundRemainingAtStartMs === undefined && q.stages.length > 1 ? `Clue ${stage + 1}/${q.stages.length} · ` : ''}
               {started && !me.locked && !watching && (
                 <b>+{Math.round((q.speedCap * remain) / q.durationMs)} speed</b>
               )}
@@ -325,6 +331,7 @@ export function Duel({ room }: { room: Room }) {
               submit()
             }}
           >
+            {!rows.length && !reveal && !me.locked && <ClueTrack room={room} stage={stage} elapsed={ms} lives={me.lives} links={links} />}
             <input
               ref={input}
               role="combobox"
@@ -364,7 +371,7 @@ export function Duel({ room }: { room: Room }) {
             />
             <button
               className="primary"
-              disabled={!started}
+              disabled={!started || (grid && !!remaining)}
               aria-label="Guess"
               onPointerDown={(e) => e.preventDefault()}
             >
@@ -386,7 +393,7 @@ export function Duel({ room }: { room: Room }) {
                     aria-selected={active === k}
                     tabIndex={-1}
                     key={a.id}
-                    className={active === k ? 'selected' : ''}
+                    className={(active === k ? 'selected' : '') + (a.label.length > 50 ? ' long-title' : '')}
                     onPointerDown={(e) => e.preventDefault()}
                     onClick={() => answer(a)}
                   >
@@ -402,7 +409,7 @@ export function Duel({ room }: { room: Room }) {
               {msg ||
                 (text.trim() && catalogue && !rows.length
                   ? 'No match · Keep typing'
-                  : (reasons[room.reason ?? ''] ?? (grid ? remaining ? `${3-remaining}/3 · Hold to enlarge` : '3 picked · Enter the anime' : 'Unlimited guesses')))}
+                  : (reasons[room.reason ?? ''] ?? (grid ? remaining ? `Pick row ${links.findIndex(id=>!id)+1} · ${3-remaining}/3` : '3 picked · Unlimited tries' : 'Unlimited guesses')))}
             </span>
             <button
               disabled={!started}

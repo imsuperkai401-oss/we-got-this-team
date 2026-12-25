@@ -41,3 +41,17 @@ Shows with a full match: 199. Empty show-and-difficulty choices: 200 of 597 befo
 ## Held back
 
 21 pictures: 10 near-black, 4 blurred, 4 tiny, 2 with a readable name or title, 1 washed out. 22 replacements were made inside sets. 46 questions left play, 17 of them already excluded in the last update. 31 pictures had black bars cut off. Details: `content/quality/report.json`.
+
+## After the visual review (`content/curation/20-visual-review.json`)
+
+150 pictures reviewed by eye: 139 with a difficulty rating, 11 excluded, plus 35 clue orders. Checked in the running engine: every rating is used, no excluded picture is dealt, and 522 dealt sets all followed their order. The audit still finds 0 clue problems and 0 unfair boards in 1,224.
+
+| Questions | Easy / Medium / Hard |
+|---|---|
+| Characters | 735 / 758 / 1140 |
+| Scenes, with key art | 245 / 758 / 639 |
+| Guess the Show | 77 / 190 / 72 |
+| Anime DNA | 71 / 134 / 18 |
+| Connecting Images | 51 / 162 / 126 |
+
+5,176 questions remain, 13 fewer: 11 single scenes, and two BTOOOM! sets with no spare scene.

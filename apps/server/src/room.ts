@@ -699,10 +699,10 @@ export class Room {
     if (m.rules.mode === 'connect') cards.splice(1)
     if (cards.length < 2 && !m.sudden && m.boss) cards.push(m.boss)
     return {
-      matchId: m.id, assets: cards.flatMap(cardAssets).map(a => {
-        const { hash, width, height } = m.bundle.assets.get(a)!
-        return { id: hash.slice(0, 16), url: `/assets/${hash}.webp`, width, height, hash }
-      })
+      matchId: m.id, assets: cards.flatMap(c => cardAssets(c).map(a => {
+        const { hash, width, height } = m.bundle.assets.get(a)! // boards show nine at once, so they use the small version
+        return { id: hash.slice(0, 16), url: `/assets/${hash}${c.links ? '/480' : ''}.webp`, width, height, hash }
+      }))
     }
   }
   /** An accepted answer to the question being played, for computer rivals only. Never sent to a client. */

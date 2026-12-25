@@ -98,6 +98,13 @@ test('availability is honest, offers a real alternative and never swaps by itsel
   for (const d of ['easy', 'medium', 'hard'] as Tier[]) { const a = availability(b, rules(d), none), pool = eligible(b, rules(d), none); assert.equal(a.eligible, pool.length); assert.equal(a.deck, planDeck({ bundle: b, rules: rules(d), excluded: none, seed: 'q' }).cards.length); assert.ok(pool.every(q => q.tier === d)); if (!a.enough && a.alternative) assert.ok(a.byDifficulty[a.alternative.difficulty] > a.eligible) }
   assert.deepEqual(availability(b, { ...rules('easy'), seriesId: 'naruto-shippuden', genres: ['sports'] }, none).alternative, null)
 })
+test('a first visitor can see the limits before having an identity, but nothing else', async () => {
+  const app = await serve(); try {
+    const ask = (rules: unknown) => fetch(`${app.url}/api/v1/availability`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rules }) })
+    const r = await ask(duel); assert.equal(r.status, 200); assert.ok((await r.json() as any).eligible > 0); assert.equal(r.headers.get('set-cookie'), null); assert.equal((await ask({ mode: 'nope' })).status, 400)
+    assert.equal((await fetch(`${app.url}/api/v1/me/progress`)).status, 401)
+  } finally { await app.stop() }
+})
 test('real content: Series Focus always has all three difficulties, ranked by fame inside the show', { skip: !installed && 'pictures are not installed' }, () => {
   for (const s of drafts.stats().series.filter(s => s.focusQuestions >= 8)) { const v = Object.values(s.byDifficulty); assert.ok(Math.min(...v) >= 2 && Math.max(...v) - Math.min(...v) <= 2, s.id); assert.equal(v.reduce((a, b) => a + b), s.focusQuestions) }
   const focus = (d: Tier) => planDeck({ bundle: real, rules: { ...duel, mode: 'focus', seriesId: 'one-piece', difficulty: d }, excluded: none, seed: 'x' }).cards.map(c => c.question.answer)

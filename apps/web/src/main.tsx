@@ -1,3 +1,5 @@
+import { rulesFor } from './modes.ts'
+import type { AvailabilityReply } from '../../../packages/contracts/index.ts'
 import {SearchActivity} from './Discovery.tsx'
 import {Count,Prize,useLooks,Review,Breakdown,RecordPage} from './Record.tsx'
 import {Identity,Portrait,Title} from './Identity.tsx'
@@ -40,8 +42,39 @@ function App() {
   const close = <button aria-label="Home" className="circle" onClick={() => go('Play')}><X size={18} /></button>
   const series = (content?.series ?? []).filter(s => s.focusQuestions >= focusReady).sort((a, b) => a.label < b.label ? -1 : 1)
   const offered = (Object.keys(modes) as PlayMode[]).filter(m => m !== 'focus' || series.length)
+  const selected = series.find(s => s.id === user.series)
+  const rules = rulesFor(user)
+  const key = JSON.stringify(rules)
+  const [preview, setPreview] = useState<{key:string; data:AvailabilityReply}>()
+  const setup = !active && (page === 'Play Versus' || page === 'Play a Bot')
+  useEffect(() => {
+    if (!setup || (rules.mode === 'focus' && !selected)) return
+    let stale = false
+    const timer = setTimeout(() => {
+      client.availability(rules).then(data => { if (!stale) setPreview({key,data}) }).catch(() => {
+        if (!stale) setPreview(undefined)
+      })
+    }, 150)
+    return () => { stale=true; clearTimeout(timer) }
+  }, [setup,key,selected?.id])
+  const info = setup && preview?.key === key ? preview.data : undefined
+  const counts = info?.byDifficulty ?? (user.mode === 'focus' ? selected && {...selected.byDifficulty,mixed:selected.focusQuestions} : content?.modes?.[user.mode])
+  const amount = counts?.[rules.difficulty]
+  const blocked = (user.mode === 'focus' && !selected) || (info ? info.deck===0 : amount===0)
+  const message = user.mode==='focus' && !selected ? 'Choose a show with at least eight character pictures.'
+    : info?.message ?? (amount===0 ? 'No pictures for this difficulty. Choose another tier.'
+    : user.mode==='focus' && amount!==undefined ? `${amount} available · Up to ${Math.min(amount,rules.count)} rounds` : '')
+  const difficulty = <div className="segments" role="group" aria-label="Difficulty">{difficulties.map(d => <button key={d} style={{minHeight:44}} aria-label={page === 'Game modes' ? undefined : 'Character difficulty ' + d} aria-pressed={user.difficulty === d} onClick={() => save({ difficulty: d })}>{d}{counts?.[d] !== undefined && <span style={{display:'block',fontSize:11,opacity:0.85}} aria-hidden="true">{counts[d]}</span>}</button>)}</div>
   const chooser = <><button className="glass level" onClick={() => { from(page); go('Game modes') }}><ModeIcon mode={user.mode} /><span><small className="over">Game mode</small>{modes[user.mode].name}{modeInfo(user.mode).fixed || user.difficulty === 'mixed' ? '' : ` · ${user.difficulty}`}{modeInfo(user.mode).pictures && user.pictures !== 'all' ? ` · ${user.pictures}` : ''}</span><ChevronRight className="end" /></button>
-    {user.mode === 'focus' && <label className="glass level pick"><small className="over">Show</small><select aria-label="Show" value={user.series} onChange={e => save({ series: e.target.value })}>{series.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>}</>
+    {user.mode === 'focus' && <>
+    <label className="glass level pick focus-setup"><small className="over">Show</small><select aria-label="Show" value={user.series} onChange={e => save({ series: e.target.value })}>
+      {!series.some(s=>s.id===user.series) && <option value={user.series} disabled>Choose a show</option>}
+      {series.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
+    <small className="ice">Character difficulty</small>
+    {difficulty}
+    </>}
+    {message && <div role="status" className={blocked ? 'gold' : 'note'} style={{fontSize:14,lineHeight:1.4,marginBottom:10}}>{message}</div>}
+    {info?.alternative && !modeInfo(user.mode).fixed && <button className="glass" onClick={()=>save({difficulty:info.alternative!.difficulty})}>Choose {info.alternative.difficulty} · {info.alternative.eligible} pictures</button>}</>
   return <div className={(active ? 'playing ' : '') + (compact && on ? 'compact' : '')} >
     <div className={'scene ' + (!home ? 'dim' : '')}>{stars}</div>
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting · keeping your seat…'}</div>}
@@ -52,16 +85,17 @@ function App() {
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
         <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><img className="bot-mini" src="/bot.webp" alt="" />Play a Bot</button>
         <div className="pair"><button className="glass" onClick={() => go('Index')}><BookOpen size={19} />My Index</button><button className="glass" onClick={() => go('Stats')}><ChartNoAxesColumn size={19} />Match stats</button></div>
-        <button className="glass daily" disabled={busy || empty} onClick={() => { ping(); void quickMatch() }}><span><small>Quick match</small>Find a rival</span><ArrowRight /></button>
+        <button className="glass daily" disabled={busy || empty} onClick={() => { if (blocked) {go('Play Versus'); return} ping(); void quickMatch() }}><span><small>Quick match</small>{blocked ? 'Review settings' : 'Find a rival'}</span><ArrowRight /></button>
         <div className="note">{empty ? 'No pictures have been published yet' : content?.fixturesEnabled ? 'Test images only' : content?.drafts ? `Private game · ${content.draftPictures.toLocaleString()} pictures` : content ? `${content.playable.questions} pictures` : 'Live matches'}</div></section>
       : <section className="panel"><div className="row"><h2>{page}</h2>{page === 'Game modes' ? <button aria-label="Back" className="circle" onClick={() => go(back)}><X size={18} /></button> : close}</div>
-        {page === 'Play Versus' && <><p>Challenge a friend. Create a room and share its link, or enter their code. You both see the same pictures; type a title and press Enter as often as you like in 20 seconds.</p>{chooser}
-          <button className="primary" disabled={busy || empty} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" hidden={!modeInfo(user.mode).still} disabled={busy || empty} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
+        {page === 'Play Versus' && <><p>Create a room or enter a friend's code. You both see the same clues. Press Enter to submit the highlighted match and retry until time runs out.</p>{chooser}
+          <button className="primary" disabled={busy || empty || blocked} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" hidden={!modeInfo(user.mode).still} disabled={busy || empty || blocked} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
           <form onSubmit={e => { e.preventDefault(); void joinRoom(new FormData(e.currentTarget).get('code') as string) }}><input name="code" className="join" aria-label="Room code" placeholder="Code" maxLength={6} minLength={6} required autoComplete="off" autoCapitalize="characters" /><button className="primary" aria-label="Join room" disabled={busy}><ArrowRight /></button></form></>}
-        {page === 'Play a Bot' && <><div className="bot-intro"><img src="/bot.webp" alt="" /><p>Choose your rival’s skill level. Same pictures, clock and scoring.</p></div>{chooser}
-          {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
+        {page === 'Play a Bot' && <><div className="bot-intro"><img src="/bot.webp" alt="" /><p>Your rival sees the same clues and races the same clock.</p></div>{chooser}
+          <small className="gold">Bot skill</small>
+          {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty || blocked} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
         {page === 'Game modes' && <><p>{modeInfo(user.mode).fixed ? `${modes[user.mode].name} sets its own difficulty.` : 'Choose a difficulty, then a mode.'}</p>
-          {!modeInfo(user.mode).fixed && <div className="segments" role="group" aria-label="Difficulty">{difficulties.map(d => <button key={d} aria-pressed={user.difficulty === d} onClick={() => save({ difficulty: d })}>{d}</button>)}</div>}
+          {!modeInfo(user.mode).fixed && difficulty}
           {modeInfo(user.mode).pictures && <div className="segments" role="group" aria-label="Pictures">{pictures.filter(p => p !== 'all' || user.mode !== 'mastery').map(p => <button key={p} aria-pressed={user.pictures === p || (user.mode === 'mastery' && p === 'shows' && user.pictures === 'all')} onClick={() => save({ pictures: p })}>{p === 'all' ? 'Everything' : p}</button>)}</div>}
           {offered.map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
         {page === 'Profile' && <><Identity done={()=>go('Play')}/><button className="glass" onClick={()=>go('Stats')}>Performance &amp; history</button><button className="glass" onClick={()=>go('Index')}>Index progression</button></>}
@@ -77,15 +111,21 @@ function Lobby({ room, busy }: { room: Room; busy: boolean }) {
   return <><div className="row"><h2>Your room</h2><button aria-label="Leave room" className="circle" onClick={leave}><X size={18} /></button></div>
     <div className="code ice">{room.code}</div>
     <button className="glass" onClick={async () => say(await invite(room.code))}>Invite a friend</button>{note && <p role="status" style={{ wordBreak: 'break-all' }}>{note}</p>}
-    <p>{modeName(room.rules.mode)} · {room.rules.mode === 'speedrun' ? '60 seconds in total' : `${room.rules.mode === 'survival' ? 'Up to ' : ''}${Math.min(room.rules.count, room.eligible)} rounds, 20 seconds each`}{room.rules.hints ? '' : ' · Full pictures only'}</p>
+    <p>{modeName(room.rules.mode)} · {room.rules.mode === 'speedrun' ? '60 seconds in total' : `${room.rules.mode === 'survival' ? 'Up to ' : ''}${Math.min(room.rules.count, room.eligible)} rounds`}{room.rules.hints ? '' : ' · Full pictures only'}</p>
+    {room.rules.mode === 'focus' && <FocusLobby room={room} />}
     {room.players.map(p => <div className="item row" key={p.id}><div className="seat"><Portrait id={p.avatarId} gear={look(p.id)?.equipped} bot={p.id.startsWith('bot:')} legacy={p.id!==client.selfId}/><div>{p.name}{p.id === client.selfId ? ' (you)' : ''}<Title id={p.avatarId} gear={look(p.id)?.equipped}/></div></div><b className={p.ready ? 'ice' : ''}>{!p.connected ? 'Offline' : p.ready ? 'Ready' : 'Not ready'}</b></div>)}
     {!full && <div className="item row">Waiting for a rival…</div>}
     {lobbyNotes[room.reason ?? ''] && <p role="status">{lobbyNotes[room.reason!]}</p>}
     <button className={me?.ready ? 'glass' : 'primary'} disabled={busy || !full || !room.eligible} onClick={() => { ping(); void setReady(!me?.ready) }}>{me?.ready ? 'Not ready' : 'Ready'}</button></>
 }
+function FocusLobby({ room }: { room: Room }) {
+  const {content} = useLive()
+  const show = content?.series.find(s => s.id === room.rules.seriesId)
+  return <p className="ice">{show?.label ?? room.rules.seriesId} · {room.rules.difficulty} · {room.eligible} eligible</p>
+}
 function Wager({ room }: { room: Room }) {
   const me = room.players.find(p => p.id === client.selfId)!, max = Math.min(100, Math.floor(me.score / 10)), pick = (amount: number | 'skip') => { void client.send({ type: 'wager', matchId: room.matchId!, amount }).catch(() => {}) }
-  return <><h2 className="gold bossTitle">Final Boss</h2><p>One hard picture. Risk points, play for free, or skip it.</p>{me.locked ? <p role="status">Decision locked. Waiting for your rival…</p> : <>{max > 0 && <button className="primary" onClick={() => pick(max)}>Risk {max}</button>}<button className="glass" onClick={() => pick(0)}>Play free</button><button className="glass" onClick={() => pick('skip')}>Skip</button></>}</>
+  return <><h2 className="gold bossTitle">Final Boss</h2><p>One hard round. Risk points for a bigger win, play free or skip. A miss costs your stake.</p>{me.locked ? <p role="status">Decision locked. Waiting for your rival…</p> : <>{max > 0 && <button className="primary" onClick={() => pick(max)}>Risk {max}</button>}<button className="glass" onClick={() => pick(0)}>Play free</button><button className="glass" onClick={() => pick('skip')}>Skip</button></>}</>
 }
 const endings: Record<string, string> = { opponents_left: 'Your rival left the match.', technical_fault: 'Pictures kept failing, so nobody won or lost.', everyone_left: 'The match was cancelled.' }
 function Results({ room, review, busy }: { room: Room; review: ReturnType<typeof useLive>['review']; busy: boolean }) {

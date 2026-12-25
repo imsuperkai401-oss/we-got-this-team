@@ -899,6 +899,60 @@ summary {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: #020b18 var(--preview) center / contain no-repeat;
+  background: var(--preview) center / contain no-repeat, #020b18 var(--tile) center / contain no-repeat;
   pointer-events: none;
+}
+
+/* Reuse the suggestion shelf so switching between clues and typing never shifts the picture. */
+.dock form:has(.clue-track)::before { display:none }
+.clue-track {
+  grid-area:1/1/2/3;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:#e9f6ff;
+  font-weight:600;
+  line-height:1.25;
+  min-width:0;
+}
+.clue-track span {display:block;font-weight:400;font-size:12px;color:#b0c6dd}
+.clue-track>img {flex:none}
+.stage-steps,.row-progress {display:flex;gap:4px; margin-left:auto; flex:none}
+.stage-steps i {height:4px;width:22px;background:#344964;border-radius:3px}
+.stage-steps [data-on=true] {background:var(--ice)}
+.boss .stage-steps [data-on=true] {background:var(--gold)}
+.boss .clue-track {color:var(--gold)}
+.boss .game, .game.boss {--line-boss:#ffbb89}
+.boss .frame.pic {box-shadow:0 0 20px #ffb67826; border-color:var(--line-boss)}
+.boss .clue-edge {box-shadow:inset 0 0 26px #ffb67885}
+.row-progress b {display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #6181a5;font-size:12px}
+.row-progress .filled {background:var(--ice);color:#041224;border-color:var(--ice)}
+.game .link-grid button[aria-pressed=true] {box-shadow:0 0 8px #64ebff55}
+.frame.link-grid button.held:after {border:2px solid var(--ice);border-radius:inherit}
+.link-grid button.held b {display:none}
+.frame.link-grid button[aria-pressed=true] b {font-variant-numeric:tabular-nums;line-height:16px;padding:1px 4px}
+.game .compare-clues {display:flex;justify-content:center;gap:6px;margin-top:5px}
+.compare-clues button {flex:1; min-height:44px;background:#0a1b30;border:var(--line);border-radius:12px;color:#cbdeef;font-size:14px}
+.compare-clues button[aria-pressed=true] {color:var(--ice);border-color:var(--ice);background:#143043}
+.recall {display:grid;gap:5px;justify-items:center;font-size:13px}
+.recall b {font-size:clamp(20px,32cqh,54px);color:var(--ice);line-height:1;font-variant-numeric:tabular-nums}
+.recall i {height:3px;width:100px;background:var(--ice);border-radius:8px}
+@media(max-width:370px) {
+ .clue-track {font-size:13px;gap:6px}
+ .clue-track>img {display:none}
+ .stage-steps i {width:12px}
+ .clue-track span {font-size:11px}
+ .clock>span {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce) { .recall i {display:none} }
+@media(max-width:760px){
+ body:has(.panel .focus-setup) nav{display:none}
+ main:has(.focus-setup){padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+ .game form:has(.selected.long-title) {grid-template-rows:72px 48px}
+ .game form .list button.long-title {font-size:13px;line-height:1.06;padding:2px 7px}
+ .compact .game form:has(.selected.long-title) {grid-template-rows:66px 44px}
+}
+@media(min-height:510px) {
+ .compact .game:not(:has(.note)) h1 {display:block;font-size:16px;margin:4px}
 }
