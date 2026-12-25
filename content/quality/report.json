@@ -1,6 +1,6 @@
 {
  "pictures": 5151,
- "questions": 6337,
+ "questions": 6339,
  "shows": 644,
  "clues": {
   "cards": 1008,
@@ -21,8 +21,8 @@
  "questionsByDifficulty": {
   "all": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877
+   "medium": 1967,
+   "hard": 2890
   },
   "cast": {
    "easy": 748,
@@ -31,8 +31,8 @@
   },
   "genre: sci-fi": {
    "easy": 123,
-   "medium": 296,
-   "hard": 620
+   "medium": 292,
+   "hard": 624
   },
   "genre: classics": {
    "easy": 89,
@@ -41,28 +41,28 @@
   },
   "genre: action": {
    "easy": 630,
-   "medium": 879,
-   "hard": 1233
+   "medium": 876,
+   "hard": 1237
   },
   "genre: romance": {
    "easy": 261,
-   "medium": 607,
-   "hard": 917
+   "medium": 601,
+   "hard": 924
   },
   "genre: slice of life": {
    "easy": 245,
-   "medium": 727,
-   "hard": 1220
+   "medium": 723,
+   "hard": 1226
   },
   "genre: comedy": {
    "easy": 377,
-   "medium": 938,
-   "hard": 1304
+   "medium": 933,
+   "hard": 1308
   },
   "genre: fantasy": {
    "easy": 481,
-   "medium": 810,
-   "hard": 1187
+   "medium": 806,
+   "hard": 1190
   },
   "genre: films": {
    "easy": 19,
@@ -76,13 +76,13 @@
   },
   "genre: mystery": {
    "easy": 211,
-   "medium": 385,
-   "hard": 645
+   "medium": 380,
+   "hard": 651
   },
   "scenes": {
    "easy": 133,
    "medium": 704,
-   "hard": 1151
+   "hard": 1153
   },
   "connect": {
    "easy": 72,
@@ -91,8 +91,8 @@
   },
   "dna": {
    "easy": 94,
-   "medium": 147,
-   "hard": 122
+   "medium": 136,
+   "hard": 133
   },
   "show": {
    "easy": 96,
@@ -103,9 +103,9 @@
  "questionsByMode": {
   "rush": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "show": {
    "easy": 96,
@@ -115,14 +115,14 @@
   },
   "mixed": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "dna": {
    "easy": 94,
-   "medium": 147,
-   "hard": 122,
+   "medium": 136,
+   "hard": 133,
    "mixed": 363
   },
   "connect": {
@@ -134,50 +134,50 @@
   "memory": {
    "easy": 881,
    "medium": 1455,
-   "hard": 2285,
-   "mixed": 4621
+   "hard": 2287,
+   "mixed": 4623
   },
   "survival": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "speedrun": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "tower": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "revenge": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "mastery": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "daily": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   },
   "adaptive": {
    "easy": 1143,
-   "medium": 1978,
-   "hard": 2877,
-   "mixed": 5998
+   "medium": 1967,
+   "hard": 2890,
+   "mixed": 6000
   }
  },
  "seriesFocus": {
@@ -1182,19 +1182,19 @@
   }
  },
  "pictureFlags": {
-  "blurred (review)": 49,
+  "blurred (review)": 50,
   "text (review)": 22,
   "cut_off_subject (review)": 2,
   "low_resolution (review)": 6,
   "black_bars (fixed)": 35,
-  "near_black (review)": 35,
+  "near_black (review)": 42,
   "low_resolution (block)": 4,
-  "blurred (block)": 5,
+  "blurred (block)": 4,
   "name_visible (block)": 1,
-  "curated_exclusion (block)": 11,
-  "near_black (block)": 10,
+  "curated_exclusion (block)": 13,
   "empty (review)": 17,
   "too_bright (review)": 11,
+  "near_black (block)": 3,
   "too_bright (block)": 1,
   "title_visible (block)": 1,
   "duplicate (review)": 2
@@ -1241,21 +1241,6 @@
    "to": "aw-42765-e8"
   },
   {
-   "question": "set-show-noragami",
-   "from": "aw-7881-e8",
-   "to": "aw-7881-e3"
-  },
-  {
-   "question": "set-connect-noragami",
-   "from": "aw-7881-e8",
-   "to": "aw-7881-e3"
-  },
-  {
-   "question": "set-dna-noragami",
-   "from": "aw-7881-e8",
-   "to": "aw-7881-e12"
-  },
-  {
    "question": "set-show-fate-zero",
    "from": "aw-6028-e5",
    "to": "aw-6028-e12"
@@ -1269,11 +1254,6 @@
    "question": "set-dna-fate-zero",
    "from": "aw-6028-e5",
    "to": "aw-6028-e8"
-  },
-  {
-   "question": "set-connect-soul-eater",
-   "from": "aw-3128-e12",
-   "to": "aw-3128-e1"
   },
   {
    "question": "set-show-vinland-saga",
@@ -1336,9 +1316,9 @@
    "to": "aw-7113-e12"
   },
   {
-   "question": "set-connect-grimgar-ashes-and-illusions",
-   "from": "aw-11447-e12",
-   "to": "aw-11447-e1"
+   "question": "set-connect-ajin-demi-human",
+   "from": "aw-11368-e12",
+   "to": "aw-11368-e1"
   },
   {
    "question": "set-show-god-eater",
@@ -1351,19 +1331,9 @@
    "to": "aw-9130-e1"
   },
   {
-   "question": "set-show-paranoia-agent",
-   "from": "aw-290-e5",
-   "to": "aw-290-e2"
-  },
-  {
-   "question": "set-connect-paranoia-agent",
-   "from": "aw-290-e5",
-   "to": "aw-290-e1"
-  },
-  {
    "question": "set-connect-paranoia-agent",
    "from": "aw-290-e12",
-   "to": "aw-290-e2"
+   "to": "aw-290-e1"
   },
   {
    "question": "set-show-rainbow",
@@ -1384,21 +1354,6 @@
    "question": "set-dna-one-week-friends",
    "from": "aw-8096-c",
    "to": "aw-8096-e8"
-  },
-  {
-   "question": "set-show-c-control",
-   "from": "aw-6061-e4",
-   "to": "aw-6061-e11"
-  },
-  {
-   "question": "set-connect-c-control",
-   "from": "aw-6061-e4",
-   "to": "aw-6061-e1"
-  },
-  {
-   "question": "set-dna-c-control",
-   "from": "aw-6061-e4",
-   "to": "aw-6061-e8"
   },
   {
    "question": "set-show-fate-apocrypha",
@@ -1431,44 +1386,19 @@
    "to": "aw-3871-e8"
   },
   {
-   "question": "set-show-ef-a-tale-of-memories",
-   "from": "aw-2649-e8",
-   "to": "aw-2649-e12"
-  },
-  {
-   "question": "set-connect-ef-a-tale-of-memories",
-   "from": "aw-2649-e8",
-   "to": "aw-2649-e1"
-  },
-  {
-   "question": "set-show-air",
-   "from": "aw-7660-e5",
-   "to": "aw-7660-e12"
-  },
-  {
-   "question": "set-connect-air",
-   "from": "aw-7660-e5",
-   "to": "aw-7660-e1"
-  },
-  {
    "question": "set-dna-kanon",
    "from": "aw-122-c",
    "to": "aw-122-e12"
   },
   {
+   "question": "set-connect-xxxholic",
+   "from": "aw-763-e12",
+   "to": "aw-763-e1"
+  },
+  {
    "question": "set-connect-afro-samurai",
    "from": "aw-1165-e5",
    "to": "aw-1165-e1"
-  },
-  {
-   "question": "set-show-magical-warfare",
-   "from": "aw-7879-e12",
-   "to": "aw-7879-e4"
-  },
-  {
-   "question": "set-connect-magical-warfare",
-   "from": "aw-7879-e12",
-   "to": "aw-7879-e4"
   },
   {
    "question": "set-show-valkyria-chronicles",
@@ -1555,27 +1485,11 @@
    ]
   },
   {
-   "id": "aw-7881-e8",
-   "animeId": "noragami",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 17 of 255; 9% of it is lit"
-   ]
-  },
-  {
    "id": "aw-6028-e5",
    "animeId": "fate-zero",
    "kind": "picture",
    "reasons": [
     "blurred: Edge strength 11"
-   ]
-  },
-  {
-   "id": "aw-3128-e12",
-   "animeId": "soul-eater",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 19 of 255; 19% of it is lit"
    ]
   },
   {
@@ -1619,11 +1533,11 @@
    ]
   },
   {
-   "id": "aw-11447-e12",
-   "animeId": "grimgar-ashes-and-illusions",
+   "id": "aw-11368-e12",
+   "animeId": "ajin-demi-human",
    "kind": "picture",
    "reasons": [
-    "near_black: Average brightness 17 of 255; 21% of it is lit"
+    "curated_exclusion: Fog leaves only a generic street outline with no readable landmark."
    ]
   },
   {
@@ -1632,14 +1546,6 @@
    "kind": "picture",
    "reasons": [
     "near_black: Average brightness 20 of 255; 17% of it is lit"
-   ]
-  },
-  {
-   "id": "aw-290-e5",
-   "animeId": "paranoia-agent",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 19 of 255; 26% of it is lit"
    ]
   },
   {
@@ -1667,14 +1573,6 @@
    ]
   },
   {
-   "id": "aw-6061-e4",
-   "animeId": "c-control",
-   "kind": "picture",
-   "reasons": [
-    "blurred: Edge strength 11"
-   ]
-  },
-  {
    "id": "aw-13066-e8",
    "animeId": "fate-apocrypha",
    "kind": "picture",
@@ -1699,22 +1597,6 @@
    ]
   },
   {
-   "id": "aw-2649-e8",
-   "animeId": "ef-a-tale-of-memories",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 24 of 255; 18% of it is lit"
-   ]
-  },
-  {
-   "id": "aw-7660-e5",
-   "animeId": "air",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 14 of 255; 15% of it is lit"
-   ]
-  },
-  {
    "id": "aw-122-c",
    "animeId": "kanon",
    "kind": "picture",
@@ -1723,19 +1605,19 @@
    ]
   },
   {
+   "id": "aw-763-e12",
+   "animeId": "xxxholic",
+   "kind": "picture",
+   "reasons": [
+    "curated_exclusion: The blue figure blends into the foliage even at full reveal."
+   ]
+  },
+  {
    "id": "aw-1165-e5",
    "animeId": "afro-samurai",
    "kind": "picture",
    "reasons": [
     "blurred: Edge strength 16"
-   ]
-  },
-  {
-   "id": "aw-7879-e12",
-   "animeId": "magical-warfare",
-   "kind": "picture",
-   "reasons": [
-    "near_black: Average brightness 22 of 255; 17% of it is lit"
    ]
   },
   {
@@ -1887,7 +1769,7 @@
    "animeId": "noragami",
    "kind": "question",
    "reasons": [
-    "picture held back: aw-7881-e8"
+    "unusable clues: opening_dark"
    ]
   },
   {
@@ -1911,7 +1793,7 @@
    "animeId": "soul-eater",
    "kind": "question",
    "reasons": [
-    "picture held back: aw-3128-e12"
+    "unusable clues: stage_adds_nothing"
    ]
   },
   {
@@ -2007,7 +1889,7 @@
    "animeId": "grimgar-ashes-and-illusions",
    "kind": "question",
    "reasons": [
-    "picture held back: aw-11447-e12"
+    "unusable clues: opening_dark"
    ]
   },
   {
@@ -2019,19 +1901,19 @@
    ]
   },
   {
+   "id": "aw-q-11368-e12",
+   "animeId": "ajin-demi-human",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-11368-e12"
+   ]
+  },
+  {
    "id": "aw-q-9130-e8",
    "animeId": "god-eater",
    "kind": "question",
    "reasons": [
     "picture held back: aw-9130-e8"
-   ]
-  },
-  {
-   "id": "aw-q-290-e5",
-   "animeId": "paranoia-agent",
-   "kind": "question",
-   "reasons": [
-    "picture held back: aw-290-e5"
    ]
   },
   {
@@ -2056,14 +1938,6 @@
    "kind": "question",
    "reasons": [
     "picture held back: aw-8096-c"
-   ]
-  },
-  {
-   "id": "aw-q-6061-e4",
-   "animeId": "c-control",
-   "kind": "question",
-   "reasons": [
-    "picture held back: aw-6061-e4"
    ]
   },
   {
@@ -2115,19 +1989,11 @@
    ]
   },
   {
-   "id": "aw-q-2649-e8",
-   "animeId": "ef-a-tale-of-memories",
-   "kind": "question",
-   "reasons": [
-    "picture held back: aw-2649-e8"
-   ]
-  },
-  {
    "id": "aw-q-7660-e5",
    "animeId": "air",
    "kind": "question",
    "reasons": [
-    "picture held back: aw-7660-e5"
+    "unusable clues: opening_dark, stage_adds_nothing, final_dark"
    ]
   },
   {
@@ -2139,19 +2005,19 @@
    ]
   },
   {
+   "id": "aw-q-763-e12",
+   "animeId": "xxxholic",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-763-e12"
+   ]
+  },
+  {
    "id": "aw-q-1165-e5",
    "animeId": "afro-samurai",
    "kind": "question",
    "reasons": [
     "picture held back: aw-1165-e5"
-   ]
-  },
-  {
-   "id": "aw-q-7879-e12",
-   "animeId": "magical-warfare",
-   "kind": "question",
-   "reasons": [
-    "picture held back: aw-7879-e12"
    ]
   },
   {
@@ -2374,6 +2240,11 @@
   },
   {
    "picture": "aw-7881-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 17 of 255; 9% of it is lit (approved by curator)"
+  },
+  {
+   "picture": "aw-7881-e8",
    "problem": "empty",
    "detail": "Only 15% of it has visible detail"
   },
@@ -2396,6 +2267,11 @@
    "picture": "aw-12230-e8",
    "problem": "blurred",
    "detail": "Edge strength 20"
+  },
+  {
+   "picture": "aw-3128-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 19 of 255; 19% of it is lit (approved by curator)"
   },
   {
    "picture": "aw-3128-e12",
@@ -2529,6 +2405,11 @@
   },
   {
    "picture": "aw-11447-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 17 of 255; 21% of it is lit (approved by curator)"
+  },
+  {
+   "picture": "aw-11447-e12",
    "problem": "empty",
    "detail": "Only 16% of it has visible detail"
   },
@@ -2586,6 +2467,11 @@
    "picture": "aw-7753-e5",
    "problem": "empty",
    "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-290-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 19 of 255; 26% of it is lit (approved by curator)"
   },
   {
    "picture": "aw-290-e5",
@@ -2669,6 +2555,11 @@
   },
   {
    "picture": "aw-6061-e4",
+   "problem": "blurred",
+   "detail": "Edge strength 11 (approved by curator)"
+  },
+  {
+   "picture": "aw-6061-e4",
    "problem": "low_resolution",
    "detail": "243 by 225"
   },
@@ -2694,6 +2585,11 @@
   },
   {
    "picture": "aw-2649-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 24 of 255; 18% of it is lit (approved by curator)"
+  },
+  {
+   "picture": "aw-2649-e8",
    "problem": "empty",
    "detail": "Only 14% of it has visible detail"
   },
@@ -2701,6 +2597,11 @@
    "picture": "aw-2649-e8",
    "problem": "blurred",
    "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-7660-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 14 of 255; 15% of it is lit (approved by curator)"
   },
   {
    "picture": "aw-7660-e5",
@@ -2791,6 +2692,11 @@
    "picture": "aw-10706-c",
    "problem": "too_bright",
    "detail": "Average brightness 222 of 255"
+  },
+  {
+   "picture": "aw-7879-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 22 of 255; 17% of it is lit (approved by curator)"
   },
   {
    "picture": "aw-7879-e12",

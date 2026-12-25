@@ -1,0 +1,824 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "note": "Manual review of flagged frames and selected DNA sets. Hard ratings are provisional editorial estimates.",
+  "assets": {
+    "ac-2909": {
+      "approve": true,
+      "note": "Visible detail: Silver hair and collar"
+    },
+    "ac-32518": {
+      "approve": true,
+      "note": "Visible detail: Apron and bald head"
+    },
+    "ac-76321": {
+      "approve": true,
+      "note": "Visible detail: Two-tone cap"
+    },
+    "ac-6565": {
+      "approve": true,
+      "note": "Visible detail: Spiked fringe and coat"
+    },
+    "ac-35831": {
+      "approve": true,
+      "note": "Visible detail: Seirin jersey"
+    },
+    "ac-85780": {
+      "approve": true,
+      "note": "Visible detail: Monochrome grin"
+    },
+    "ac-32031": {
+      "approve": true,
+      "note": "Visible detail: Scarf and pointed ears"
+    },
+    "ac-6571": {
+      "approve": true,
+      "note": "Visible detail: Fringe and card"
+    },
+    "ac-68952": {
+      "approve": true,
+      "note": "Visible detail: Mask and gloves"
+    },
+    "ac-61440": {
+      "approve": true,
+      "note": "Visible detail: Headband and book"
+    },
+    "ac-62636": {
+      "approve": true,
+      "note": "Visible detail: Orange animal silhouette"
+    },
+    "ac-91613": {
+      "approve": true,
+      "note": "Visible detail: Blue ribbon and hair"
+    },
+    "ac-39": {
+      "approve": true,
+      "note": "Visible detail: Green eyes and tail"
+    },
+    "ac-60725": {
+      "approve": true,
+      "note": "Visible detail: Full coat silhouette"
+    },
+    "ac-61295": {
+      "approve": true,
+      "note": "Visible detail: Angular faceplate"
+    },
+    "ac-34915": {
+      "approve": true,
+      "note": "Visible detail: Twin tails and bow"
+    },
+    "ac-6380": {
+      "approve": true,
+      "note": "Visible detail: Red cheek markings"
+    },
+    "ac-6382": {
+      "approve": true,
+      "note": "Visible detail: Glasses and side part"
+    },
+    "ac-6378": {
+      "approve": true,
+      "note": "Visible detail: Yellow coat"
+    },
+    "ac-6379": {
+      "approve": true,
+      "note": "Visible detail: Beard and red tie"
+    },
+    "ac-82396": {
+      "approve": true,
+      "note": "Visible detail: Amber-lit blindfold"
+    },
+    "ac-7311": {
+      "approve": true,
+      "note": "Visible detail: Suit and jawline"
+    },
+    "ac-8875": {
+      "approve": true,
+      "note": "Visible detail: Red armour"
+    },
+    "ac-8876": {
+      "approve": true,
+      "note": "Visible detail: Red hood and goggles"
+    },
+    "ac-19091": {
+      "approve": true,
+      "note": "Visible detail: Suit and swept hair"
+    },
+    "ac-19545": {
+      "approve": true,
+      "note": "Visible detail: Heart apron"
+    },
+    "ac-17336": {
+      "approve": true,
+      "note": "Visible detail: Blue-lit swordsman"
+    },
+    "ac-62591": {
+      "approve": true,
+      "note": "Visible detail: Kitty shirt"
+    },
+    "ac-60730": {
+      "approve": true,
+      "note": "Visible detail: Blue fringe"
+    },
+    "ac-1562": {
+      "approve": true,
+      "note": "Visible detail: Reflective round lenses"
+    },
+    "ac-28793": {
+      "approve": true,
+      "note": "Visible detail: Cap and bruises"
+    },
+    "aw-7442-e1": {
+      "approve": true,
+      "note": "Visible detail: Lit teeth and exposed muscle",
+      "focus": [
+        0.62,
+        0.46
+      ]
+    },
+    "aw-5646-e1": {
+      "exclude": "Dark foreground and a major story event make this unsuitable."
+    },
+    "aw-5646-e12": {
+      "approve": true,
+      "note": "Visible detail: Profile against clouds"
+    },
+    "aw-42765-e5": {
+      "exclude": "Very dark portrait with scattered blood and insufficient context."
+    },
+    "aw-8271-e5": {
+      "approve": true,
+      "note": "Visible detail: Green monitor and seated pair",
+      "focus": [
+        0.36,
+        0.29
+      ]
+    },
+    "aw-7881-e1": {
+      "approve": true,
+      "note": "Visible detail: Figure against sunset",
+      "focus": [
+        0.51,
+        0.58
+      ]
+    },
+    "aw-7881-e8": {
+      "approve": true,
+      "note": "Visible detail: Red shrine outline"
+    },
+    "aw-7881-c": {
+      "approve": true,
+      "note": "Visible detail: Handwritten banner and duo"
+    },
+    "aw-11-e8": {
+      "approve": true,
+      "note": "Visible detail: Blue energy and impact lines"
+    },
+    "aw-8147-e11": {
+      "approve": true,
+      "note": "Visible detail: Phone light on face"
+    },
+    "aw-12230-e8": {
+      "approve": true,
+      "note": "Visible detail: Reflected fire in eye",
+      "focus": [
+        0.44,
+        0.37
+      ]
+    },
+    "aw-3128-e12": {
+      "approve": true,
+      "note": "Visible detail: Checkerboard and curtains"
+    },
+    "aw-115-e5": {
+      "approve": true,
+      "note": "Visible detail: Orange dragon over water"
+    },
+    "aw-6462-e5": {
+      "approve": true,
+      "note": "Visible detail: Monochrome school group"
+    },
+    "aw-13273-e5": {
+      "approve": true,
+      "note": "Visible detail: White bangs and helmet"
+    },
+    "aw-13593-e12": {
+      "approve": true,
+      "note": "Visible detail: Green-lit fur collar",
+      "focus": [
+        0.38,
+        0.34
+      ]
+    },
+    "aw-2039-e5": {
+      "approve": true,
+      "note": "Visible detail: Gun and two profiles",
+      "focus": [
+        0.22,
+        0.44
+      ]
+    },
+    "aw-4765-e8": {
+      "approve": true,
+      "note": "Visible detail: Crowd against blue flames"
+    },
+    "aw-9965-e5": {
+      "approve": true,
+      "note": "Visible detail: Armoured figure by window"
+    },
+    "aw-7099-e8": {
+      "approve": true,
+      "note": "Visible detail: Violet eyes and cap"
+    },
+    "aw-7129-e1": {
+      "approve": true,
+      "note": "Visible detail: Bedside pair",
+      "focus": [
+        0.39,
+        0.3
+      ]
+    },
+    "aw-419-e8": {
+      "approve": true,
+      "note": "Visible detail: Cart in mist"
+    },
+    "aw-41083-e12": {
+      "approve": true,
+      "note": "Visible detail: Blade between faces",
+      "focus": [
+        0.61,
+        0.48
+      ]
+    },
+    "aw-7708-e8": {
+      "approve": true,
+      "note": "Visible detail: Red coat in doorway"
+    },
+    "aw-3725-e12": {
+      "approve": true,
+      "note": "Visible detail: Backlit spikes",
+      "focus": [
+        0.46,
+        0.43
+      ]
+    },
+    "aw-7157-e1": {
+      "approve": true,
+      "note": "Visible detail: Three masks"
+    },
+    "aw-306-e1": {
+      "approve": true,
+      "note": "Visible detail: Running silhouette",
+      "focus": [
+        0.51,
+        0.29
+      ]
+    },
+    "aw-306-e5": {
+      "approve": true,
+      "note": "Visible detail: Overhead school uniform"
+    },
+    "aw-24-e1": {
+      "approve": true,
+      "note": "Visible detail: Orange disc and warrior"
+    },
+    "aw-5374-e5": {
+      "approve": true,
+      "note": "Visible detail: Pink hair and bow"
+    },
+    "aw-6552-e4": {
+      "approve": true,
+      "note": "Visible detail: Floating sign and portal"
+    },
+    "aw-8259-c": {
+      "approve": true,
+      "note": "Visible detail: Throne and uniform"
+    },
+    "aw-11447-e12": {
+      "approve": true,
+      "note": "Visible detail: Green-lit fighter"
+    },
+    "aw-7109-e12": {
+      "approve": true,
+      "note": "Visible detail: Hallway silhouettes"
+    },
+    "aw-6060-e11": {
+      "approve": true,
+      "note": "Visible detail: Gold hair in side light",
+      "focus": [
+        0.42,
+        0.38
+      ]
+    },
+    "aw-7239-e10": {
+      "approve": true,
+      "note": "Visible detail: Armoured fighter"
+    },
+    "aw-10029-e1": {
+      "approve": true,
+      "note": "Visible detail: Eye through slats",
+      "focus": [
+        0.49,
+        0.48
+      ]
+    },
+    "aw-8576-e12": {
+      "approve": true,
+      "note": "Visible detail: Profile against window"
+    },
+    "aw-1833-e8": {
+      "approve": true,
+      "note": "Visible detail: Departure board"
+    },
+    "aw-11368-e12": {
+      "exclude": "Fog leaves only a generic street outline with no readable landmark."
+    },
+    "aw-99-e8": {
+      "approve": true,
+      "note": "Visible detail: Blue-lit eye",
+      "focus": [
+        0.51,
+        0.37
+      ]
+    },
+    "aw-7753-e5": {
+      "approve": true,
+      "note": "Visible detail: Crescent and profile",
+      "focus": [
+        0.82,
+        0.37
+      ]
+    },
+    "aw-290-e5": {
+      "approve": true,
+      "note": "Visible detail: Cap and grin",
+      "focus": [
+        0.57,
+        0.47
+      ]
+    },
+    "aw-43211-e8": {
+      "approve": true,
+      "note": "Visible detail: Running wolf"
+    },
+    "aw-6318-c": {
+      "approve": true,
+      "note": "Visible detail: Comic lettering and costume"
+    },
+    "aw-13949-e1": {
+      "approve": true,
+      "note": "Visible detail: Purple boxing gloves",
+      "focus": [
+        0.5,
+        0.28
+      ]
+    },
+    "aw-8697-c": {
+      "approve": true,
+      "note": "Visible detail: Couple against flowers"
+    },
+    "aw-6726-e1": {
+      "approve": true,
+      "note": "Visible detail: Pale hair in monochrome",
+      "focus": [
+        0.63,
+        0.27
+      ]
+    },
+    "aw-5067-e12": {
+      "approve": true,
+      "note": "Visible detail: Long hair and tracksuit",
+      "focus": [
+        0.5,
+        0.26
+      ]
+    },
+    "aw-7996-c": {
+      "approve": true,
+      "note": "Visible detail: Group beneath stars"
+    },
+    "aw-10846-c": {
+      "approve": true,
+      "note": "Visible detail: Two separated profiles"
+    },
+    "aw-7245-e12": {
+      "approve": true,
+      "note": "Visible detail: Orange bob in bloom"
+    },
+    "aw-6203-e5": {
+      "approve": true,
+      "note": "Visible detail: Lens head"
+    },
+    "aw-6061-e4": {
+      "approve": true,
+      "note": "Visible detail: Red horned silhouette"
+    },
+    "aw-4242-e8": {
+      "approve": true,
+      "note": "Visible detail: Portrait and file"
+    },
+    "aw-6742-c": {
+      "approve": true,
+      "note": "Visible detail: Inverted horizon"
+    },
+    "aw-11023-c": {
+      "approve": true,
+      "note": "Visible detail: Stone arches"
+    },
+    "aw-10051-e5": {
+      "approve": true,
+      "note": "Visible detail: Shop sign"
+    },
+    "aw-2649-e8": {
+      "approve": true,
+      "note": "Visible detail: Piano and window"
+    },
+    "aw-7660-e5": {
+      "approve": true,
+      "note": "Visible detail: Bench against stars"
+    },
+    "aw-763-e12": {
+      "exclude": "The blue figure blends into the foliage even at full reveal."
+    },
+    "aw-7657-e12": {
+      "approve": true,
+      "note": "Visible detail: Blade and blonde fringe"
+    },
+    "aw-214-e5": {
+      "approve": true,
+      "note": "Visible detail: Jewel at mouth"
+    },
+    "aw-1165-e1": {
+      "approve": true,
+      "note": "Visible detail: Fearful expression",
+      "focus": [
+        0.48,
+        0.4
+      ]
+    },
+    "aw-1165-e2": {
+      "approve": true,
+      "note": "Visible detail: Skull behind bars"
+    },
+    "aw-1165-e4": {
+      "approve": true,
+      "note": "Visible detail: Round eye in snow"
+    },
+    "aw-1165-c": {
+      "approve": true,
+      "note": "Visible detail: Red duel silhouettes"
+    },
+    "aw-3763-e1": {
+      "approve": true,
+      "note": "Visible detail: Sword and dark fringe"
+    },
+    "aw-5191-e1": {
+      "approve": true,
+      "note": "Visible detail: Campfire group"
+    },
+    "aw-1547-e1": {
+      "approve": true,
+      "note": "Visible detail: Foreshortened weapon"
+    },
+    "aw-1547-e12": {
+      "approve": true,
+      "note": "Visible detail: Searchlight tower"
+    },
+    "aw-49-e1": {
+      "approve": true,
+      "note": "Visible detail: Wide eye and gun",
+      "focus": [
+        0.25,
+        0.3
+      ]
+    },
+    "aw-49-e5": {
+      "approve": true,
+      "note": "Visible detail: Green projectile"
+    },
+    "aw-4900-e8": {
+      "approve": true,
+      "note": "Visible detail: Hunched figure",
+      "focus": [
+        0.5,
+        0.29
+      ]
+    },
+    "aw-13277-e4": {
+      "approve": true,
+      "note": "Visible detail: Credits and ponytail",
+      "focus": [
+        0.72,
+        0.35
+      ]
+    },
+    "aw-10706-c": {
+      "approve": true,
+      "note": "Visible detail: Pink tree"
+    },
+    "aw-7879-e12": {
+      "approve": true,
+      "note": "Visible detail: Red dome"
+    },
+    "ac-69147": {
+      "approve": true,
+      "note": "Visible detail: Glasses and braids"
+    },
+    "ac-66875": {
+      "approve": true,
+      "note": "Visible detail: Bob and sailor uniform"
+    },
+    "aw-354-e1": {
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "aw-5710-e5": {
+      "focus": [
+        0.54,
+        0.38
+      ]
+    },
+    "aw-2035-e1": {
+      "focus": [
+        0.8,
+        0.44
+      ]
+    },
+    "aw-13066-e5": {
+      "focus": [
+        0.65,
+        0.35
+      ]
+    },
+    "aw-13066-e1": {
+      "focus": [
+        0.57,
+        0.34
+      ]
+    },
+    "aw-6244-e5": {
+      "focus": [
+        0.46,
+        0.24
+      ]
+    },
+    "aw-41149-e4": {
+      "focus": [
+        0.73,
+        0.38
+      ]
+    },
+    "aw-759-e5": {
+      "focus": [
+        0.5,
+        0.3
+      ]
+    },
+    "aw-8017-e1": {
+      "focus": [
+        0.5,
+        0.19
+      ]
+    },
+    "aw-296-e1": {
+      "focus": [
+        0.56,
+        0.39
+      ]
+    },
+    "aw-6146-e1": {
+      "focus": [
+        0.61,
+        0.44
+      ]
+    },
+    "aw-8258-e1": {
+      "focus": [
+        0.39,
+        0.38
+      ]
+    },
+    "aw-42040-e5": {
+      "focus": [
+        0.31,
+        0.31
+      ]
+    },
+    "aw-42040-e1": {
+      "focus": [
+        0.48,
+        0.36
+      ]
+    },
+    "aw-43248-e4": {
+      "focus": [
+        0.56,
+        0.41
+      ]
+    },
+    "aw-43248-e1": {
+      "focus": [
+        0.58,
+        0.5
+      ]
+    },
+    "aw-7844-e5": {
+      "focus": [
+        0.37,
+        0.19
+      ]
+    },
+    "aw-42310-e1": {
+      "focus": [
+        0.47,
+        0.32
+      ]
+    },
+    "aw-3761-e5": {
+      "focus": [
+        0.49,
+        0.21
+      ]
+    },
+    "aw-403-e5": {
+      "focus": [
+        0.71,
+        0.16
+      ]
+    },
+    "aw-46170-e4": {
+      "focus": [
+        0.44,
+        0.28
+      ]
+    },
+    "aw-148-e4": {
+      "focus": [
+        0.26,
+        0.2
+      ]
+    },
+    "aw-7669-e5": {
+      "focus": [
+        0.35,
+        0.4
+      ]
+    },
+    "aw-7700-e5": {
+      "focus": [
+        0.26,
+        0.39
+      ]
+    },
+    "aw-7700-e1": {
+      "focus": [
+        0.76,
+        0.27
+      ]
+    },
+    "aw-10706-e1": {
+      "focus": [
+        0.84,
+        0.29
+      ]
+    },
+    "aw-7879-e8": {
+      "focus": [
+        0.47,
+        0.4
+      ]
+    },
+    "aw-7879-e5": {
+      "focus": [
+        0.4,
+        0.24
+      ]
+    },
+    "aw-7675-e1": {
+      "focus": [
+        0.27,
+        0.34
+      ]
+    },
+    "aw-113-e5": {
+      "focus": [
+        0.24,
+        0.29
+      ]
+    },
+    "aw-3899-e1": {
+      "focus": [
+        0.41,
+        0.35
+      ]
+    },
+    "aw-1411-e5": {
+      "focus": [
+        0.33,
+        0.42
+      ]
+    }
+  },
+  "questions": {
+    "set-dna-honey-and-clover": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-7-e5",
+        "aw-7-e1",
+        "aw-7-c"
+      ],
+      "note": "Screen reflection into the small blonde artist, then the outdoor ensemble."
+    },
+    "set-dna-yusibu-i-couldn-t-become-a-hero-so-i-reluctantly-decided-to-get-a-job": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-7725-e1",
+        "aw-7725-e5",
+        "aw-7725-c"
+      ],
+      "note": "Counter exchange into the retail aisle, then the monochrome pair."
+    },
+    "set-dna-gankutsuou-the-count-of-monte-cristo": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-214-e5",
+        "aw-214-e1",
+        "aw-214-c"
+      ],
+      "note": "Jewel at the mouth into the patterned costume, then the ornate ensemble."
+    },
+    "set-dna-planetes": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-296-e5",
+        "aw-296-e1",
+        "aw-296-c"
+      ],
+      "note": "Workshop machinery into the young engineer, then the orbital suit."
+    },
+    "set-dna-the-world-is-still-beautiful": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-8258-e1",
+        "aw-8258-e5",
+        "aw-8258-c"
+      ],
+      "note": "Backlit pair into the green-eyed profile, then the contrasting expressions."
+    },
+    "set-dna-antimagic-academy-35th-test-platoon": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-8669-e5",
+        "aw-8669-e1",
+        "aw-8669-c"
+      ],
+      "note": "Staircase meeting into the red sofa lineup, then the fantasy squad."
+    },
+    "set-dna-ga-rei-zero": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-3763-e5",
+        "aw-3763-e1",
+        "aw-3763-c"
+      ],
+      "note": "Park encounter into the armed duo, then the opposing beasts."
+    },
+    "set-dna-robotics-notes": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-6999-e5",
+        "aw-6999-e1",
+        "aw-6999-c"
+      ],
+      "note": "Screen avatar into the club room, then the platform duo."
+    },
+    "set-dna-servant-x-service": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-7669-e5",
+        "aw-7669-e1",
+        "aw-7669-c"
+      ],
+      "note": "Quiet profile into the service counter, then the office team."
+    },
+    "set-dna-gunslinger-girl": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-113-e5",
+        "aw-113-e1",
+        "aw-113-c"
+      ],
+      "note": "Wooded outing into the suited girl, then the armed group."
+    },
+    "set-dna-ghost-hunt": {
+      "tier": "hard",
+      "clueOrder": [
+        "aw-1411-e5",
+        "aw-1411-e1",
+        "aw-1411-c"
+      ],
+      "note": "School friends into the tense interior, then the supernatural cast."
+    }
+  }
+}

@@ -956,3 +956,5 @@ summary {
 @media(min-height:510px) {
  .compact .game:not(:has(.note)) h1 {display:block;font-size:16px;margin:4px}
 }
+
+.panel small.setup-caption { display: block; margin: 16px 0 8px; }

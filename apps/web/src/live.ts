@@ -15,7 +15,7 @@ const lastRoom = () => { try { return sessionStorage.getItem('aniqRoom') } catch
 
 const texts: Record<string, string> = {
   room_not_found: 'That room does not exist or has closed.', room_full: 'That room is full.', match_in_progress: 'That match has already started.',
-  pool_empty: 'No pictures are available for this match yet.', disconnected: 'Could not reach the server. Try again.', in_match: 'Leave your current match first.'
+  pool_empty: 'No pictures are available for this match yet.', disconnected: 'Could not reach the server. Try again.', timeout: 'The server is not answering. Check your connection and try again.', in_match: 'Leave your current match first.'
 }
 export const client = createAniqClient(location.origin)
 type State = { waiting?: Waiting; user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
@@ -38,7 +38,15 @@ const act = async (run: () => Promise<unknown>) => {
   try { await run() } catch (e) { patch({ error: explain(e) }) } finally { patch({ busy: false }) }
 }
 export const send = (c: Command) => client.send(c)
-const enter = async () => { await enterAgain(); await client.connect() }
+const waking = 'Still connecting. The server may be waking up.'
+/** A stalled request is asked again. The waits add up to a minute, which is how long a sleeping free server takes to wake. */
+const enter = async () => {
+  for (const limit of [10_000, 20_000, 30_000]) {
+    try { await enterAgain(limit); break } catch (e) { if (!(e instanceof AniqError && e.code === 'timeout') || limit === 30_000) throw e; patch({ error: waking }) }
+  }
+  await client.connect()
+  if (state.error === waking) patch({ error: '' })
+}
 
 let startedFor = -1, reviewed = ''
 client.onStatus(status => {
@@ -51,7 +59,7 @@ client.onStatus(status => {
 /** This player's signed progress. A server that lost its records gets it back the next time we introduce ourselves. */
 const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? undefined } catch { return undefined } }
 export const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save) }).catch(() => {})
-export const enterAgain = () => client.guest(state.user.name, state.user.avatarId, savedPlayer())
+export const enterAgain = (limit?: number) => client.guest(state.user.name, state.user.avatarId, savedPlayer(), limit)
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room

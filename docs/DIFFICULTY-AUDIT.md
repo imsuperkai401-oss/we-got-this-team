@@ -69,3 +69,11 @@ Shows with a full match: 199. Empty show-and-difficulty choices: 200 of 597 befo
 | Connecting Images | 72 / 174 / 261 |
 
 BTOOOM!, Noragami, Paranoia Agent and Magical Warfare have their lost sets back. The familiarity of 56 shows is an editorial estimate in `content/curation/30-lesser-known-shows.json`; it moved shows such as Frieren out of Hard. The audit finds 0 clue problems and 0 unfair boards.
+
+## After the 30-dna-review.json visual review
+
+ChatGPT looked at 110 flagged pictures: 106 approved, 2 more excluded, 54 focus points added. Eleven Anime DNA sets were set to Hard by judgement, so Hard DNA is now 133 (94 / 136 / 133). Scenes are 305 / 861 / 1163. The other rows above are unchanged.
+
+The 29 Hard DNA sets of that review were checked on this larger catalogue. All are dealt with the right clue order and key art last. 23 are Hard. Six of the 18 that were already Hard have moved: Solo Leveling and Cyberpunk: Edgerunners to Easy and Golden Kamuy to Medium, because their fame was corrected, and Humanity Has Declined, The Eccentric Family and Yowamushi Pedal to Medium at 57, one point under Hard, because fame is ranked against 160 more shows.
+
+BTOOOM! uses `aw-7113-e3` and `aw-7113-e9` as spare scenes. `aw-7113-e1` stays excluded.

@@ -35,6 +35,8 @@ export type AniqClient = ReturnType<typeof createAniqClient>
 // randomUUID only exists on HTTPS pages and localhost; phones on a home network use plain HTTP.
 const newId = () => [...globalThis.crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('')
 const syncSamples = 5
+/** A stalled phone connection never answers and never fails, so everything short gets a limit. */
+const patience = 12_000
 
 export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) => {
   const http = options.fetch ?? globalThis.fetch.bind(globalThis)
@@ -64,16 +66,22 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
     status = s
     for (const l of [...statusListeners]) l(s)
   }
-  const json = async <T>(path: string, init?: RequestInit): Promise<T> => {
+  const json = async <T>(path: string, init?: RequestInit, limit = patience): Promise<T> => {
+    const stop = new AbortController(), timer = limit ? setTimeout(() => stop.abort(), limit) : undefined
+    try { return await ask<T>(path, { ...init, signal: stop.signal }) } catch (e) {
+      throw stop.signal.aborted ? new AniqError('timeout', 'The server did not answer in time', true) : e
+    } finally { clearTimeout(timer) }
+  }
+  const ask = async <T>(path: string, init: RequestInit): Promise<T> => {
     const res = await http(new URL(path, base), {
       credentials: 'same-origin', ...init,
-      headers: { ...(init?.body ? { 'content-type': 'application/json' } : {}), ...init?.headers }
+      headers: { ...(init.body ? { 'content-type': 'application/json' } : {}), ...init.headers }
     })
-    const body = await res.json().catch(() => null) as { code?: string; message?: string } | null
+    const body = await res.json().catch(e => { if (init.signal?.aborted) throw e; return null }) as { code?: string; message?: string } | null
     if (!res.ok) throw new AniqError(body?.code ?? `http_${res.status}`, body?.message ?? res.statusText, res.status >= 500 || res.status === 429)
     return body as T
   }
-  const post = <T>(path: string, body: unknown, method = 'POST') => json<T>(path, { method, body: JSON.stringify(body) })
+  const post = <T>(path: string, body: unknown, method = 'POST', limit?: number) => json<T>(path, { method, body: JSON.stringify(body) }, limit)
 
   const receive = (data: unknown) => {
     let m: unknown
@@ -134,6 +142,7 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
     const s = openSocket(url.href, protocol)
     socket = s
     let ready = false
+    const slow = setTimeout(() => { s.close(); s.onclose?.({}) }, patience) // a stalled socket may not even report that it closed
     s.onmessage = e => { if (socket === s) receive(e.data) }
     s.onerror = () => {}
     s.onopen = async () => {
@@ -143,7 +152,7 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
           await transmit({ type: 'resume', code: room.code, lastRevision: room.revision, requestId: newId() })
             .catch((e: AniqError) => { if (e.code === 'room_not_found' || e.code === 'not_member') room = null; else throw e })
         }
-        ready = true; attempts = 0
+        ready = true; attempts = 0; clearTimeout(slow)
         setStatus('online')
         // Unanswered commands keep their requestId, so the server can deduplicate them.
         for (const p of pending.values()) { p.sent = true; s.send(JSON.stringify(p.message)) }
@@ -151,6 +160,7 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
       } catch (e) { s.close(); reject(e) }
     }
     s.onclose = e => {
+      clearTimeout(slow)
       if (socket !== s) return
       socket = null
       for (const [id, p] of pending) {
@@ -173,7 +183,7 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
 
   return {
     /** Create or refresh the guest session. Call before connect(). `save` brings back a player this server no longer knows. */
-    guest: (name: string, avatarId: string, save?: string) => post<GuestReply>('/api/v1/guest', { name, avatarId, ...(save ? { save } : {}) }),
+    guest: (name: string, avatarId: string, save?: string, limit?: number) => post<GuestReply>('/api/v1/guest', { name, avatarId, ...(save ? { save } : {}) }, 'POST', limit),
     connect(): Promise<void> {
       if (status === 'online') return Promise.resolve()
       if (status === 'connecting' && opening) return opening
@@ -199,7 +209,7 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
       const key = `${kind}/${version}`
       let hit = catalogues.get(key)
       if (!hit) {
-        hit = json<unknown>(`/api/v1/catalogues/${key}`).then(c => {
+        hit = json<unknown>(`/api/v1/catalogues/${key}`, undefined, 0).then(c => {
           if (!isSearchCatalogue(c) || c.version !== version || c.kind !== kind) throw new AniqError('bad_catalogue', 'Catalogue mismatch', true)
           return c
         })

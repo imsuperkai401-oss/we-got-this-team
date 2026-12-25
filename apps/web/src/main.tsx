@@ -70,7 +70,7 @@ function App() {
     <label className="glass level pick focus-setup"><small className="over">Show</small><select aria-label="Show" value={user.series} onChange={e => save({ series: e.target.value })}>
       {!series.some(s=>s.id===user.series) && <option value={user.series} disabled>Choose a show</option>}
       {series.map(s => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
-    <small className="ice">Character difficulty</small>
+    <small className="ice setup-caption">Character difficulty</small>
     {difficulty}
     </>}
     {message && <div role="status" className={blocked ? 'gold' : 'note'} style={{fontSize:14,lineHeight:1.4,marginBottom:10}}>{message}</div>}
@@ -92,7 +92,7 @@ function App() {
           <button className="primary" disabled={busy || empty || blocked} onClick={() => { ping(); void createRoom(true) }}><ScanSearch />Create room</button><button className="glass" hidden={!modeInfo(user.mode).still} disabled={busy || empty || blocked} onClick={() => { ping(); void createRoom(false) }}><Image />Full pictures only</button>
           <form onSubmit={e => { e.preventDefault(); void joinRoom(new FormData(e.currentTarget).get('code') as string) }}><input name="code" className="join" aria-label="Room code" placeholder="Code" maxLength={6} minLength={6} required autoComplete="off" autoCapitalize="characters" /><button className="primary" aria-label="Join room" disabled={busy}><ArrowRight /></button></form></>}
         {page === 'Play a Bot' && <><div className="bot-intro"><img src="/bot.webp" alt="" /><p>Your rival sees the same clues and races the same clock.</p></div>{chooser}
-          <small className="gold">Bot skill</small>
+          <small className="gold setup-caption">Bot skill</small>
           {([['easy', 'Easy', 'Slow, and misses a lot'], ['normal', 'Normal', 'A fair fight'], ['hard', 'Hard', 'Fast, and knows most shows']] as const).map(([level, name, about]) => <button key={level} className={'level ' + (level === 'normal' ? 'primary' : 'glass')} disabled={busy || empty || blocked} onClick={() => { ping(); void playBot(level) }}><Bot />{name}<small>{about}</small></button>)}</>}
         {page === 'Game modes' && <><p>{modeInfo(user.mode).fixed ? `${modes[user.mode].name} sets its own difficulty.` : 'Choose a difficulty, then a mode.'}</p>
           {!modeInfo(user.mode).fixed && difficulty}

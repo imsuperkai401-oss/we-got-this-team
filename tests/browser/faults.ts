@@ -90,7 +90,7 @@ const checks: Record<string, () => Promise<string>> = {
   },
   /** Server-side view: from asking a question until the player proves it is ready. The bot is ready after 50 ms. */
   async 'cold and warm loading'() {
-    const app = await serve({ revealMs: 1500, questionMs: 4000, leadMs: 200 })
+    const app = await serve({ revealMs: 1500, questionMs: 2000, leadMs: 200 })
     try {
       const p = await open(app.url, { net: { latency: 40, mbps: 10 } }), took: number[] = []
       let asked = '', since = 0
@@ -111,9 +111,11 @@ const checks: Record<string, () => Promise<string>> = {
     try {
       const p = await open(app.url, { net: { latency: 60, mbps: 10 } }); await bot(p); await running(p)
       const src = await p.page.locator('.shot.on img').getAttribute('src'), q = questionOf(content.current, [/([0-9a-f]{32})/.exec(src)![1]!]), box = p.page.getByRole('combobox')
+      // Two shows can each have a Shiro, so the right one is picked by name and show.
+      const entry = content.current.catalogues[q.target]!.entries.find(e => q.acceptedIds.includes(e.id))!, right = p.page.getByRole('option').filter({ hasText: entry.label }).filter({ hasText: entry.detail ?? '' }).first()
       for (const t of ['bleach', 'monster', 'k-on', 'toradora', 'clannad', 'slam dunk']) { await box.fill(t); await box.press('Enter'); await box.press('Enter') }
-      await box.fill(q.answer); await p.page.getByRole('option').filter({ hasText: q.answer }).first().waitFor()
-      for (let i = 0; i < 20 && !await p.page.getByText(/✓ Locked/).count() && !await p.page.locator('h1', { hasText: q.answer }).count(); i++) { await box.fill(q.answer, { timeout: 1000 }).catch(() => {}); await p.page.getByRole('option').filter({ hasText: q.answer }).first().click({ timeout: 1000 }).catch(() => {}); await p.page.waitForTimeout(100) }
+      await box.fill(entry.label); await right.waitFor()
+      for (let i = 0; i < 20 && !await p.page.getByText(/✓ Locked/).count() && !await p.page.locator('h1', { hasText: q.answer }).count(); i++) { await box.fill(entry.label, { timeout: 1000 }).catch(() => {}); await right.click({ timeout: 1000 }).catch(() => {}); await p.page.waitForTimeout(100) }
       const shown = await p.page.getByText(/Locked · \+\d+/).textContent().catch(() => ''); assert.deepEqual(p.problems, [])
       await p.page.locator('.row .ice', { hasText: /Correct \+/ }).waitFor()
       const paid = /\+(\d+)/.exec(await p.page.locator('.row .ice', { hasText: /Correct \+/ }).textContent())![1]
@@ -139,6 +141,17 @@ const checks: Record<string, () => Promise<string>> = {
       await app.stop(); await p.page.getByText('Reconnecting · keeping your seat…').waitFor(); app = await serve({}, port)
       await p.page.getByText('The server restarted').waitFor(); await p.page.getByRole('button', { name: /^Easy/ }).click(); await running(p)
       return 'returned to the menu with an explanation, then started a new match'
+    } finally { await app.stop() }
+  },
+  /** A stalled phone connection neither answers nor fails. The buttons must not stay dead. */
+  async 'request that never answers'() {
+    const app = await serve()
+    try {
+      let asked = 0
+      const p = await open(app.url, { before: page => page.route('**/api/v1/guest', (r: any) => asked++ ? setTimeout(() => r.continue(), 1500) : undefined) })
+      await bot(p); await p.page.getByText('Still connecting').waitFor(); await running(p)
+      assert.equal(asked, 2); assert.equal(await p.page.getByText('Still connecting').count(), 0); assert.deepEqual(p.problems, [])
+      return 'the stalled request was asked again after 10 s and the match started'
     } finally { await app.stop() }
   },
   /** Every deploy on a free host does this: the same address, with an empty disk. */
