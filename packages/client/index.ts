@@ -168,7 +168,10 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
           pending.delete(id); p.reject(new AniqError('disconnected', 'Connection closed', true, id))
         }
       }
-      if (e?.code === 4001) { closed = true; setStatus('replaced') } else setStatus('offline')
+      if (e?.code === 4001) { closed = true; setStatus('replaced') } else {
+        if (e?.code === 4003) closed = true // signed out, so trying again would only be refused
+        setStatus('offline')
+      }
       if (closed || options.reconnect === false) {
         for (const [id, p] of pending) { pending.delete(id); p.reject(new AniqError('disconnected', 'Connection closed', true, id)) }
       } else if (ready || attempts > 0) retry()
@@ -182,8 +185,8 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
   }
 
   return {
-    /** Create or refresh the guest session. Call before connect(). `save` brings back a player this server no longer knows. */
-    guest: (name: string, avatarId: string, save?: string, limit?: number) => post<GuestReply>('/api/v1/guest', { name, avatarId, ...(save ? { save } : {}) }, 'POST', limit),
+    /** Create or refresh the guest session. Call before connect(). `save` brings back a player this server no longer knows. An account keeps its own name and avatar unless `edit` is set. */
+    guest: (name: string, avatarId: string, save?: string, limit?: number, edit = false) => post<GuestReply>('/api/v1/guest', { name, avatarId, ...(save ? { save } : {}), ...(edit ? { edit } : {}) }, 'POST', limit),
     connect(): Promise<void> {
       if (status === 'online') return Promise.resolve()
       if (status === 'connecting' && opening) return opening

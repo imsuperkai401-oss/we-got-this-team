@@ -98,6 +98,15 @@ With `ANIQ_PASSWORD` set, every page, picture, API call and socket needs a cooki
 3. Responsive sources inside `Asset`.
 4. `Room.requestedCount`, so the lobby can show the requested and available lengths separately.
 
+## Accounts, statistics and friends
+
+Types are in `aniq-social-v1.ts`; calls, errors and events in [SOCIAL-FRONTEND-HANDOFF.md](SOCIAL-FRONTEND-HANDOFF.md). The match contract is unchanged. Additions that touch it:
+
+- The match socket closes with code **4003** when its session has ended. The client does not reconnect.
+- `join` answers `room_not_found` between players who have blocked each other, and Quick Match never pairs them.
+- An accepted invitation opens a room only those two can join, like a Quick Match.
+- For an account `GET /me/save` returns `save: null`, because a signed copy in a browser would open the account without its password.
+
 ## Known limits
 
 - **Casual only.** Images are preloaded and have permanent hashed URLs, so a determined player could inspect later clues or build a picture-to-answer list.

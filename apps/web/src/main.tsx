@@ -2,6 +2,7 @@ import { rulesFor } from './modes.ts'
 import type { AvailabilityReply } from '../../../packages/contracts/index.ts'
 import {SearchActivity} from './Discovery.tsx'
 import {Count,Prize,useLooks,Review,Breakdown,RecordPage} from './Record.tsx'
+import { AccountPanel, FriendsPage, IncomingInvite, StatsMore } from './Social.tsx'
 import {Identity,Portrait,Title} from './Identity.tsx'
 import { ModeIcon } from './ModeIcon.tsx'
 // AniQ production screens. Visual design by ChatGPT (Lunar Glass); live data from the AniQ server.
@@ -83,6 +84,7 @@ function App() {
     <div className={'scene ' + (!home ? 'dim' : '')}>{stars}</div>
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting · keeping your seat…'}</div>}
     <header><button aria-label="AniQ home" disabled={active} onClick={() => go('Play')}><Brand /></button>{!active && <nav>{tabs.map(([label, Icon]) => <button key={label} className={page === label ? 'on' : ''} onClick={() => go(label)}><Icon size={20} />{label}</button>)}</nav>}<div className="profile">{!active && <button aria-label="Settings" className="circle" onClick={() => go('Settings')}><Settings size={20} /></button>}<button disabled={active} aria-label="Edit player" onClick={()=>go('Profile')}><Portrait id={user.avatarId}/></button></div></header>
+    {!on && <IncomingInvite />}
     <main>{room ? on ? <Duel room={room} /> : <section className="panel">{room.phase === 'lobby' ? <Lobby room={room} busy={busy} /> : room.phase === 'wager' ? <Wager room={room} /> : <Results room={room} review={review} busy={busy} />}</section>
       : queue !== 'idle' ? <section className="panel search"><div className="radar"><Portrait id={user.avatarId}/></div><h2>Finding a rival</h2><SearchActivity/><button className="primary" disabled={busy} onClick={() => { ping(); void playBot('normal') }}><Bot />Play a bot instead</button><button className="glass" onClick={leave}>Cancel</button></section>
       : home ? <section className="menu"><Brand /><div className="tag">Every frame counts.</div>
@@ -103,10 +105,12 @@ function App() {
           {!modeInfo(user.mode).fixed && difficulty}
           {modeInfo(user.mode).pictures && <div className="segments" role="group" aria-label="Pictures">{pictures.filter(p => p !== 'all' || user.mode !== 'mastery').map(p => <button key={p} aria-pressed={user.pictures === p || (user.mode === 'mastery' && p === 'shows' && user.pictures === 'all')} onClick={() => save({ pictures: p })}>{p === 'all' ? 'Everything' : p}</button>)}</div>}
           {offered.map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
-        {page === 'Profile' && <><Identity done={()=>go('Play')}/><button className="glass" onClick={()=>go('Stats')}>Performance &amp; history</button><button className="glass" onClick={()=>go('Index')}>Index progression</button></>}
+        {page === 'Profile' && <><Identity done={()=>go('Play')}/><button className="glass" onClick={()=>go('Account')}>Account</button><button className="glass" onClick={()=>go('Friends')}>Friends &amp; rivals</button><button className="glass" onClick={()=>go('Stats')}>Performance &amp; history</button><button className="glass" onClick={()=>go('Index')}>Index progression</button></>}
         {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button>{typeof navigator.vibrate==='function'&&<button className="glass" onClick={()=>{save({haptics:!user.haptics});if(!user.haptics)navigator.vibrate(24)}}>Vibration · {user.haptics?'On':'Off'}</button>}</>}
         {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}{!!collection?.characters.length && <><h2>Characters · {collection.characters.length}</h2>{collection.characters.map(c => <div className="item" key={c.id}>{c.label}</div>)}</>}</>}
-        {page === 'Stats' && <RecordPage/>}
+        {page === 'Account' && <AccountPanel/>}
+        {page === 'Friends' && <FriendsPage account={()=>go('Account')}/>}
+        {page === 'Stats' && <><RecordPage/><StatsMore/></>}
       </section>}</main></div>
 }
 const lobbyNotes: Record<string, string> = { pool_empty: 'No pictures match this room.', prepare_timeout: 'A player’s pictures did not load in time. Ready up to try again.', boss_unavailable: 'No boss is available.', revenge_unavailable: 'Revenge needs shows you missed in an earlier match. Play a couple of matches in another mode first.', daily_blocked: 'A spoiler filter blocks today’s pictures.' }

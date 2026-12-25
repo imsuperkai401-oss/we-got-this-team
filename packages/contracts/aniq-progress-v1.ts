@@ -5,7 +5,8 @@ export type Slot = 'avatar' | 'frame' | 'banner' | 'badge' | 'title'
 export type Equipped = Record<Slot, string | null>
 /** How an item is earned. Nothing is ever sold. */
 export type Unlock = { by: 'starter' } | { by: 'level'; level: number } | { by: 'achievement'; achievement: string }
-export type Cosmetic = { id: string; slot: Slot; name: string; unlock: Unlock }
+export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
+export type Cosmetic = { id: string; slot: Slot; name: string; unlock: Unlock; /** How hard it is to earn. */ rarity: Rarity }
 /** `into` and `needed` describe the bar towards the next level. */
 export type Level = { level: number; xp: number; into: number; needed: number }
 export type Tally = { answered: number; correct: number; accuracy: number; averageMs: number | null }
@@ -25,11 +26,12 @@ export type Progress = {
   modes: Partial<Record<Mode, { played: number; wins: number }>>
   days: { streak: number; best: number }
   daily: { date: string; resetsAt: number; challenges: Challenge[]; /** Share of match XP the next match pays, 1 down to 0.1. */ matchXp: number }
+  weekly: { /** The Monday it began, UTC. */ week: string; resetsAt: number; challenges: Challenge[] }
   achievements: Achievement[]
   equipped: Equipped
 }
 /** GET /api/v1/me/inventory */
-export type Inventory = { items: (Cosmetic & { owned: boolean })[]; equipped: Equipped }
+export type Inventory = { items: (Cosmetic & { owned: boolean; /** Ready to show, for example "Reach level 5". */ requirement: string; progress: { have: number; goal: number } })[]; equipped: Equipped }
 /** PUT /api/v1/me/equipped takes any slots to change and answers with Inventory. */
 export type EquipRequest = Partial<Equipped>
 
@@ -41,12 +43,13 @@ export type HistoryEntry = {
 }
 export type History = { matches: HistoryEntry[] }
 
-export type RewardLine = { kind: 'answers' | 'unaided' | 'finished' | 'win' | 'draw' | 'first_today' | 'challenge' | 'all_challenges'; label: string; xp: number }
+export type RewardLine = { kind: 'answers' | 'unaided' | 'finished' | 'win' | 'draw' | 'first_today' | 'challenge' | 'all_challenges' | 'weekly'; label: string; xp: number }
 /** GET /api/v1/matches/{matchId}/rewards. Ready as soon as the room reaches results or cancelled. */
 export type Rewards = {
   matchId: string; result: Result; xp: number; lines: RewardLine[]
   before: Level; after: Level
   challenges: Challenge[]
+  weekly?: Challenge[]
   achievements: { id: string; name: string; about: string }[]
   unlocked: Cosmetic[]
 }

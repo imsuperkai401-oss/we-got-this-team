@@ -7,6 +7,7 @@ import { test } from 'node:test'
 import type { HistoryEntry, Inventory, LiveMatch, MatchEvent, MatchReview, Progress, Rewards, SaveReply } from '../packages/contracts/index.ts'
 import { duel } from '../packages/contracts/index.ts'
 import { createMatchEvents, matchStats } from '../packages/client/events.ts'
+import { rollbacks } from '../apps/server/src/schema.ts'
 import { cosmetics, emptyProfile, feats, levelOf, tasks, xpFor } from '../packages/rules/progression.ts'
 import type { Profile } from '../packages/rules/progression.ts'
 import { applyMatch, equip, tasksFor } from '../apps/server/src/progress.ts'
@@ -87,7 +88,7 @@ test('a saved match is recorded once, however often it is reported', () => {
 test('an older database gains progression without losing anything', () => {
   const dir = mkdtempSync(join(tmpdir(), 'aniq-')), file = join(dir, 'x.sqlite')
   let store = new Store(file); const { guest } = store.createGuest('Old', 'fox'); store.close()
-  const raw = new DatabaseSync(file); raw.exec('ALTER TABLE attempts DROP COLUMN wrongs; ALTER TABLE attempts DROP COLUMN mode; ALTER TABLE attempts DROP COLUMN duration; ALTER TABLE attempts DROP COLUMN reliable; DROP TABLE profiles; DROP TABLE history; DROP INDEX attempts_match; DROP INDEX attempts_question; PRAGMA user_version=1'); raw.close()
+  const raw = new DatabaseSync(file); raw.exec(rollbacks[4]!); raw.exec('ALTER TABLE attempts DROP COLUMN wrongs; ALTER TABLE attempts DROP COLUMN mode; ALTER TABLE attempts DROP COLUMN duration; ALTER TABLE attempts DROP COLUMN reliable; DROP TABLE profiles; DROP TABLE history; DROP INDEX attempts_match; DROP INDEX attempts_question; PRAGMA user_version=1'); raw.close()
   store = new Store(file); assert.equal((store as any).one('SELECT name FROM players WHERE id=?', guest.id).name, 'Old'); assert.equal(store.profile(guest.id).xp, 0)
   store.close(); rmSync(dir, { recursive: true })
 })

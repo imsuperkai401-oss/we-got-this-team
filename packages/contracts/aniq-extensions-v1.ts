@@ -8,7 +8,7 @@ export const extensions = 'aniq.ext.v1' as const
 export type CatalogueManifest = Partial<Record<'anime' | 'character' | 'place' | 'object', string>>
 
 /** POST /api/v1/guest response */
-export type GuestReply = { playerId: string; name: string; avatarId: string }
+export type GuestReply = { playerId: string; name: string; avatarId: string; /** Set when signed in to an account. `name` and `avatarId` are then the account's own; send `edit: true` to change them. */ username?: string }
 
 /** GET /api/v1/upcoming. Opaque images for the next questions of the caller's live match. */
 export type Upcoming = { matchId: string | null; assets: Asset[] }

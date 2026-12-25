@@ -1,6 +1,6 @@
 // Applies one finished match to one player's profile. No storage and no clock here, so every rule can be tested directly.
 import type { Challenge, Equipped, HistoryEntry, Inventory, MatchReview, Mode, Progress, RewardLine, Rewards, Tally, Tier } from '../../../packages/contracts/index.ts'
-import { cosmetics, defaultLook, fatigue, feats, levelOf, owns, tasks, xpFor } from '../../../packages/rules/progression.ts'
+import { cosmetics, defaultLook, fatigue, feats, levelOf, owns, requirementOf, tasks, weeklyTasks, xpFor } from '../../../packages/rules/progression.ts'
 import type { Count, Deed, Profile } from '../../../packages/rules/progression.ts'
 import { isBot } from './bot.ts'
 import { seeded, shuffle } from './deck.ts'
@@ -13,12 +13,19 @@ const challenges = (p: Profile, date: string): Challenge[] => tasksFor(date).map
   const progress = p.today.date === date ? Math.min(t.goal, p.today.challenges[t.id] ?? 0) : 0
   return { id: t.id, name: t.name, goal: t.goal, progress, done: progress >= t.goal, xp: xpFor.challenge }
 })
+/** The Monday of that week, UTC. */
+export const weekOf = (at: number) => { const d = Math.floor(at / 86_400_000); return dayOf((d - (d + 3) % 7) * 86_400_000) }
+export const weeklyFor = (week: string) => { const t = [...weeklyTasks]; shuffle(t, seeded(`weekly:${week}`)); return t.slice(0, 3) }
+const weekly = (p: Profile, week: string): Challenge[] => weeklyFor(week).map(t => {
+  const progress = p.week.id === week ? Math.min(t.goal, p.week.challenges[t.id] ?? 0) : 0
+  return { id: t.id, name: t.name, goal: t.goal, progress, done: progress >= t.goal, xp: xpFor.weekly }
+})
 const count = (into: Record<string, Count>, key: string, a: Answer) => {
   const c = into[key] ??= { answered: 0, correct: 0, ms: 0 }
   c.answered++; if (a.result === 'correct') { c.correct++; c.ms += a.elapsed ?? 0 }
 }
 
-export const applyMatch = (old: Profile, review: MatchReview, id: string, answers: Answer[], shows: number, tower: number): { profile: Profile; rewards: Rewards; entry: HistoryEntry } => {
+export const applyMatch = (old: Profile, review: MatchReview, id: string, answers: Answer[], shows: number, tower: number, calibrated = false): { profile: Profile; rewards: Rewards; entry: HistoryEntry } => {
   const p = structuredClone(old), before = levelOf(p.xp), date = dayOf(review.finishedAt), lines: RewardLine[] = []
   const me = review.players.find(x => x.id === id)!, rival = review.players.filter(x => x.id !== id).sort((a, b) => b.score - a.score)[0]
   const won = review.winnerIds.includes(id), result = !review.contest ? 'void' : won ? review.winnerIds.length > 1 ? 'draw' : 'win' : 'loss'
@@ -37,6 +44,10 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
   if (quick.length) p.fastest = Math.min(p.fastest ?? Infinity, ...quick)
   p.shows = shows; p.tower = Math.max(p.tower, tower)
 
+  if (calibrated) p.calibrated = 1
+
+  const week = weekOf(review.finishedAt)
+  if (p.week.id !== week) p.week = { id: week, challenges: {} }
   if (p.today.date !== date) p.today = { date, matches: 0, rivals: {}, challenges: {} }
   /** Taking part means answering something: idling, or leaving, earns nothing and does not count towards a streak. */
   const took = !me.forfeited && right.length > 0
@@ -47,6 +58,7 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
       const m = p.modes[review.rules.mode] ??= { played: 0, wins: 0 }; m.played++; if (result === 'win') m.wins++
       if (review.questions.length >= 8 && answers.length >= 8 && right.length === answers.length) p.flawless++
       if (result === 'win' && !bot && (review.awards.biggestComeback?.deficit ?? 0) >= 200 && review.awards.biggestComeback!.playerId === id) p.comebacks++
+      if (rival && !bot && !p.met.includes(rival.id) && p.met.length < 100) p.met.push(rival.id)
       if (review.rules.mode === 'daily' && review.daily?.firstAttempt) p.dailies++
     }
   }
@@ -80,6 +92,11 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
         if (had < t.goal && now >= t.goal) pay('challenge', t.name, xpFor.challenge)
       }
       if (was < list.length && list.every(t => p.today.challenges[t.id]! >= t.goal)) pay('all_challenges', 'All of today’s challenges', xpFor.allChallenges)
+      for (const t of weeklyFor(week)) {
+        const had = p.week.challenges[t.id] ?? 0, now = Math.min(t.goal, t.best ? Math.max(had, t.gain(deed)) : had + t.gain(deed))
+        p.week.challenges[t.id] = now
+        if (had < t.goal && now >= t.goal) { p.weeklies++; pay('weekly', t.name, xpFor.weekly) }
+      }
     }
   }
   const xp = lines.reduce((n, l) => n + l.xp, 0), had = new Set(cosmetics.filter(c => owns(old, c)).map(c => c.id))
@@ -89,7 +106,7 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
   return {
     profile: p,
     rewards: {
-      matchId: review.matchId, result, xp, lines, before, after: levelOf(p.xp), challenges: challenges(p, date),
+      matchId: review.matchId, result, xp, lines, before, after: levelOf(p.xp), challenges: challenges(p, date), weekly: weekly(p, week),
       achievements: earned.map(({ id, name, about }) => ({ id, name, about })), unlocked: cosmetics.filter(c => !had.has(c.id) && owns(p, c))
     },
     entry: {
@@ -112,11 +129,12 @@ export const progressView = (playerId: string, p: Profile, now: number): Progres
     genres: tallies(p.genres), formats: tallies(p.formats), modes: p.modes as Progress['modes'],
     days: { streak: [date, yesterday].includes(p.days.last) ? p.days.streak : 0, best: p.days.best },
     daily: { date, resetsAt: Date.parse(`${date}T00:00:00Z`) + 86_400_000, challenges: challenges(p, date), matchXp: fatigue(fresh ? p.today.matches : 0) },
+    weekly: { week: weekOf(now), resetsAt: Date.parse(`${weekOf(now)}T00:00:00Z`) + 7 * 86_400_000, challenges: weekly(p, weekOf(now)) },
     achievements: feats.map(f => ({ id: f.id, name: f.name, about: f.about, goal: f.goal, progress: Math.min(f.goal, f.value(p)), earnedAt: p.achievements[f.id] ?? null })),
     equipped: lookOf(p)
   }
 }
-export const inventoryView = (p: Profile): Inventory => ({ items: cosmetics.map(c => ({ ...c, owned: owns(p, c) })), equipped: lookOf(p) })
+export const inventoryView = (p: Profile): Inventory => ({ items: cosmetics.map(c => ({ ...c, owned: owns(p, c), ...requirementOf(p, c) })), equipped: lookOf(p) })
 /** Returns what is wrong with the request, or null after applying it. */
 export const equip = (p: Profile, change: Record<string, unknown>): string | null => {
   const next = { ...p.equipped }

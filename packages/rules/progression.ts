@@ -1,5 +1,5 @@
 // Progression rules: levels, XP, achievements, challenges and unlocks. Pure data and functions, shared by server and app.
-import type { Cosmetic, Level, Slot, Tier, Unlock } from '../contracts/index.ts'
+import type { Cosmetic, Level, Rarity, Slot, Tier, Unlock } from '../contracts/index.ts'
 
 /** What a player has done. Stored as one JSON document per player, so new counters need no migration. */
 export type Profile = {
@@ -7,18 +7,23 @@ export type Profile = {
   played: number; wins: number; losses: number; draws: number; botWins: number; hardBotWins: number
   answered: number; correct: number; unaided: number; hard: number; characters: number; shows: number
   msTotal: number; fastest: number | null; run: number; bestRun: number
-  flawless: number; comebacks: number; dailies: number; tower: number
+  flawless: number; comebacks: number; dailies: number; tower: number; weeklies: number
+  /** Real people met in finished matches, at most 100. */
+  met: string[]
+  /** 1 once Anime IQ has stopped being provisional. */
+  calibrated: number
   genres: Record<string, Count>; formats: Record<string, Count>; modes: Record<string, { played: number; wins: number }>
   days: { last: string; streak: number; best: number }
   today: { date: string; matches: number; rivals: Record<string, number>; challenges: Record<string, number> }
+  week: { id: string; challenges: Record<string, number> }
   achievements: Record<string, number>
   equipped: Partial<Record<Slot, string | null>>
 }
 export type Count = { answered: number; correct: number; ms: number }
 export const emptyProfile = (): Profile => ({
   xp: 0, played: 0, wins: 0, losses: 0, draws: 0, botWins: 0, hardBotWins: 0, answered: 0, correct: 0, unaided: 0, hard: 0, characters: 0, shows: 0,
-  msTotal: 0, fastest: null, run: 0, bestRun: 0, flawless: 0, comebacks: 0, dailies: 0, tower: 1, genres: {}, formats: {}, modes: {},
-  days: { last: '', streak: 0, best: 0 }, today: { date: '', matches: 0, rivals: {}, challenges: {} }, achievements: {}, equipped: {}
+  msTotal: 0, fastest: null, run: 0, bestRun: 0, flawless: 0, comebacks: 0, dailies: 0, tower: 1, weeklies: 0, met: [], calibrated: 0, genres: {}, formats: {}, modes: {},
+  days: { last: '', streak: 0, best: 0 }, today: { date: '', matches: 0, rivals: {}, challenges: {} }, week: { id: '', challenges: {} }, achievements: {}, equipped: {}
 })
 
 /** Level 2 takes 100 XP; each later level takes 25 more, up to 500. A typical match pays 60 to 110. */
@@ -29,7 +34,7 @@ export const levelOf = (xp: number): Level => {
 }
 export const xpFor = {
   correct: { easy: 4, medium: 6, hard: 10 } satisfies Record<Tier, number>,
-  unaided: 2, finished: 15, win: 25, draw: 12, firstToday: 30, challenge: 40, allChallenges: 30,
+  unaided: 2, finished: 15, win: 25, draw: 12, firstToday: 30, challenge: 40, allChallenges: 30, weekly: 100,
   botWin: { easy: 5, normal: 10, hard: 15 } as Record<string, number>,
   /** A picture this player has already named pays a quarter. */
   repeat: 0.25,
@@ -61,6 +66,18 @@ export const tasks: Task[] = [
   { id: 'genres-4', name: 'Solve 4 genres in one match', goal: 4, gain: d => d.genres, best: true }
 ]
 
+/** Three are drawn for everyone each week, Monday to Sunday UTC. About ten matches finish all of them, on any days, against anyone or a bot. */
+export const weeklyTasks: Task[] = [
+  { id: 'week-correct-50', name: 'Get 50 answers right', goal: 50, gain: d => d.correct },
+  { id: 'week-hard-12', name: 'Solve 12 hard pictures', goal: 12, gain: d => d.hard },
+  { id: 'week-unaided-25', name: 'Solve 25 pictures before a hint', goal: 25, gain: d => d.unaided },
+  { id: 'week-characters-15', name: 'Name 15 characters', goal: 15, gain: d => d.characters },
+  { id: 'week-wins-5', name: 'Win 5 matches', goal: 5, gain: d => d.won ? 1 : 0 },
+  { id: 'week-matches-10', name: 'Finish 10 matches', goal: 10, gain: d => d.correct ? 1 : 0 },
+  { id: 'week-run-6', name: 'Get 6 right in a row in one match', goal: 6, gain: d => d.run, best: true },
+  { id: 'week-score-1000', name: 'Score 1,000 in one match', goal: 1000, gain: d => d.score, best: true }
+]
+
 type Feat = { id: string; name: string; about: string; goal: number; value: (p: Profile) => number }
 export const feats: Feat[] = [
   { id: 'first-win', name: 'First Light', about: 'Win a match', goal: 1, value: p => p.wins + p.botWins },
@@ -85,11 +102,21 @@ export const feats: Feat[] = [
   { id: 'daily-7', name: 'Regular', about: 'Play 7 Daily Duels', goal: 7, value: p => p.dailies },
   { id: 'days-3', name: 'Three Nights', about: 'Play 3 days in a row', goal: 3, value: p => p.days.best },
   { id: 'days-7', name: 'Full Moon', about: 'Play 7 days in a row', goal: 7, value: p => p.days.best },
-  { id: 'tower-1', name: 'Summit', about: 'Clear a tower section', goal: 11, value: p => p.tower }
+  { id: 'tower-1', name: 'Summit', about: 'Clear a tower section', goal: 11, value: p => p.tower },
+  { id: 'rival-25', name: 'Old Rivals', about: 'Beat real people 25 times', goal: 25, value: p => p.wins },
+  { id: 'met-5', name: 'Good Company', about: 'Finish matches against 5 different people', goal: 5, value: p => p.met.length },
+  { id: 'weekly-10', name: 'Steady Hand', about: 'Complete 10 weekly challenges', goal: 10, value: p => p.weeklies },
+  { id: 'calibrated', name: 'Connoisseur', about: 'Answer enough for a settled Anime IQ', goal: 1, value: p => p.calibrated }
 ]
 
 const starter: Unlock = { by: 'starter' }, level = (n: number): Unlock => ({ by: 'level', level: n }), feat = (id: string): Unlock => ({ by: 'achievement', achievement: id })
-const item = (slot: Slot, key: string, name: string, unlock: Unlock): Cosmetic => ({ id: `${slot}-${key}`, slot, name, unlock })
+/** Rarity follows effort: the level needed, or how long the achievement takes. It never changes what an item does. */
+const rarities: Record<string, Rarity> = {
+  'first-win': 'common', 'correct-50': 'common', 'days-3': 'common', 'rival-5': 'uncommon', 'hard-bot': 'uncommon', 'wins-10': 'uncommon', 'fast-2s': 'uncommon', 'met-5': 'uncommon', 'shows-25': 'uncommon', 'daily-7': 'uncommon',
+  'correct-1000': 'legendary', 'wins-50': 'legendary', 'shows-100': 'epic', 'rival-25': 'epic', 'weekly-10': 'epic', 'flawless': 'epic', 'days-7': 'epic', 'correct-250': 'rare'
+}
+const rarityOf = (u: Unlock): Rarity => u.by === 'starter' ? 'common' : u.by === 'achievement' ? rarities[u.achievement] ?? 'rare' : u.level < 5 ? 'uncommon' : u.level < 12 ? 'rare' : u.level < 25 ? 'epic' : 'legendary'
+const item = (slot: Slot, key: string, name: string, unlock: Unlock): Cosmetic => ({ id: `${slot}-${key}`, slot, name, unlock, rarity: rarityOf(unlock) })
 /** The numbered starters are the choices already in the profile editor, in the same order. They stay free. */
 export const cosmetics: Cosmetic[] = [
   ...['Frost', 'Ren', 'Iris', 'Ember', 'Kitsune', 'Rose', 'Nova', 'Wave', 'Ink', 'Sol'].map((n, i) => item('avatar', String(i), n, starter)),
@@ -101,7 +128,16 @@ export const cosmetics: Cosmetic[] = [
   item('title', 'rising', 'Rising Star', level(2)), item('title', 'veteran', 'Veteran', level(10)), item('title', 'legend', 'Living Legend', level(25)),
   item('title', 'lightning', 'Lightning', feat('fast-2s')), item('title', 'unstoppable', 'Unstoppable', feat('run-10')), item('title', 'flawless', 'Flawless', feat('flawless')),
   item('title', 'archivist', 'Archivist', feat('shows-100')), item('title', 'machine-breaker', 'Machine Breaker', feat('hard-bot')), item('title', 'every-frame', 'Every Frame Counts', feat('correct-1000')),
+  item('title', 'old-rival', 'Old Rival', feat('rival-25')), item('title', 'steady-hand', 'Steady Hand', feat('weekly-10')), item('title', 'connoisseur', 'Connoisseur', feat('calibrated')),
   ...feats.map(f => item('badge', f.id, f.name, feat(f.id)))
 ]
 export const owns = (p: Profile, c: Cosmetic) => c.unlock.by === 'starter' || (c.unlock.by === 'level' ? levelOf(p.xp).level >= c.unlock.level : c.unlock.achievement in p.achievements)
+/** What a player still has to do for an item, in words and numbers. */
+export const requirementOf = (p: Profile, c: Cosmetic): { requirement: string; progress: { have: number; goal: number } } => {
+  const u = c.unlock
+  if (u.by === 'starter') return { requirement: 'Yours from the start', progress: { have: 1, goal: 1 } }
+  if (u.by === 'level') return { requirement: `Reach level ${u.level}`, progress: { have: Math.min(u.level, levelOf(p.xp).level), goal: u.level } }
+  const f = feats.find(f => f.id === u.achievement)!
+  return { requirement: f.about, progress: { have: u.achievement in p.achievements ? f.goal : Math.min(f.goal, f.value(p)), goal: f.goal } }
+}
 export const defaultLook = { avatar: 'avatar-0', frame: 'frame-0', banner: 'banner-moonrise', badge: null, title: 'title-0' } as const

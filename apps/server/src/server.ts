@@ -18,13 +18,16 @@ import { difficultyReport, reportPage } from './report.ts'
 import { CommandError, checkRules } from './room.ts'
 import type { Guest } from './room.ts'
 import { equip, inventoryView, progressView } from './progress.ts'
+import { Accounts } from './accounts.ts'
+import { createApi } from './api.ts'
+import { HttpError, cleanName, createLimiter, deviceOf, readJson } from './http.ts'
+import { Mirror } from './mirror.ts'
 import { createSaves, maxSaveBytes } from './save.ts'
+import { Social } from './social.ts'
+import { Stats } from './stats.ts'
+import { viewIq } from '../../../packages/rules/iq.ts'
 import { Store } from './store.ts'
 
-class HttpError extends Error {
-  status: number; code: string
-  constructor(status: number, code: string, message: string) { super(message); this.status = status; this.code = code }
-}
 const cookieName = 'aniq_session'
 /** Replies to browsers that accept gzip. Pictures are already compressed. */
 const zipped = new WeakSet<ServerResponse>()
@@ -33,31 +36,19 @@ const packed = new Map<string, Buffer>()
 const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 
 const tokenOf = (req: IncomingMessage) => req.headers.cookie?.split(';').map(c => c.trim()).find(c => c.startsWith(cookieName + '='))?.slice(cookieName.length + 1)
-const readJson = async (req: IncomingMessage, max = 65_536): Promise<any> => {
-  if (!req.headers['content-type']?.startsWith('application/json')) throw new HttpError(415, 'json_required', 'Send application/json')
-  const parts: Buffer[] = []
-  let size = 0
-  for await (const p of req) { size += (p as Buffer).length; if (size > max) throw new HttpError(413, 'too_large', 'Request is too large'); parts.push(p as Buffer) }
-  try { return JSON.parse(Buffer.concat(parts).toString('utf8')) } catch { throw new HttpError(400, 'bad_json', 'Invalid JSON') }
-}
-const cleanName = (v: unknown) => {
-  const s = typeof v === 'string' ? v.normalize('NFC').replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, '').replace(/\s+/g, ' ').trim() : ''
-  if (!s || [...s].length > 20) throw new HttpError(400, 'bad_name', 'Names need 1 to 20 characters')
-  return s
-}
-
 export const startServer = async (config: Config, content = new ContentStore({ fixtures: config.fixtures, drafts: config.drafts })) => {
   const store = new Store(config.database)
+  const mirror = config.permanent ? new Mirror(store, config.permanent, config.mirror) : null
+  // Before anything reads the store, so a restarted server knows everyone at once. If Postgres is asleep or away, guests can play meanwhile.
+  await mirror?.start()
   const hub = new Hub({ clock: systemClock, timing: config.timing, store, content, maxRooms: config.maxRooms })
   const saves = config.saveKey ? createSaves(config.saveKey) : null
+  const limit = createLimiter(), stats = new Stats(store), accounts = new Accounts(store), social = new Social({ store, hub, accounts, stats, limit })
+  store.calibrated = id => !viewIq(stats.iq(id)).provisional
+  if (mirror) { store.onForgotten = m => mirror.forget('matches', [m]); mirror.onReady = () => hub.calibrate() }
   const gate = config.password ? createGate(config.password, config.production) : null
-  const arrivals = new Map<string, { count: number; reset: number }>()
   const address = (req: IncomingMessage) => (config.trustProxy && String(req.headers['x-forwarded-for'] ?? '').split(',').at(-1)?.trim()) || req.socket.remoteAddress || ''
-  const throttle = (req: IncomingMessage, kind: string, max: number) => {
-    const key = `${kind}:${address(req)}`, now = Date.now(), a = arrivals.get(key)
-    if (!a || a.reset < now) { if (arrivals.size > 10_000) arrivals.clear(); arrivals.set(key, { count: 1, reset: now + 60_000 }) }
-    else if (++a.count > max) throw new HttpError(429, 'rate_limited', 'Too many requests. Try again in a minute.')
-  }
+  const throttle = (req: IncomingMessage, kind: string, max: number) => limit(`${kind}:${address(req)}`, max)
   const sameOrigin = (req: IncomingMessage) => {
     const o = req.headers.origin
     if (!o) return true // non-browser client; browsers always send Origin on sockets and writes
@@ -72,6 +63,7 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     res.end(small ? text : gzipSync(text, { level: 5 }))
   }
   const cookie = (token: string) => ({ 'set-cookie': `${cookieName}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${config.production ? '; Secure' : ''}` })
+  const api = createApi({ store, hub, accounts, stats, social, mirror, limit, localAccounts: config.localAccounts ?? !config.production, sitePassword: config.password, address, tokenOf, guestOf, need, reply, cookie })
   const file = async (req: IncomingMessage, res: ServerResponse, path: string, cache: string) => {
     const info = await stat(path).catch(() => null)
     if (!info?.isFile()) return false
@@ -141,23 +133,30 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       if (!known) throttle(req, 'guest', config.production ? 30 : 10_000)
       const body = await readJson(req, known ? undefined : maxSaveBytes + 1_000), name = cleanName(body?.name), avatarId = body?.avatarId
       if (typeof avatarId !== 'string' || !/^[\w-]{1,40}$/.test(avatarId)) throw new HttpError(400, 'bad_avatar', 'Invalid avatar')
+      if (known && store.isAccount(known.id) && body?.edit !== true) {
+        // Every device introduces itself with the name it last knew. For an account the server's own is right.
+        const username = accounts.row(known.id)!.username as string
+        return reply(res, { playerId: known.id, name: known.name, avatarId: known.avatarId, username })
+      }
+      // Someone we should know, while the records are still on their way. A new guest here would sign them out.
+      if (!known && mirror && !mirror.ready && tokenOf(req)) throw new HttpError(503, 'storage_unreachable', 'The server is still loading your record. Try again in a moment')
       if (known) {
         store.rename(known.id, name, avatarId)
         hub.guestChanged({ id: known.id, name, avatarId })
         return reply(res, { playerId: known.id, name, avatarId })
       }
       const kept = saves?.open(body?.save)
-      if (kept) {
-        const back = store.importPlayer(kept)
+      const back = kept && store.importPlayer(kept, deviceOf(req))
+      if (back) {
         store.rename(back.guest.id, name, avatarId)
         return reply(res, { playerId: back.guest.id, name, avatarId }, cookie(back.token))
       }
-      const { guest, token } = store.createGuest(name, avatarId)
+      const { guest, token } = store.createGuest(name, avatarId, deviceOf(req))
       return reply(res, { playerId: guest.id, name, avatarId }, cookie(token))
     }
     if (on === 'POST /api/v1/guest/link') {
       throttle(req, 'link', 10)
-      const token = store.redeemLink(String((await readJson(req))?.code ?? ''))
+      const token = store.redeemLink(String((await readJson(req))?.code ?? ''), deviceOf(req))
       if (!token) throw new HttpError(404, 'bad_link', 'That code is wrong or has expired')
       const g = store.guestByToken(token)!
       return reply(res, { playerId: g.id, name: g.name, avatarId: g.avatarId }, cookie(token))
@@ -184,6 +183,8 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       return reply(res, hub.available(guestOf(req)?.id ?? null, rules))
     }
 
+    if (await api(req, res, method, path, url)) return
+
     const me = need(req)
     if (on === 'POST /api/v1/me/link') return reply(res, store.createLink(me.id))
     if (on === 'GET /api/v1/me/collection') return reply(res, store.collection(me.id, content.current))
@@ -203,7 +204,8 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     }
     if (on === 'GET /api/v1/me/save') {
       throttle(req, 'save', 120)
-      return reply(res, { save: saves?.pack(store.exportPlayer(me.id)) ?? null, savedAt: Date.now() })
+      // An account lives on the server. A copy in the browser would open it without its password.
+      return reply(res, { save: store.isAccount(me.id) ? null : saves?.pack(store.exportPlayer(me.id)) ?? null, savedAt: Date.now() })
     }
     if (on === 'GET /api/v1/match/live') return reply(res, hub.liveMatch(me.id))
     const earned = /^\/api\/v1\/matches\/([0-9a-f-]{36})\/rewards$/.exec(path)
@@ -255,7 +257,7 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     }
     const review = /^\/api\/v1\/matches\/([0-9a-f-]{36})\/review$/.exec(path)
     if (review && method === 'GET') {
-      const r = store.review(review[1]!, me.id)
+      const r = await api.review(review[1]!, me.id)
       if (!r) throw new HttpError(404, 'not_found', 'No finished match of yours has that ID')
       return reply(res, r)
     }
@@ -300,19 +302,21 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     if (!req.headers['sec-websocket-protocol']?.split(',').some(p => p.trim() === protocol)) return refuse('400 Bad Request')
     const guest = guestOf(req)
     if (!guest) return refuse('401 Unauthorized')
-    sockets.handleUpgrade(req, socket, head, ws => hub.attach(ws, guest))
+    sockets.handleUpgrade(req, socket, head, ws => hub.attach(ws, guest, store.keyOf(tokenOf(req)!)))
   })
   await new Promise<void>((ok, bad) => { server.once('error', bad); server.listen(config.port, config.host, ok) })
   const { port } = server.address() as { port: number }
   return {
-    port, hub, store, content, server,
+    port, hub, store, content, server, mirror, stats, social, accounts,
     async stop() {
       hub.close()
+      social.close()
       sockets.close()
       server.closeAllConnections()
       await new Promise(ok => server.close(ok))
       for (const c of sockets.clients) c.terminate()
       await new Promise(ok => setTimeout(ok, 20))
+      await mirror?.stop()
       store.close()
     }
   }

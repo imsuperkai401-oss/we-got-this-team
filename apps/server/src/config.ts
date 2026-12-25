@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import type { MirrorOptions } from './mirror.ts'
 import { saveKeyFrom } from './save.ts'
 
 const n = (name: string, fallback: number) => {
@@ -30,12 +31,17 @@ export const loadConfig = () => {
   if (adminKey && adminKey.length < 12) throw new Error('ANIQ_ADMIN_KEY must have at least 12 characters')
   if (production && fixtures) throw new Error('Test fixtures cannot be enabled in production')
   if (production && drafts && !password) throw new Error('Unapproved draft pictures cannot be enabled in production without ANIQ_PASSWORD')
+  /** Postgres that keeps accounts and progress for good. Its address holds a password, so it is never printed. */
+  const permanent = process.env.DATABASE_URL || null
+  if (permanent && !/^postgres(ql)?:\/\/[^/]+\/./.test(permanent)) throw new Error('DATABASE_URL must be a full Postgres address starting with postgres://')
   const web = resolve(import.meta.dirname, '../../web/public')
   return {
     host: process.env.HOST || '0.0.0.0',
     port: n('PORT', 8787),
     database: process.env.ANIQ_DB || 'data/aniq.sqlite',
-    production, fixtures, drafts, password, adminKey,
+    production, fixtures, drafts, password, adminKey, permanent,
+    /** On a server with a disk of its own, accounts may live in the SQLite file. Never set this on a free host, which wipes its disk. */
+    localAccounts: !production || process.env.ANIQ_LOCAL_ACCOUNTS === '1',
     /** Signs the saves that carry progress across a wiped disk. Must stay the same between deploys. */
     saveKey: saveKeyFrom(process.env.ANIQ_SAVE_KEY || null, password),
     /** Extra browser origins allowed to open the socket, comma separated. Same-origin is always allowed. */
@@ -47,4 +53,4 @@ export const loadConfig = () => {
     timing: defaultTiming
   }
 }
-export type Config = Omit<ReturnType<typeof loadConfig>, 'saveKey' | 'adminKey'> & { saveKey?: string | null; adminKey?: string | null }
+export type Config = Omit<ReturnType<typeof loadConfig>, 'saveKey' | 'adminKey' | 'permanent' | 'localAccounts'> & { saveKey?: string | null; adminKey?: string | null; permanent?: string | null; localAccounts?: boolean; mirror?: MirrorOptions }

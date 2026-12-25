@@ -25,3 +25,6 @@ services:
         generateValue: true
       - key: ANIQ_PASSWORD
         sync: false
+      # Postgres that keeps accounts and friends. docs/DATABASE.md has the steps. Without it, accounts are off.
+      - key: DATABASE_URL
+        sync: false

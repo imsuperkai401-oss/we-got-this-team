@@ -2,7 +2,8 @@ import type {Waiting} from './Discovery.tsx'
 // Connects the screens to the real server. No scores, rivals or answers are invented here.
 import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
-import type { Collection, Command, ContentStats, MatchReview, QueueStatus, Room, SaveReply } from '../../../packages/contracts/index.ts'
+import { createSocialClient } from '../../../packages/client/social.ts'
+import type { Account, Collection, Command, Invite, ContentStats, MatchReview, QueueStatus, Room, SaveReply } from '../../../packages/contracts/index.ts'
 import { warmSearch } from './load.ts'
 import { isPlayMode, lengths, rulesFor } from './modes.ts'
 import type { Setup } from './modes.ts'
@@ -18,10 +19,11 @@ const texts: Record<string, string> = {
   pool_empty: 'No pictures are available for this match yet.', disconnected: 'Could not reach the server. Try again.', timeout: 'The server is not answering. Check your connection and try again.', in_match: 'Leave your current match first.'
 }
 export const client = createAniqClient(location.origin)
-type State = { waiting?: Waiting; user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
+export const social = createSocialClient(client)
+type State = { account: Account | null; incoming: Invite | null; /** Goes up when lists on screen should be loaded again. */ socialTick: number; waiting?: Waiting; user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
 let state: State = {
   user: load<User>('aniq1', { avatarId:'lg-0-0-0-0', name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece', length: 8 }),
-  room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
+  account: null, incoming: null, socialTick: 0, room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
 }
 if (!isPlayMode(state.user.mode)) state.user.mode = 'rush'
 if (!lengths.includes(state.user.length)) state.user.length = 8
@@ -30,7 +32,7 @@ const patch = (p: Partial<State>) => { state = { ...state, ...p }; for (const l 
 export const useLive = () => useSyncExternalStore(l => { listeners.add(l); return () => { listeners.delete(l) } }, () => state)
 export const live = () => state
 
-const explain = (e: unknown) => e instanceof AniqError ? texts[e.code] ?? e.message : 'Something went wrong. Try again.'
+export const explain = (e: unknown) => e instanceof AniqError ? texts[e.code] ?? e.message : 'Something went wrong. Try again.'
 export const clearError = () => patch({ error: '' })
 /** Runs one user action. Shows a readable message if it fails. */
 const act = async (run: () => Promise<unknown>) => {
@@ -43,7 +45,7 @@ const waking = 'Still connecting. The server may be waking up.'
 /** A stalled request is asked again. The waits add up to a minute, which is how long a sleeping free server takes to wake. */
 const enter = async () => {
   for (const limit of [10_000, 20_000, 30_000]) {
-    try { await enterAgain(limit); break } catch (e) { if (!(e instanceof AniqError && e.code === 'timeout') || limit === 30_000) throw e; patch({ error: waking }) }
+    try { await enterAgain(limit); break } catch (e) { if (!(e instanceof AniqError && (e.code === 'timeout' || e.code === 'storage_unreachable')) || limit === 30_000) throw e; patch({ error: waking }); if (e.code !== 'timeout') await new Promise(ok => setTimeout(ok, 4_000)) }
   }
   await client.connect()
   if (state.error === waking) patch({ error: '' })
@@ -59,8 +61,10 @@ client.onStatus(status => {
 })
 /** This player's signed progress. A server that lost its records gets it back the next time we introduce ourselves. */
 const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? undefined } catch { return undefined } }
-export const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save) }).catch(() => {})
-export const enterAgain = (limit?: number) => client.guest(state.user.name, state.user.avatarId, savedPlayer(), limit)
+export const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save); else if (state.account) localStorage.removeItem('aniqSave') }).catch(() => {})
+/** An account's name and look live on the server, so every device shows the same ones. */
+const adopt = (name: string, avatarId: string) => { if (name === state.user.name && avatarId === state.user.avatarId) return; const user = { ...state.user, name, avatarId }; patch({ user }); keep('aniq1', user) }
+export const enterAgain = async (limit?: number) => { const g = await client.guest(state.user.name, state.user.avatarId, savedPlayer(), limit); if (g.username) adopt(g.name, g.avatarId); return g }
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room
@@ -83,7 +87,7 @@ client.subscribe(m => {
 export const save = (p: Partial<User>) => {
   const user = { ...state.user, ...p }
   patch({ user }); keep('aniq1', user)
-  if (p.name && client.status === 'online') client.guest(user.name, user.avatarId).catch(() => {})
+  if (p.name && (state.account || client.status === 'online')) client.guest(user.name, user.avatarId, undefined, undefined, true).catch(() => {})
 }
 export const createRoom = (hints: boolean) => act(async () => { await enter(); await send({ type: 'create', rules: rulesFor(state.user, hints) }) })
 export const joinRoom = (code: string) => act(async () => { await enter(); await send({ type: 'join', code: code.trim().toUpperCase() }) })
@@ -145,6 +149,7 @@ export const loadCollection = () => { client.get<Collection>('/api/v1/me/collect
 /** Reload returns to the same seat; an invite link opens its room. */
 export const boot = async () => {
   void loadContent(); warmSearch().catch(() => {})
+  void loadAccount().catch(() => {})
   if (savedPlayer()) await enterAgain().catch(() => {}) // before anything asks for progress
   const invite = new URLSearchParams(location.search).get('room'), last = lastRoom()
   if (invite) history.replaceState(null, '', '/')
@@ -153,6 +158,50 @@ export const boot = async () => {
   }
   if (invite) await joinRoom(invite)
 }
+// ---- accounts and friends ----
+let stopListening: (() => void) | null = null
+const stopEvents = () => { stopListening?.(); stopListening = null }
+const refresh = () => patch({ socialTick: state.socialTick + 1 })
+/** Both players of an accepted invitation arrive here, once each. */
+let seated = ''
+const takeSeat = (code: string) => {
+  if (seated === code) return
+  seated = code; searchTicket++; patch({ incoming: null, queue: 'idle', waiting: undefined })
+  void (async () => {
+    try {
+      await enter()
+      if (state.room && state.room.code !== code) await send({ type: 'leave' }).catch(() => {})
+      await send({ type: 'join', code }); await readyUp()
+    } catch (e) { seated = ''; patch({ error: explain(e) }) }
+  })()
+}
+const listen = () => {
+  if (stopListening) return
+  stopListening = social.listen(e => {
+    if (e.type === 'invite') patch({ incoming: e.invite })
+    else if (e.type === 'invite_closed') { if (state.incoming?.id === e.inviteId) patch({ incoming: null }); refresh() }
+    else if (e.type === 'matched') takeSeat(e.code)
+    else if (e.type === 'signed_out') { stopEvents(); patch({ account: null, incoming: null }); refresh() }
+    else refresh()
+  })
+}
+/** Takes on whoever the server says is signed in here. `moved` after signing in or out, when this browser became another player. */
+export const setAccount = (account: Account | null, moved = true) => {
+  const other = account?.playerId !== state.account?.playerId
+  patch({ account, ...(other ? { incoming: null, collection: null } : {}) })
+  if (other) { stopEvents(); if (moved && !state.room) client.close() } // the socket belongs to the player it was opened for
+  if (account) { adopt(account.name, account.avatarId); try { localStorage.removeItem('aniqSave') } catch { /* ignore */ } listen() }
+  refresh()
+}
+export const loadAccount = async () => { const s = await social.account.state(); if (s.account || state.account) setAccount(s.account, false); return s }
+export const answerInvite = (yes: boolean) => act(async () => {
+  const i = state.incoming
+  if (!i) return
+  if (yes) takeSeat((await social.acceptInvite(i.id)).code); else await social.declineInvite(i.id)
+  patch({ incoming: null })
+})
+/** Challenges with the match settings chosen on the Play screen. */
+export const challenge = async (player: string, source: Invite['source'] = 'friend') => { await enter(); listen(); return social.invite(player, rulesFor(state.user), source) }
 export const inviteLink = (code: string) => `${location.origin}/?room=${code}`
 /** Copies on HTTPS, uses the share sheet on phones, and otherwise reports that the code must be read out. */
 export const invite = async (code: string): Promise<string> => {

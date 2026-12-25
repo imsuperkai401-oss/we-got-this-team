@@ -1,0 +1,1143 @@
+{
+ "GET /account (guest)": {
+  "status": 200,
+  "response": {
+   "available": true,
+   "reason": null,
+   "account": null,
+   "guest": {
+    "matches": 0,
+    "xp": 0,
+    "level": 1
+   }
+  }
+ },
+ "POST /account/register": {
+  "request": {
+   "username": "ada",
+   "password": "correct horse battery"
+  },
+  "status": 200,
+  "response": {
+   "account": {
+    "playerId": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+    "username": "ada",
+    "name": "Ada",
+    "avatarId": "fox",
+    "createdAt": 1798208307517,
+    "privacy": {
+     "profile": "friends",
+     "presence": "friends",
+     "invites": "played",
+     "requests": "everyone",
+     "search": true
+    }
+   },
+   "recoveryCode": "4H3Y-8HBE-EEMT-DSQ6-7K4H"
+  }
+ },
+ "GET /account": {
+  "status": 200,
+  "response": {
+   "available": true,
+   "reason": null,
+   "account": {
+    "playerId": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+    "username": "ada",
+    "name": "Ada",
+    "avatarId": "fox",
+    "createdAt": 1798208307517,
+    "privacy": {
+     "profile": "friends",
+     "presence": "friends",
+     "invites": "played",
+     "requests": "everyone",
+     "search": true
+    }
+   },
+   "guest": null
+  }
+ },
+ "GET /account/sessions": {
+  "status": 200,
+  "response": {
+   "sessions": [
+    {
+     "id": "46b721455c8ff8aa",
+     "device": "Unknown device",
+     "createdAt": 1798208307305,
+     "seenAt": 1798208307305,
+     "current": true
+    }
+   ]
+  }
+ },
+ "PUT /account": {
+  "request": {
+   "name": "Ada L",
+   "privacy": {
+    "profile": "everyone"
+   }
+  },
+  "status": 200,
+  "response": {
+   "playerId": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+   "username": "ada",
+   "name": "Ada L",
+   "avatarId": "fox",
+   "createdAt": 1798208307517,
+   "privacy": {
+    "profile": "everyone",
+    "presence": "friends",
+    "invites": "played",
+    "requests": "everyone",
+    "search": true
+   }
+  }
+ },
+ "GET /me/stats?vs=human&trend=week": {
+  "status": 200,
+  "response": {
+   "playerId": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+   "vs": "human",
+   "matches": {
+    "matches": 3,
+    "wins": 2,
+    "losses": 1,
+    "draws": 0,
+    "winRate": 0.667,
+    "longestWinStreak": 2,
+    "currentWinStreak": 2
+   },
+   "answers": {
+    "answered": 12,
+    "correct": 9,
+    "accuracy": 0.75,
+    "averageMs": 3800,
+    "fastestMs": 2400,
+    "bestStreak": 3,
+    "speedPoints": 216
+   },
+   "difficulty": {
+    "easy": {
+     "answered": 6,
+     "correct": 6,
+     "accuracy": 1,
+     "averageMs": 3750,
+     "unaided": 6
+    },
+    "medium": {
+     "answered": 0,
+     "correct": 0,
+     "accuracy": 0,
+     "averageMs": null,
+     "unaided": 0
+    },
+    "hard": {
+     "answered": 6,
+     "correct": 3,
+     "accuracy": 0.5,
+     "averageMs": 3900,
+     "unaided": 3
+    }
+   },
+   "genres": {
+    "romance": {
+     "answered": 6,
+     "correct": 3,
+     "accuracy": 0.5,
+     "averageMs": 3900,
+     "unaided": 3
+    },
+    "action": {
+     "answered": 6,
+     "correct": 6,
+     "accuracy": 1,
+     "averageMs": 3750,
+     "unaided": 6
+    }
+   },
+   "modes": {
+    "rush": {
+     "matches": 3,
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "winRate": 0.667,
+     "longestWinStreak": 2,
+     "currentWinStreak": 2,
+     "answers": {
+      "answered": 12,
+      "correct": 9,
+      "accuracy": 0.75,
+      "averageMs": 3800
+     },
+     "bestScore": 372
+    }
+   },
+   "trend": {
+    "step": "week",
+    "points": [
+     {
+      "from": 1791158400000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1791763200000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1792368000000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1792972800000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1793577600000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1794182400000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1794787200000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1795392000000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1795996800000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1796601600000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1797206400000,
+      "matches": 0,
+      "wins": 0,
+      "answered": 0,
+      "accuracy": null,
+      "averageMs": null
+     },
+     {
+      "from": 1797811200000,
+      "matches": 3,
+      "wins": 2,
+      "answered": 12,
+      "accuracy": 0.75,
+      "averageMs": 3800
+     }
+    ]
+   },
+   "records": [
+    {
+     "kind": "score",
+     "label": "Highest score",
+     "value": 372,
+     "unit": "points",
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "at": 1797949107722,
+     "mode": "rush"
+    },
+    {
+     "kind": "fastest",
+     "label": "Fastest correct answer",
+     "value": 2400,
+     "unit": "ms",
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "at": 1797949107722,
+     "mode": "rush"
+    },
+    {
+     "kind": "answer_streak",
+     "label": "Most right in a row in one match",
+     "value": 2,
+     "unit": "answers",
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "at": 1797949107722,
+     "mode": "rush"
+    },
+    {
+     "kind": "win_margin",
+     "label": "Biggest win",
+     "value": 122,
+     "unit": "points",
+     "matchId": "c2fe418c-31de-4a26-8294-80caf41a2f71",
+     "at": 1798035507727,
+     "mode": "rush"
+    },
+    {
+     "kind": "speed_points",
+     "label": "Most speed points",
+     "value": 72,
+     "unit": "points",
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "at": 1797949107722,
+     "mode": "rush"
+    }
+   ],
+   "lifetime": {
+    "matches": 4,
+    "wins": 2,
+    "botWins": 1,
+    "losses": 1,
+    "draws": 0,
+    "answered": 14,
+    "correct": 10
+   },
+   "since": 1797949107722
+  }
+ },
+ "GET /me/matches?limit=2": {
+  "status": 200,
+  "response": {
+   "matches": [
+    {
+     "matchId": "ab3f069e-7df5-4c36-8606-231ecbc5729b",
+     "finishedAt": 1798208307731,
+     "mode": "rush",
+     "difficulty": "mixed",
+     "result": "win",
+     "vs": "bot",
+     "score": 127,
+     "rival": {
+      "id": null,
+      "name": "Bot",
+      "score": 0,
+      "bot": true
+     },
+     "answered": 2,
+     "correct": 1,
+     "averageMs": 2000,
+     "fastestMs": 2000,
+     "speedPoints": 27,
+     "bestStreak": 1,
+     "detail": true
+    },
+    {
+     "matchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+     "finishedAt": 1798121907729,
+     "mode": "rush",
+     "difficulty": "mixed",
+     "result": "win",
+     "vs": "human",
+     "score": 372,
+     "rival": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "name": "Bobby",
+      "score": 250,
+      "bot": false
+     },
+     "answered": 4,
+     "correct": 3,
+     "averageMs": 3800,
+     "fastestMs": 2400,
+     "speedPoints": 72,
+     "bestStreak": 2,
+     "detail": true
+    }
+   ],
+   "next": "1798121907729.d2e2c347-0f55-4474-898c-87f7433e87d7"
+  }
+ },
+ "GET /matches/{id}/breakdown": {
+  "status": 200,
+  "response": {
+   "match": {
+    "matchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+    "finishedAt": 1798121907729,
+    "mode": "rush",
+    "difficulty": "mixed",
+    "result": "win",
+    "vs": "human",
+    "score": 372,
+    "rival": {
+     "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+     "name": "Bobby",
+     "score": 250,
+     "bot": false
+    },
+    "answered": 4,
+    "correct": 3,
+    "averageMs": 3800,
+    "fastestMs": 2400,
+    "speedPoints": 72,
+    "bestStreak": 2,
+    "detail": true
+   },
+   "difficulty": {
+    "easy": {
+     "answered": 2,
+     "correct": 2,
+     "accuracy": 1,
+     "averageMs": 3750,
+     "unaided": 2
+    },
+    "hard": {
+     "answered": 2,
+     "correct": 1,
+     "accuracy": 0.5,
+     "averageMs": 3900,
+     "unaided": 1
+    }
+   },
+   "genres": {
+    "action": {
+     "answered": 2,
+     "correct": 2,
+     "accuracy": 1,
+     "averageMs": 3750,
+     "unaided": 2
+    },
+    "romance": {
+     "answered": 2,
+     "correct": 1,
+     "accuracy": 0.5,
+     "averageMs": 3900,
+     "unaided": 1
+    }
+   },
+   "iq": {
+    "before": 112.1,
+    "after": 113.2,
+    "counted": 4
+   },
+   "rewards": "… the Rewards you already use",
+   "review": "… the MatchReview you already use"
+  }
+ },
+ "GET /me/iq": {
+  "status": 200,
+  "response": {
+   "value": 111,
+   "low": 94,
+   "high": 127,
+   "provisional": true,
+   "needs": [
+    {
+     "text": "Answers that count",
+     "have": 14,
+     "goal": 60
+    },
+    {
+     "text": "Different shows",
+     "have": 14,
+     "goal": 30
+    },
+    {
+     "text": "Medium or Hard questions",
+     "have": 8,
+     "goal": 20
+    },
+    {
+     "text": "Genres with 5 answers",
+     "have": 2,
+     "goal": 4
+    }
+   ],
+   "counted": 14,
+   "ignored": {},
+   "history": [
+    {
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "at": 1797949106722,
+     "value": 109.9,
+     "low": 83.8,
+     "high": 136
+    },
+    {
+     "matchId": "c2fe418c-31de-4a26-8294-80caf41a2f71",
+     "at": 1798035506727,
+     "value": 112.1,
+     "low": 91.5,
+     "high": 132.8
+    },
+    {
+     "matchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+     "at": 1798121906729,
+     "value": 113.2,
+     "low": 95.4,
+     "high": 130.9
+    },
+    {
+     "matchId": "ab3f069e-7df5-4c36-8606-231ecbc5729b",
+     "at": 1798208306731,
+     "value": 110.7,
+     "low": 93.9,
+     "high": 127.4
+    }
+   ],
+   "version": 1
+  }
+ },
+ "GET /me/rivalries": {
+  "status": 200,
+  "response": {
+   "rivalries": [
+    {
+     "rival": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "username": "bobby",
+      "name": "Bobby",
+      "avatarId": "lg-0-0-0-0",
+      "level": 3,
+      "equipped": {
+       "avatar": "avatar-0",
+       "frame": "frame-0",
+       "banner": "banner-moonrise",
+       "badge": null,
+       "title": "title-0"
+      },
+      "relation": "friend"
+     },
+     "encounters": 3,
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "score": {
+      "mine": 1116,
+      "theirs": 878,
+      "combined": 1994
+     },
+     "streak": {
+      "holder": "me",
+      "count": 2
+     },
+     "lastAt": 1798121907729,
+     "lastMatchId": "d2e2c347-0f55-4474-898c-87f7433e87d7"
+    }
+   ],
+   "next": null
+  }
+ },
+ "GET /me/rivalries/{playerId}": {
+  "status": 200,
+  "response": {
+   "rival": {
+    "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+    "username": "bobby",
+    "name": "Bobby",
+    "avatarId": "lg-0-0-0-0",
+    "level": 3,
+    "equipped": {
+     "avatar": "avatar-0",
+     "frame": "frame-0",
+     "banner": "banner-moonrise",
+     "badge": null,
+     "title": "title-0"
+    },
+    "relation": "friend"
+   },
+   "encounters": 3,
+   "wins": 2,
+   "losses": 1,
+   "draws": 0,
+   "score": {
+    "mine": 1116,
+    "theirs": 878,
+    "combined": 1994
+   },
+   "streak": {
+    "holder": "me",
+    "count": 2
+   },
+   "lastAt": 1798121907729,
+   "lastMatchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+   "biggestWin": {
+    "holder": "me",
+    "margin": 122,
+    "matchId": "c2fe418c-31de-4a26-8294-80caf41a2f71",
+    "at": 1798035507727
+   },
+   "closest": {
+    "margin": 6,
+    "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+    "at": 1797949107722
+   },
+   "longestStreak": {
+    "mine": 2,
+    "theirs": 1
+   },
+   "genres": {
+    "mine": [
+     {
+      "genre": "action",
+      "answered": 6,
+      "accuracy": 1
+     },
+     {
+      "genre": "romance",
+      "answered": 6,
+      "accuracy": 0.5
+     }
+    ],
+    "theirs": [
+     {
+      "genre": "romance",
+      "answered": 6,
+      "accuracy": 0.667
+     },
+     {
+      "genre": "action",
+      "answered": 6,
+      "accuracy": 0.5
+     }
+    ]
+   },
+   "recent": [
+    {
+     "matchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+     "finishedAt": 1798121907729,
+     "mode": "rush",
+     "difficulty": "mixed",
+     "result": "win",
+     "vs": "human",
+     "score": 372,
+     "rival": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "name": "Bobby",
+      "score": 250,
+      "bot": false
+     },
+     "answered": 4,
+     "correct": 3,
+     "averageMs": 3800,
+     "fastestMs": 2400,
+     "speedPoints": 72,
+     "bestStreak": 2,
+     "detail": true
+    },
+    {
+     "matchId": "c2fe418c-31de-4a26-8294-80caf41a2f71",
+     "finishedAt": 1798035507727,
+     "mode": "rush",
+     "difficulty": "mixed",
+     "result": "win",
+     "vs": "human",
+     "score": 372,
+     "rival": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "name": "Bobby",
+      "score": 250,
+      "bot": false
+     },
+     "answered": 4,
+     "correct": 3,
+     "averageMs": 3800,
+     "fastestMs": 2400,
+     "speedPoints": 72,
+     "bestStreak": 2,
+     "detail": true
+    },
+    {
+     "matchId": "17a3c8f4-053c-4529-9452-cfc0c24bf2c5",
+     "finishedAt": 1797949107722,
+     "mode": "rush",
+     "difficulty": "mixed",
+     "result": "loss",
+     "vs": "human",
+     "score": 372,
+     "rival": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "name": "Bobby",
+      "score": 378,
+      "bot": false
+     },
+     "answered": 4,
+     "correct": 3,
+     "averageMs": 3800,
+     "fastestMs": 2400,
+     "speedPoints": 72,
+     "bestStreak": 2,
+     "detail": true
+    }
+   ],
+   "canChallenge": true
+  }
+ },
+ "GET /me/opponents": {
+  "status": 200,
+  "response": {
+   "opponents": [
+    {
+     "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+     "username": "bobby",
+     "name": "Bobby",
+     "avatarId": "lg-0-0-0-0",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "friend",
+     "matches": 3,
+     "lastAt": 1798121907729,
+     "lastMatchId": "d2e2c347-0f55-4474-898c-87f7433e87d7",
+     "status": "online"
+    }
+   ]
+  }
+ },
+ "GET /friends": {
+  "status": 200,
+  "response": {
+   "friends": [
+    {
+     "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+     "username": "bobby",
+     "name": "Bobby",
+     "avatarId": "lg-0-0-0-0",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "friend",
+     "since": 1798208307721,
+     "status": "online",
+     "seenAt": null
+    }
+   ],
+   "incoming": [],
+   "outgoing": [],
+   "blocked": []
+  }
+ },
+ "GET /players/search?q=bob": {
+  "status": 200,
+  "response": {
+   "players": [
+    {
+     "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+     "username": "bobby",
+     "name": "Bobby",
+     "avatarId": "lg-0-0-0-0",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "friend"
+    }
+   ]
+  }
+ },
+ "GET /players/{id}": {
+  "status": 200,
+  "response": {
+   "id": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+   "username": "ada",
+   "name": "Ada L",
+   "avatarId": "fox",
+   "level": 3,
+   "equipped": {
+    "avatar": "avatar-0",
+    "frame": "frame-0",
+    "banner": "banner-moonrise",
+    "badge": null,
+    "title": "title-0"
+   },
+   "relation": "friend",
+   "createdAt": 1798208307305,
+   "status": "online",
+   "details": {
+    "human": {
+     "matches": 3,
+     "wins": 2,
+     "losses": 1,
+     "draws": 0,
+     "winRate": 0.667,
+     "longestWinStreak": 2,
+     "currentWinStreak": 2
+    },
+    "accuracy": 0.714,
+    "averageMs": 3620,
+    "bestStreak": 3,
+    "genres": [],
+    "iq": {
+     "value": 111,
+     "low": 94,
+     "high": 127,
+     "provisional": true
+    },
+    "achievements": [
+     {
+      "id": "first-win",
+      "name": "First Light",
+      "earnedAt": 1798035507727
+     },
+     {
+      "id": "fast-2s",
+      "name": "Lightning",
+      "earnedAt": 1798208307731
+     },
+     {
+      "id": "days-3",
+      "name": "Three Nights",
+      "earnedAt": 1798121907729
+     }
+    ]
+   },
+   "rivalry": {
+    "rival": {
+     "id": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+     "username": "ada",
+     "name": "Ada L",
+     "avatarId": "fox",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "friend"
+    },
+    "encounters": 3,
+    "wins": 1,
+    "losses": 2,
+    "draws": 0,
+    "score": {
+     "mine": 878,
+     "theirs": 1116,
+     "combined": 1994
+    },
+    "streak": {
+     "holder": "rival",
+     "count": 2
+    },
+    "lastAt": 1798121907729,
+    "lastMatchId": "d2e2c347-0f55-4474-898c-87f7433e87d7"
+   }
+  }
+ },
+ "POST /invites": {
+  "request": {
+   "playerId": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+   "rules": {
+    "mode": "rush",
+    "difficulty": "mixed",
+    "count": 8,
+    "capacity": 2,
+    "genres": [],
+    "categories": [],
+    "hints": true,
+    "boss": false
+   },
+   "source": "friend"
+  },
+  "status": 200,
+  "response": {
+   "id": "a25c08d0-a46b-4513-9e7e-4ec635cc77bf",
+   "from": {
+    "id": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+    "username": "ada",
+    "name": "Ada L",
+    "avatarId": "fox",
+    "level": 3,
+    "equipped": {
+     "avatar": "avatar-0",
+     "frame": "frame-0",
+     "banner": "banner-moonrise",
+     "badge": null,
+     "title": "title-0"
+    },
+    "relation": "self"
+   },
+   "to": {
+    "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+    "username": "bobby",
+    "name": "Bobby",
+    "avatarId": "lg-0-0-0-0",
+    "level": 3,
+    "equipped": {
+     "avatar": "avatar-0",
+     "frame": "frame-0",
+     "banner": "banner-moonrise",
+     "badge": null,
+     "title": "title-0"
+    },
+    "relation": "friend"
+   },
+   "rules": {
+    "mode": "rush",
+    "difficulty": "mixed",
+    "count": 8,
+    "capacity": 2,
+    "genres": [],
+    "categories": [],
+    "hints": true,
+    "boss": false
+   },
+   "source": "friend",
+   "createdAt": 1798208307808,
+   "expiresAt": 1798208367808
+  }
+ },
+ "GET /invites": {
+  "status": 200,
+  "response": {
+   "incoming": [
+    {
+     "id": "a25c08d0-a46b-4513-9e7e-4ec635cc77bf",
+     "from": {
+      "id": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+      "username": "ada",
+      "name": "Ada L",
+      "avatarId": "fox",
+      "level": 3,
+      "equipped": {
+       "avatar": "avatar-0",
+       "frame": "frame-0",
+       "banner": "banner-moonrise",
+       "badge": null,
+       "title": "title-0"
+      },
+      "relation": "friend"
+     },
+     "to": {
+      "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+      "username": "bobby",
+      "name": "Bobby",
+      "avatarId": "lg-0-0-0-0",
+      "level": 3,
+      "equipped": {
+       "avatar": "avatar-0",
+       "frame": "frame-0",
+       "banner": "banner-moonrise",
+       "badge": null,
+       "title": "title-0"
+      },
+      "relation": "self"
+     },
+     "rules": {
+      "mode": "rush",
+      "difficulty": "mixed",
+      "count": 8,
+      "capacity": 2,
+      "genres": [],
+      "categories": [],
+      "hints": true,
+      "boss": false
+     },
+     "source": "friend",
+     "createdAt": 1798208307808,
+     "expiresAt": 1798208367808
+    }
+   ],
+   "outgoing": []
+  }
+ },
+ "POST /invites/{id}/accept": {
+  "request": {},
+  "status": 200,
+  "response": {
+   "status": "matched",
+   "code": "2LGXRB"
+  }
+ },
+ "GET /ranked": {
+  "status": 200,
+  "response": {
+   "active": false,
+   "reason": "Ranked opens once enough people play regularly for fair matches.",
+   "placementMatches": 10,
+   "season": null
+  }
+ },
+ "GET /me/inventory (two items, new fields)": [
+  {
+   "id": "frame-comet",
+   "slot": "frame",
+   "name": "Comet",
+   "unlock": {
+    "by": "level",
+    "level": 5
+   },
+   "rarity": "rare",
+   "owned": false,
+   "requirement": "Reach level 5",
+   "progress": {
+    "have": 3,
+    "goal": 5
+   }
+  },
+  {
+   "id": "frame-aurora",
+   "slot": "frame",
+   "name": "Aurora",
+   "unlock": {
+    "by": "level",
+    "level": 12
+   },
+   "rarity": "epic",
+   "owned": false,
+   "requirement": "Reach level 12",
+   "progress": {
+    "have": 3,
+    "goal": 12
+   }
+  }
+ ],
+ "GET /me/progress (weekly only)": {
+  "weekly": {
+   "week": "2026-12-21",
+   "resetsAt": 1798416000000,
+   "challenges": [
+    {
+     "id": "week-hard-12",
+     "name": "Solve 12 hard pictures",
+     "goal": 12,
+     "progress": 3,
+     "done": false,
+     "xp": 100
+    },
+    {
+     "id": "week-correct-50",
+     "name": "Get 50 answers right",
+     "goal": 50,
+     "progress": 9,
+     "done": false,
+     "xp": 100
+    },
+    {
+     "id": "week-wins-5",
+     "name": "Win 5 matches",
+     "goal": 5,
+     "progress": 2,
+     "done": false,
+     "xp": 100
+    }
+   ]
+  }
+ },
+ "POST /account/login (wrong)": {
+  "request": {
+   "username": "ada",
+   "password": "not this one"
+  },
+  "status": 403,
+  "response": {
+   "code": "wrong_login",
+   "message": "That username or password is not right"
+  }
+ },
+ "events seen by Bobby": [
+  {
+   "type": "hello",
+   "playerId": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+   "serverAt": 1798208307757
+  },
+  {
+   "type": "invite",
+   "invite": {
+    "id": "a25c08d0-a46b-4513-9e7e-4ec635cc77bf",
+    "from": {
+     "id": "96aafc3e-ed2e-4846-9fc3-79419d7db2a0",
+     "username": "ada",
+     "name": "Ada L",
+     "avatarId": "fox",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "friend"
+    },
+    "to": {
+     "id": "a830a28e-c47f-48f2-b22c-9a544a5f73fd",
+     "username": "bobby",
+     "name": "Bobby",
+     "avatarId": "lg-0-0-0-0",
+     "level": 3,
+     "equipped": {
+      "avatar": "avatar-0",
+      "frame": "frame-0",
+      "banner": "banner-moonrise",
+      "badge": null,
+      "title": "title-0"
+     },
+     "relation": "self"
+    },
+    "rules": {
+     "mode": "rush",
+     "difficulty": "mixed",
+     "count": 8,
+     "capacity": 2,
+     "genres": [],
+     "categories": [],
+     "hints": true,
+     "boss": false
+    },
+    "source": "friend",
+    "createdAt": 1798208307808,
+    "expiresAt": 1798208367808
+   }
+  },
+  {
+   "type": "matched",
+   "inviteId": "a25c08d0-a46b-4513-9e7e-4ec635cc77bf",
+   "code": "2LGXRB"
+  }
+ ]
+}

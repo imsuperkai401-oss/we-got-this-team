@@ -27,6 +27,8 @@ This serves http://localhost:8787 with test fixtures. `npm start` runs without t
 | `npm run test:browser` | Two-browser harness (needs Playwright with Chromium) |
 | `npm run transcript` | Re-records the two-player transcript and example events |
 | `npm run content:ingest`, `content:validate`, `content:stats`, `content:contact-sheet` | See `content/packs/README.md` |
+| `npm run db -- check` | Looks at, backs up, restores or rolls back the database: [docs/DATABASE.md](docs/DATABASE.md) |
+| `npm run examples` | Re-records the example responses in `docs/social-examples.json` |
 | `npm run export` | Portable `aniq-source.tar.gz` |
 
 ## Layout
@@ -89,7 +91,7 @@ Progress survives a wiped disk because each browser keeps a signed copy. Set `AN
 
 In production, draft pictures are refused unless a password is set. Changing the password signs every device out. Behind a host's proxy, also set `ANIQ_TRUST_PROXY=1`, so the limit on wrong passwords counts each visitor separately. With Docker, build with `--build-arg FRIENDS=1`.
 
-`render.yaml` sets all of this up on Render: [create the private server](https://render.com/deploy?repo=https://github.com/imsuperkai401-oss/we-got-this-team/tree/claude/aniq-backend). It uses the free plan, which has no permanent storage.
+`render.yaml` sets all of this up on Render: [create the private server](https://render.com/deploy?repo=https://github.com/imsuperkai401-oss/we-got-this-team/tree/claude/aniq-backend). It uses the free plan, which has no permanent storage. For accounts and friends, add a free Postgres database: [docs/DATABASE.md](docs/DATABASE.md).
 
 ## Deploy
 

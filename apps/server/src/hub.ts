@@ -18,7 +18,7 @@ import type { Guest, RoomHooks } from './room.ts'
 import type { Store } from './store.ts'
 
 const botLevel = (name: string) => name.startsWith('Hard') ? 20 : name.startsWith('Normal') ? 10 : 1
-type Conn = { socket: WebSocket; guest: Guest; tokens: number; refilled: number; rtt: number; trips: number[]; pingAt: number; alive: boolean; strikes: number }
+type Conn = { socket: WebSocket; guest: Guest; /** Which session opened it. */ key: string; tokens: number; refilled: number; rtt: number; trips: number[]; pingAt: number; alive: boolean; strikes: number }
 type Waiting = { guest: Guest; rules: Rules; key: string; since: number; seen: number; skill: number }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 const shortage = (a: Availability, r: Rules) => {
@@ -85,9 +85,18 @@ export class Hub {
   roomOf(id: string) { return this.rooms.get(this.homes.get(id) ?? '') }
 
   // ---- connections ----
-  attach(socket: WebSocket, guest: Guest) {
+  /** Has the match socket open. */
+  connected(id: string) { return this.conns.has(id) }
+  inMatch(id: string) { const r = this.roomOf(id); return !!r?.live && r.has(id) }
+  /** Everyone connected or seated, without bots. */
+  people() { return new Set([...this.conns.keys(), ...this.homes.keys()].filter(id => !isBot(id))) }
+  /** Closes the socket of a session that has ended. The seat is kept for the usual time, in case the player signs in again. */
+  signedOut(id: string, gone: (key: string) => boolean) { const c = this.conns.get(id); if (c && gone(c.key)) c.socket.close(4003, 'Signed out') }
+  /** Takes a player out of whatever they are doing. In a match this is a forfeit. */
+  remove(id: string) { this.dequeue(id); const r = this.roomOf(id); if (r) { this.leave(r, id); this.sweep() } this.conns.get(id)?.socket.close(4003, 'Signed out') }
+  attach(socket: WebSocket, guest: Guest, key = '') {
     this.conns.get(guest.id)?.socket.close(4001, 'Opened elsewhere')
-    const conn: Conn = { socket, guest, tokens: burst, refilled: this.clock.now(), rtt: 0, trips: [], pingAt: 0, alive: true, strikes: 0 }
+    const conn: Conn = { socket, guest, key, tokens: burst, refilled: this.clock.now(), rtt: 0, trips: [], pingAt: 0, alive: true, strikes: 0 }
     this.conns.set(guest.id, conn)
     socket.on('message', (data, binary) => { if (!this.closing && this.conns.get(guest.id) === conn) this.receive(conn, binary ? '' : String(data)) })
     socket.on('pong', () => { conn.alive = true; conn.rtt = this.clock.now() - conn.pingAt; conn.trips = [...conn.trips, conn.rtt].slice(-6) })
@@ -178,6 +187,7 @@ export class Hub {
       }
       const hold = this.held.get(key)
       if (hold && !hold.ids.has(guest.id)) throw new CommandError('room_full', 'This room is reserved')
+      if (room.members().some(id => this.store.blocked(id, guest.id))) throw new CommandError('room_not_found', 'That room does not exist or has closed')
       room.tick(now)
       if (room.live) throw new CommandError('match_in_progress', 'This match has already started')
       if (room.size >= room.rules.capacity) throw new CommandError('room_full', 'This room is full')
@@ -309,7 +319,7 @@ export class Hub {
       // Adaptive rooms look for similar skill first and widen by 10 points every five seconds.
       const reach = first.rules.mode === 'adaptive' ? 0.1 + Math.floor((now - first.since) / 5_000) * 0.1 : Infinity
       const group = [first]
-      const rivals = this.queue.filter(w => w !== first && w.key === first.key && Math.abs(w.skill - first.skill) <= reach)
+      const rivals = this.queue.filter(w => w !== first && w.key === first.key && !this.store.blocked(first.guest.id, w.guest.id) && Math.abs(w.skill - first.skill) <= reach)
         .sort((a, b) => first.rules.mode === 'adaptive' ? Math.abs(a.skill - first.skill) - Math.abs(b.skill - first.skill) : a.since - b.since)
       for (const w of rivals) {
         if (group.length === first.rules.capacity) break
@@ -318,11 +328,28 @@ export class Hub {
         if (first.rules.mode === 'daily' ? n === eligible(bundle, first.rules, new Set()).length : n > 0) group.push(w)
       }
       if (group.length < first.rules.capacity) continue
-      const room = this.open(first.rules, true), ids = new Set(group.map(g => g.guest.id))
-      this.queue = this.queue.filter(w => !ids.has(w.guest.id))
-      this.held.set(room.code, { ids, until: now + this.timing.seatHoldMs })
-      for (const id of ids) this.matched.set(id, room.code)
+      this.reserve(group.map(g => g.guest), first.rules)
     }
+  }
+  /** Opens a room that only these players can join, and that starts once they are ready. */
+  private reserve(guests: Guest[], rules: Rules): string {
+    const room = this.open(rules, true), ids = new Set(guests.map(g => g.id))
+    this.queue = this.queue.filter(w => !ids.has(w.guest.id))
+    this.held.set(room.code, { ids, until: this.clock.now() + this.timing.seatHoldMs })
+    for (const id of ids) this.matched.set(id, room.code)
+    return room.code
+  }
+  /** Throws, with a message to show, when these players could not have this match together. */
+  playable(ids: string[], rules: Rules) {
+    const excluded = new Set(ids.flatMap(id => this.store.excluded(id))), bundle = this.content.current, n = eligible(bundle, rules, excluded).length
+    if (!n) throw new CommandError('pool_empty', 'No pictures fit this match for both players')
+    if (rules.mode === 'daily' && n !== eligible(bundle, rules, new Set()).length) throw new CommandError('daily_blocked', 'A spoiler filter blocks today’s pictures')
+  }
+  /** Seats invited players together. */
+  seat(guests: Guest[], rules: Rules): string {
+    for (const g of guests) if (this.inMatch(g.id)) throw new CommandError('in_match', 'One of you is already in a match')
+    this.playable(guests.map(g => g.id), rules)
+    return this.reserve(guests, rules)
   }
 }
 export const maxMessageBytes = limits.maxMessageBytes

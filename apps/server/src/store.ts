@@ -1,9 +1,10 @@
 // SQLite persistence: guests, progression, history and finished matches. Live rooms are never stored.
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import type { SQLInputValue } from 'node:sqlite'
+import { factsFromHistory, migrations } from './schema.ts'
 import type { Collection, HistoryEntry, MatchReview, Presentation, Rank, Report, Rewards, Rules, Tier } from '../../../packages/contracts/index.ts'
 import { emptyProfile } from '../../../packages/rules/progression.ts'
 import type { Profile } from '../../../packages/rules/progression.ts'
@@ -15,77 +16,72 @@ import { applyMatch } from './progress.ts'
 import type { Answer } from './progress.ts'
 import type { Guest, Settled } from './room.ts'
 
-const migrations = [`
-  CREATE TABLE players(id TEXT PRIMARY KEY, name TEXT NOT NULL, avatar TEXT NOT NULL, tower INTEGER NOT NULL DEFAULT 1, created INTEGER NOT NULL) STRICT;
-  CREATE TABLE sessions(token TEXT PRIMARY KEY, player TEXT NOT NULL REFERENCES players(id), created INTEGER NOT NULL) STRICT;
-  CREATE TABLE links(code TEXT PRIMARY KEY, player TEXT NOT NULL REFERENCES players(id), expires INTEGER NOT NULL) STRICT;
-  CREATE TABLE matches(id TEXT PRIMARY KEY, finished INTEGER NOT NULL, contest INTEGER NOT NULL, review TEXT NOT NULL) STRICT;
-  CREATE TABLE match_players(match TEXT NOT NULL, player TEXT NOT NULL, finished INTEGER NOT NULL, frames TEXT NOT NULL, PRIMARY KEY(match, player)) STRICT;
-  CREATE INDEX match_players_recent ON match_players(player, finished DESC);
-  CREATE TABLE attempts(
-    seq INTEGER PRIMARY KEY, player TEXT NOT NULL, instance TEXT NOT NULL, match TEXT NOT NULL, question TEXT NOT NULL,
-    target TEXT NOT NULL, subject TEXT NOT NULL, anime TEXT NOT NULL, category TEXT NOT NULL, format TEXT NOT NULL, tier TEXT NOT NULL,
-    result TEXT NOT NULL, elapsed INTEGER, stage INTEGER, frames TEXT NOT NULL, known INTEGER NOT NULL, at INTEGER NOT NULL,
-    UNIQUE(player, instance)) STRICT;
-  CREATE TABLE misses(player TEXT NOT NULL, target TEXT NOT NULL, subject TEXT NOT NULL, match TEXT NOT NULL, frames TEXT NOT NULL,
-    solves INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL, PRIMARY KEY(player, target, subject)) STRICT;
-  CREATE TABLE exclusions(player TEXT NOT NULL, item TEXT NOT NULL, PRIMARY KEY(player, item)) STRICT;
-  CREATE TABLE presets(player TEXT NOT NULL, name TEXT NOT NULL, rules TEXT NOT NULL, PRIMARY KEY(player, name)) STRICT;
-  CREATE TABLE daily(player TEXT NOT NULL, date TEXT NOT NULL, version TEXT NOT NULL, match TEXT NOT NULL, PRIMARY KEY(player, date, version)) STRICT;
-  CREATE TABLE reports(id INTEGER PRIMARY KEY, player TEXT NOT NULL, question TEXT NOT NULL, reason TEXT NOT NULL, note TEXT NOT NULL, at INTEGER NOT NULL) STRICT;
-  CREATE TABLE presentations(id INTEGER PRIMARY KEY, player TEXT NOT NULL, data TEXT NOT NULL, at INTEGER NOT NULL) STRICT;
-`, `
-  CREATE TABLE profiles(player TEXT PRIMARY KEY, data TEXT NOT NULL) STRICT;
-  CREATE TABLE history(player TEXT NOT NULL, match TEXT NOT NULL, finished INTEGER NOT NULL, entry TEXT NOT NULL, rewards TEXT, PRIMARY KEY(player, match)) STRICT;
-  CREATE INDEX history_recent ON history(player, finished DESC);
-  CREATE INDEX attempts_match ON attempts(player, match);
-  CREATE INDEX attempts_question ON attempts(question, result);
-`, `
-  ALTER TABLE attempts ADD COLUMN wrongs INTEGER;
-  ALTER TABLE attempts ADD COLUMN mode TEXT;
-  ALTER TABLE attempts ADD COLUMN duration INTEGER;
-  ALTER TABLE attempts ADD COLUMN reliable INTEGER NOT NULL DEFAULT 1;
-`]
+const factColumns = 'match, finished, mode, difficulty, vs, rival, rival_name, result, score, rival_score, answered, correct, ms, fastest, speed, run, xp'
 /** How much of a player travels in a save. Totals always travel in full. */
-const savedAttempts = 3_000, savedMatches = 50, keptMatches = 200
+const savedAttempts = 3_000, savedMatches = 50, keptMatches = 200, savedFacts = 500
 const hash = (s: string) => createHash('sha256').update(s).digest('hex')
-type Row = Record<string, any>
+export type Row = Record<string, any>
 type Attempt = { category: string; format: string; tier: string; target: string; stage: number | null; elapsed: number | null; frames: string[]; at: number }
 
+/** A signed-in device that nobody opens for this long must sign in again. */
+const sessionLife = 180 * 86_400_000
+
 export class Store {
-  private readonly db: DatabaseSync
+  readonly db: DatabaseSync
+  private depth = 0
+  /** Called for a match whose full review nobody keeps any more, which may exist only in the permanent copy. */
+  onForgotten: (match: string) => void = () => {}
+  /** Whether this player's Anime IQ has settled. Set by the server, which knows the formula. */
+  calibrated: (player: string) => boolean = () => false
   constructor(file: string) {
     if (file !== ':memory:') mkdirSync(dirname(file), { recursive: true })
     this.db = new DatabaseSync(file)
     this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=2000')
     const at = (this.db.prepare('PRAGMA user_version').get() as Row).user_version as number
     if (at > migrations.length) throw new Error('This database was created by a newer version of AniQ')
+    // A file about to change shape is copied first, so going back never loses anything.
+    const copy = `${file}.v${at}.bak`
+    if (at > 0 && at < migrations.length && file !== ':memory:' && !existsSync(copy)) this.db.prepare('VACUUM INTO ?').run(copy)
     for (let v = at; v < migrations.length; v++) this.transaction(() => this.db.exec(`${migrations[v]}; PRAGMA user_version=${v + 1}`))
   }
   close() { this.db.close() }
-  private transaction(run: () => void) {
-    this.db.exec('BEGIN IMMEDIATE')
-    try { run(); this.db.exec('COMMIT') } catch (e) { this.db.exec('ROLLBACK'); throw e }
+  /** All or nothing. Inside another transaction it simply joins it. */
+  transaction<T>(run: () => T): T {
+    if (this.depth) return run()
+    this.db.exec('BEGIN IMMEDIATE'); this.depth++
+    try { const r = run(); this.db.exec('COMMIT'); return r } catch (e) { this.db.exec('ROLLBACK'); throw e } finally { this.depth-- }
   }
-  private run(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).run(...v) }
-  private all(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).all(...v) as Row[] }
-  private one(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).get(...v) as Row | undefined }
+  run(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).run(...v) }
+  all(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).all(...v) as Row[] }
+  one(sql: string, ...v: SQLInputValue[]) { return this.db.prepare(sql).get(...v) as Row | undefined }
 
   // ---- guests ----
-  createGuest(name: string, avatarId: string): { guest: Guest; token: string } {
+  createGuest(name: string, avatarId: string, device = ''): { guest: Guest; token: string } {
     const id = randomUUID()
     this.run('INSERT INTO players(id, name, avatar, created) VALUES(?,?,?,?)', id, name, avatarId, Date.now())
-    return { guest: { id, name, avatarId }, token: this.session(id) }
+    return { guest: { id, name, avatarId }, token: this.session(id, device) }
   }
-  session(player: string) {
-    const token = randomBytes(32).toString('base64url')
-    this.run('INSERT INTO sessions VALUES(?,?,?)', hash(token), player, Date.now())
+  session(player: string, device = '') {
+    const token = randomBytes(32).toString('base64url'), now = Date.now()
+    this.run('INSERT INTO sessions(token, player, created, seen, device) VALUES(?,?,?,?,?)', hash(token), player, now, now, device)
     return token
   }
   guestByToken(token: string): Guest | null {
-    const r = this.one('SELECT p.id, p.name, p.avatar FROM sessions s JOIN players p ON p.id=s.player WHERE s.token=?', hash(token))
-    return r ? { id: r.id, name: r.name, avatarId: r.avatar } : null
+    const key = hash(token), now = Date.now()
+    const r = this.one('SELECT p.id, p.name, p.avatar, s.seen, a.player account FROM sessions s JOIN players p ON p.id=s.player LEFT JOIN accounts a ON a.player=p.id WHERE s.token=?', key)
+    if (!r) return null
+    // A guest has no other way back in, so only signed-in devices run out.
+    if (r.account && r.seen && now - r.seen > sessionLife) { this.run('DELETE FROM sessions WHERE token=?', key); return null }
+    if (now - r.seen > 86_400_000) this.run('UPDATE sessions SET seen=? WHERE token=?', now, key)
+    return { id: r.id, name: r.name, avatarId: r.avatar }
   }
+  /** Where a merged or deleted player went: another player's ID, null when deleted, undefined when never gone. */
+  goneTo(id: string): string | null | undefined { const r = this.one('SELECT into_player FROM gone WHERE id=? OR id=?', id, hash(id)); return r ? r.into_player : undefined }
+  /** Either one has blocked the other. */
+  blocked(a: string, b: string) { return !!this.one('SELECT 1 FROM blocks WHERE player=? AND target=? OR player=? AND target=?', a, b, b, a) }
+  /** What a session token is stored as, which also names the session. */
+  keyOf(token: string) { return hash(token) }
+  isAccount(player: string) { return !!this.one('SELECT 1 FROM accounts WHERE player=?', player) }
   rename(id: string, name: string, avatarId: string) { this.run('UPDATE players SET name=?, avatar=? WHERE id=?', name, avatarId, id) }
   /** One-time code that signs a second device into the same guest. */
   createLink(player: string) {
@@ -94,9 +90,9 @@ export class Store {
     this.run('INSERT INTO links VALUES(?,?,?)', hash(code), player, expires)
     return { code, expires }
   }
-  redeemLink(code: string): string | null {
+  redeemLink(code: string, device = ''): string | null {
     const r = this.one('DELETE FROM links WHERE code=? AND expires>=? RETURNING player', hash(code.trim().toUpperCase()), Date.now())
-    return r ? this.session(r.player) : null
+    return r ? this.session(r.player, device) : null
   }
 
   // ---- preferences ----
@@ -121,8 +117,9 @@ export class Store {
     this.transaction(() => {
       for (const o of s.reveal.outcomes) {
         if (o.result === 'skip' || o.result === 'forfeit' || isBot(o.playerId)) continue
-        const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at, s.wrongs.get(o.playerId) ?? 0, s.rules.mode, s.asked.durationMs ?? null, s.unreliable.has(o.playerId) ? 0 : 1)
+        const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable, speed, score, genres, stages, choices)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at, s.wrongs.get(o.playerId) ?? 0, s.rules.mode, s.asked.durationMs ?? null, s.unreliable.has(o.playerId) ? 0 : 1,
+          o.speedAward ?? null, q.difficulty?.score ?? null, JSON.stringify(q.genres ?? []), s.asked.stages.length, s.asked.input?.kind === 'choice' ? s.asked.input.options.length : null)
         if (!changes) continue
         const old = this.one('SELECT frames, solves FROM misses WHERE player=? AND target=? AND subject=?', o.playerId, q.target, q.subjectId)
         const before = old ? JSON.parse(old.frames) as string[] : [], merged = JSON.stringify([...new Set([...before, ...s.frames])])
@@ -148,12 +145,28 @@ export class Store {
         this.run('INSERT INTO match_players VALUES(?,?,?,?)', review.matchId, p.id, Math.round(review.finishedAt), JSON.stringify(frames))
         if (review.daily && review.contest) this.run('INSERT OR IGNORE INTO daily VALUES(?,?,?,?)', p.id, review.daily.date, review.daily.version, review.matchId)
         const daily = review.daily && { ...review.daily, firstAttempt: this.dailyFirst(p.id, review) }
-        const { profile, rewards, entry } = applyMatch(this.profile(p.id), daily ? { ...review, daily } : review, p.id, this.answers(p.id, review.matchId, genresOf), this.showsSolved(p.id), this.towerCheckpoint(p.id))
+        const { profile, rewards, entry } = applyMatch(this.profile(p.id), daily ? { ...review, daily } : review, p.id, this.answers(p.id, review.matchId, genresOf), this.showsSolved(p.id), this.towerCheckpoint(p.id), this.calibrated(p.id))
         this.saveProfile(p.id, profile)
         this.run('INSERT INTO history VALUES(?,?,?,?,?)', p.id, review.matchId, entry.finishedAt, JSON.stringify(entry), JSON.stringify(rewards))
+        this.fact(review, p.id, entry)
+        const dropped = this.all('SELECT match FROM history WHERE player=? ORDER BY finished DESC, rowid DESC LIMIT -1 OFFSET ?', p.id, keptMatches)
         this.run('DELETE FROM history WHERE player=? AND match IN (SELECT match FROM history WHERE player=? ORDER BY finished DESC, rowid DESC LIMIT -1 OFFSET ?)', p.id, p.id, keptMatches)
+        for (const { match } of dropped) if (!this.one('SELECT 1 FROM history WHERE match=?', match)) { this.run('DELETE FROM matches WHERE id=?', match); this.onForgotten(match) }
       }
     })
+  }
+  /** One row per player and match, kept for good. Statistics, history and rivalries are all counted from these. */
+  private fact(review: MatchReview, id: string, e: HistoryEntry) {
+    const mine = review.questions.flatMap(q => q.outcomes.filter(o => o.playerId === id && o.result !== 'skip' && o.result !== 'forfeit')), right = mine.filter(o => o.result === 'correct')
+    let run = 0, best = 0
+    for (const o of mine) { run = o.result === 'correct' ? run + 1 : 0; best = Math.max(best, run) }
+    const people = review.players.filter(p => p.id !== id && !isBot(p.id)), vs = people.length ? 'human' : 'bot'
+    // Three or more people make no pair, so such a match belongs to no rivalry.
+    const rival = people.length === 1 && review.players.length === 2 ? people[0]!.id : null
+    this.run(`INSERT OR IGNORE INTO facts(player, match, finished, mode, difficulty, vs, rival, rival_name, result, score, rival_score, answered, correct, ms, fastest, speed, run, xp) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      id, review.matchId, e.finishedAt, e.mode, review.rules.difficulty, vs, rival, e.rival?.name ?? null, e.result, e.score, e.rival?.score ?? null, mine.length, right.length,
+      right.reduce((n, o) => n + (o.elapsedMs ?? 0), 0), e.fastestMs, right.reduce((n, o) => n + o.speedAward, 0), best, e.xp)
+    this.run('UPDATE attempts SET vs=? WHERE player=? AND match=?', vs, id, review.matchId)
   }
   private dailyFirst(player: string, review: MatchReview) {
     return this.one('SELECT match FROM daily WHERE player=? AND date=? AND version=?', player, review.daily!.date, review.daily!.version)?.match === review.matchId
@@ -163,7 +176,7 @@ export class Store {
       FROM attempts a WHERE player=? AND match=? ORDER BY seq`, player, match)
       .map(r => ({ result: r.result, tier: r.tier as Tier, category: r.category, target: r.target, stage: r.stage, elapsed: r.elapsed, genres: genresOf(r.anime), known: !!r.known, again: !!r.again }))
   }
-  private showsSolved(player: string): number { return this.one("SELECT COUNT(DISTINCT anime) n FROM attempts WHERE player=? AND result='correct' AND known=0", player)!.n }
+  showsSolved(player: string): number { return this.one("SELECT COUNT(DISTINCT anime) n FROM attempts WHERE player=? AND result='correct' AND known=0", player)!.n }
 
   // ---- progression ----
   /** Missing counters read as their starting value, so adding one never needs a migration. */
@@ -201,38 +214,49 @@ export class Store {
 
   // ---- saves ----
   exportPlayer(player: string) {
+    // Kept apart from \`attempts\`, whose shape earlier servers still have to understand after a rollback.
+    const more = this.all('SELECT vs, speed, score, genres, stages, choices FROM (SELECT * FROM attempts WHERE player=? ORDER BY seq DESC LIMIT ?) ORDER BY seq', player, savedAttempts).map(r => Object.values(r))
+    const facts = this.all(`SELECT ${factColumns} FROM (SELECT * FROM facts WHERE player=? ORDER BY finished DESC LIMIT ?) ORDER BY finished`, player, savedFacts).map(r => Object.values(r))
     const attempts = this.all(`SELECT question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable FROM
       (SELECT * FROM attempts WHERE player=? ORDER BY seq DESC LIMIT ?) ORDER BY seq`, player, savedAttempts).map(r => Object.values(r))
     return {
-      player: this.one('SELECT id, name, avatar, tower, created FROM players WHERE id=?', player), profile: this.profile(player), attempts,
+      player: this.one('SELECT id, name, avatar, tower, created FROM players WHERE id=?', player), profile: this.profile(player), attempts, more, facts,
       history: this.history(player, savedMatches), misses: this.all('SELECT target, subject, frames, solves, at FROM misses WHERE player=?', player).map(r => Object.values(r)),
       daily: this.all('SELECT date, version, match FROM daily WHERE player=? ORDER BY date DESC LIMIT 30', player).map(r => Object.values(r)), excluded: this.excluded(player), presets: this.presets(player)
     }
   }
   /** Signs a returning player in, recreating them first when this server has never met them. */
-  importPlayer(s: ReturnType<Store['exportPlayer']>): { guest: Guest; token: string } {
+  importPlayer(s: Omit<ReturnType<Store['exportPlayer']>, 'more' | 'facts'> & { more?: SQLInputValue[][]; facts?: SQLInputValue[][] }, device = ''): { guest: Guest; token: string } | null {
     const { id, name, avatar, tower, created } = s.player as Row
+    // An account is opened with its password, never with a file from a browser. Merged and deleted players stay gone.
+    if (this.isAccount(id) || this.goneTo(id) !== undefined) return null
     if (!this.one('SELECT id FROM players WHERE id=?', id)) this.transaction(() => {
       this.run('INSERT INTO players(id, name, avatar, tower, created) VALUES(?,?,?,?,?)', id, name, avatar, tower, created)
       this.saveProfile(id, s.profile)
       const old = `saved:${id}`
-      s.attempts.forEach((a, i) => this.run(`INSERT INTO attempts(question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable, player, instance, match)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, ...[...a, ...[null, null, null, 1].slice(a.length - 13)] as SQLInputValue[], id, `${old}:${i}`, old))
+      s.attempts.forEach((a, i) => this.run(`INSERT INTO attempts(question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable, vs, speed, score, genres, stages, choices, player, instance, match)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, ...[...a, ...[null, null, null, 1].slice(a.length - 13)] as SQLInputValue[], ...(s.more?.[i] ?? [null, null, null, null, null, null]), id, `${old}:${i}`, old))
       // Two placeholder matches keep the rule that Revenge waits for one match after a miss.
       for (const m of [old, `${old}:later`]) this.run("INSERT INTO match_players VALUES(?,?,0,'[]')", m, id)
       for (const [target, subject, frames, solves, at] of s.misses as SQLInputValue[][]) this.run('INSERT INTO misses(player, target, subject, match, frames, solves, at) VALUES(?,?,?,?,?,?,?)', id, target!, subject!, old, frames!, solves!, at!)
       for (const h of s.history) this.run('INSERT INTO history VALUES(?,?,?,?,NULL)', id, h.matchId, h.finishedAt, JSON.stringify(h))
+      for (const f of s.facts ?? []) this.run(`INSERT OR IGNORE INTO facts(player, ${factColumns}) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, id, ...f)
+      this.run(`${factsFromHistory} WHERE player=?`, id) // saves from before facts existed
       for (const d of s.daily as SQLInputValue[][]) this.run('INSERT INTO daily VALUES(?,?,?,?)', id, ...d)
       for (const x of s.excluded) this.run('INSERT INTO exclusions VALUES(?,?)', id, x)
       for (const x of s.presets) this.savePreset(id, x.name, x.rules)
     })
     const guest = this.one('SELECT id, name, avatar FROM players WHERE id=?', id)!
-    return { guest: { id: guest.id, name: guest.name, avatarId: guest.avatar }, token: this.session(id) }
+    return { guest: { id: guest.id, name: guest.name, avatarId: guest.avatar }, token: this.session(id, device) }
   }
+  tookPart(match: string, player: string) { return !!this.one('SELECT 1 FROM match_players WHERE match=? AND player=?', match, player) }
   review(match: string, player: string): MatchReview | null {
-    const r = this.one('SELECT m.review FROM matches m JOIN match_players p ON p.match=m.id WHERE m.id=? AND p.player=?', match, player)
+    const r = this.tookPart(match, player) ? this.one('SELECT review FROM matches WHERE id=?', match) : undefined
     if (!r) return null
-    const review = JSON.parse(r.review) as MatchReview
+    let text = r.review as string
+    // A guest who later signed in appears in old matches under the guest's ID.
+    for (const { id } of (JSON.parse(text) as MatchReview).players) { const now = isBot(id) ? undefined : this.goneTo(id); if (now) text = text.replaceAll(id, now) }
+    const review = JSON.parse(text) as MatchReview
     if (review.daily) review.daily.firstAttempt = this.one('SELECT match FROM daily WHERE player=? AND date=? AND version=?', player, review.daily.date, review.daily.version)?.match === match
     return review
   }
