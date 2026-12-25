@@ -93,7 +93,8 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     const method = req.method === 'HEAD' ? 'GET' : req.method ?? 'GET', on = `${method} ${path}`
     if (method !== 'GET' && !sameOrigin(req)) throw new HttpError(403, 'bad_origin', 'Cross-site request refused')
 
-    if (gate && on !== 'GET /api/v1/health' && !gate.allowed(req)) {
+    const brandIcon = method === 'GET' && ['/aniq-q.svg', '/aniq-q-32.png', '/aniq-q-180.png'].includes(path)
+    if (gate && on !== 'GET /api/v1/health' && !brandIcon && !gate.allowed(req)) {
       if (on === 'POST /api/v1/enter') {
         throttle(req, 'enter', 10)
         const attempt = await readJson(req) as { password?: unknown }

@@ -18,7 +18,7 @@ export const createGate = (password: string, secure: boolean) => {
     cookie: `${name}=${pass}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${secure ? '; Secure' : ''}`
   }
 }
-export const gatePage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>AniQ · Private game</title>
+export const gatePage = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>AniQ · Private game</title><link rel="icon" type="image/png" sizes="32x32" href="/aniq-q-32.png"><link rel="icon" type="image/svg+xml" sizes="any" href="/aniq-q.svg"><link rel="apple-touch-icon" sizes="180x180" href="/aniq-q-180.png">
 <style>
 *{box-sizing:border-box}body{--art:url(data:image/webp;base64,${gateArt});margin:0;background:#040d1d;color:white;font:16px Arial,sans-serif;min-height:100dvh;display:grid;place-items:center;padding:24px}
 body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,transparent,#041022a8),var(--art) 34% center/cover;z-index:-1}
