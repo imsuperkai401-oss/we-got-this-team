@@ -33,7 +33,7 @@ test('validator accepts the fixtures and rejects each kind of defect', () => {
   assert.match(broken(p => { p.assets[1]!.hash = p.assets[0]!.hash }), /Identical image/)
 })
 test('import bakes masks into every size, verifies hashes and refuses corrupt files', async () => {
-  const image = await sharp({ create: { width: 1400, height: 800, channels: 3, background: '#ff0000' } }).png().toBuffer()
+  const image = await sharp(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800"><defs><pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#f00"/><rect width="30" height="30" fill="#ff0"/></pattern></defs><rect width="1400" height="800" fill="url(#p)"/></svg>')).png().toBuffer()
   writeFileSync(join(root, 'in/a.png'), image); writeFileSync(join(root, 'in/bad.png'), image.subarray(0, 200))
   const source: PackSource = { pack: 'demo', version: 1, assets: [{ id: 'd1', file: 'a.png', frameId: 'd1', subjectId: 'naruto', animeId: 'naruto', source: 's', credit: 'c', masks: [[0, .5, 1, .5]] }], questions: [{
     id: 'dq1', category: 'posters', target: 'anime', acceptedIds: ['naruto'], answer: 'Naruto', explanation: 'x', animeId: 'naruto', subjectId: 'naruto', tier: 'easy', rationale: 'r', spoilerScope: ['naruto'],

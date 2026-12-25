@@ -7,6 +7,7 @@ import { join, resolve, sep } from 'node:path'
 import sharp from 'sharp'
 import { contentRoot, loadCatalogueSources, loadPacks } from '../../apps/server/src/content.ts'
 import { validatePacks } from '../../apps/server/src/content-schema.ts'
+import { findBars, measure } from './look.ts'
 import type { AssetSource, BuiltAsset, Pack, PackSource } from '../../apps/server/src/content-schema.ts'
 
 const widths = [480, 768]
@@ -24,6 +25,12 @@ const buildAsset = async (a: AssetSource, originals: string, out: string): Promi
   const path = resolve(originals, a.file)
   if (!path.startsWith(resolve(originals) + sep)) throw new Error('File is outside the originals directory')
   const upright = await sharp(path, { failOn: 'warning' }).rotate().toBuffer({ resolveWithObject: true })
+  // Baked black bars give older shows away and waste a small screen. Hand-masked pictures keep their coordinates.
+  const trim = a.masks?.length ? null : await findBars(upright.data)
+  if (trim) {
+    const { width: w, height: h } = upright.info, cut = await sharp(upright.data).extract({ left: Math.round(trim[0] * w), top: Math.round(trim[1] * h), width: Math.floor(trim[2] * w), height: Math.floor(trim[3] * h) }).toBuffer({ resolveWithObject: true })
+    upright.data = cut.data; upright.info = cut.info
+  }
   const { width, height } = upright.info
   // Masks are opaque pixels in every derivative, so no later effect can uncover a title.
   const masks = (a.masks ?? []).map(([x, y, w, h]) =>
@@ -42,7 +49,7 @@ const buildAsset = async (a: AssetSource, originals: string, out: string): Promi
   const px = await sharp(masked).greyscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer()
   let bits = 0n
   for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) bits = bits << 1n | (px[y * 9 + x]! > px[y * 9 + x + 1]! ? 1n : 0n)
-  return { ...a, hash, width: full.info.width, height: full.info.height, bytes: full.data.length, variants, dhash: bits.toString(16).padStart(16, '0') }
+  return { ...a, hash, width: full.info.width, height: full.info.height, bytes: full.data.length, variants, dhash: bits.toString(16).padStart(16, '0'), look: await measure(full.data), ...(trim ? { trim: trim.map(v => Math.round(v * 1e4) / 1e4) as [number, number, number, number] } : {}) }
 }
 
 export const ingest = async (source: PackSource, originals: string, root = contentRoot): Promise<Pack> => {

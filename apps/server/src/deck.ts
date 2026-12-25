@@ -1,10 +1,12 @@
 // Pure deck planning. Same input and seed always gives the same deck.
-import { challenge, lateOnly } from './challenge.ts'
+import { cluesFor } from './clues.ts'
 import { createHash } from 'node:crypto'
 import type { Mode, Rules, Tier } from '../../../packages/contracts/index.ts'
 import type { Bundle, LiveQuestion } from './content.ts'
 import { categories, presentationAssets, questionAssets, visualCategories } from './content-schema.ts'
 import type { Presentation } from './content-schema.ts'
+import { disguise, unlike } from './style.ts'
+import type { Style } from './style.ts'
 
 export type Card = { question: LiveQuestion; presentation: Presentation; links?: string[] }
 export type Deck = { cards: Card[]; reserves: Card[]; boss: Card | null; bossReserves: Card[] }
@@ -58,16 +60,38 @@ const allowed: Partial<Record<Mode, (q: LiveQuestion, r: Rules) => boolean>> = {
   focus: (q, r) => q.animeId === r.seriesId && q.target !== 'anime'
 }
 
+/** Difficulty under these rules. Series Focus ranks a show's own characters against each other. */
+const tierIn = (q: LiveQuestion, r: Pick<Rules, 'mode'>): Tier => r.mode === 'focus' ? q.focusTier ?? q.tier : q.tier
 /** Everything the current rules and everyone's exclusions permit. */
 export const eligible = (bundle: Bundle, rules: Rules, excluded: ReadonlySet<string>): LiveQuestion[] =>
   bundle.questions.filter(q =>
-    !(q.category === 'scenes' && (q.id.endsWith('-c') || lateOnly.has(q.presentations[0]!.stages[0]!.assetIds[0]!))) &&
+    !(q.category === 'scenes' && q.id.endsWith('-c')) && (!q.modes || q.modes.includes(rules.mode)) &&
     !q.spoilerScope.some(s => excluded.has(s)) && !excluded.has(q.franchise) &&
-    (rules.difficulty === 'mixed' || rules.mode === 'tower' || q.tier === rules.difficulty) &&
+    (rules.difficulty === 'mixed' || rules.mode === 'tower' || tierIn(q, rules) === rules.difficulty) &&
     (!rules.genres.length || rules.genres.some(g => q.genres.includes(g))) &&
     (!rules.categories.length || rules.categories.includes(q.category)) &&
     (!rules.seriesId || q.animeId === rules.seriesId) &&
     (allowed[rules.mode]?.(q, rules) ?? true) && presentationsFor(q, rules).length > 0)
+    .map(q => tierIn(q, rules) === q.tier ? q : { ...q, tier: tierIn(q, rules) })
+
+const levels = ['easy', 'medium', 'hard', 'mixed'] as const
+export type Availability = {
+  /** Questions that fit these rules, and how many a match would really have. */
+  eligible: number; requested: number; deck: number; enough: boolean
+  byDifficulty: Record<typeof levels[number], number>
+  /** Another difficulty that can fill the match. Only ever offered, never applied. */
+  alternative: { difficulty: typeof levels[number]; eligible: number } | null
+}
+/** What a match under these rules would get, before anyone commits to it. */
+export const availability = (bundle: Bundle, rules: Rules, excluded: ReadonlySet<string>): Availability => {
+  const count = (difficulty: typeof levels[number]) => eligible(bundle, { ...rules, difficulty }, excluded).length
+  const byDifficulty = { easy: count('easy'), medium: count('medium'), hard: count('hard'), mixed: count('mixed') }
+  // Tower, Adaptive and Daily set their own difficulty, so theirs is the mixed pool.
+  const pool = eligible(bundle, rules, excluded).length, deck = pool ? planDeck({ bundle, rules, excluded, seed: 'availability' }).cards.length : 0
+  const near = { easy: ['medium', 'mixed'], medium: ['easy', 'hard', 'mixed'], hard: ['medium', 'mixed'], mixed: [] } as const
+  const enough = deck >= rules.count, other = enough ? undefined : [...near[rules.difficulty]].sort((a, b) => Number(byDifficulty[b] >= rules.count) - Number(byDifficulty[a] >= rules.count)).find(d => byDifficulty[d] > pool)
+  return { eligible: pool, requested: rules.count, deck, enough, byDifficulty, alternative: other ? { difficulty: other, eligible: byDifficulty[other] } : null }
+}
 
 export const knownCategory = (c: string) => (categories as readonly string[]).includes(c)
 
@@ -108,9 +132,17 @@ export const planDeck = (input: PlanInput): Deck => {
     const fresh = options.filter(p => (effects.get(p.kind) ?? 0) < 2)
     const from = plain ? options.filter(p => p.kind === 'still') : fresh
     const list = from.length ? from : options.filter(p => p.kind === 'still').length ? options.filter(p => p.kind === 'still') : options
-    const presentation = list[Math.floor(random() * list.length)]!
+    let chosen = list[Math.floor(random() * list.length)]!
+    // The planner can draw any effect for a single picture, so a match need not repeat the one its pack happens to name.
+    if (rules.hints && ['cast', 'scenes'].includes(q.category) && !plain && chosen.kind !== 'still' && (effects.get(chosen.kind) ?? 0) >= 2) {
+      const kinds = ['zoom', 'tiles', 'pixel', 'blur'] as const, least = Math.min(...kinds.map(k => effects.get(k) ?? 0)), open = kinds.filter(k => (effects.get(k) ?? 0) === least)
+      const kind = open[Math.floor(random() * open.length)]!
+      chosen = { ...chosen, kind, id: kind }
+    }
+    const presentation = rules.mode === 'connect' || !rules.hints ? chosen
+      : cluesFor({ presentation: chosen, category: q.category, mode: rules.mode, tier: q.tier, boss: !!q.boss, random, view: id => bundle.views.get(id)!, ...(q.clueOrder ? { clueOrder: q.clueOrder } : {}) })
     if (presentation.kind !== 'still') effects.set(presentation.kind, (effects.get(presentation.kind) ?? 0) + 1)
-    return { question: q, presentation: rules.mode === 'connect' ? presentation : challenge(q, presentation, rules, random) }
+    return { question: q, presentation }
   }
   const next = (tier?: Tier, only: (q: LiveQuestion) => boolean = () => true, from = pool): LiveQuestion | undefined => {
     let best: LiveQuestion | undefined, low = Infinity
@@ -164,67 +196,60 @@ export const planDeck = (input: PlanInput): Deck => {
     const groups = candidates
       .filter((q) => !q.options && questionAssets(q).length === 3)
       .map((q) => ({ q, marks: footprint(bundle, q) }))
-    const wide = (q: LiveQuestion) => questionAssets(q).every((id) => bundle.assets.get(id)!.width / bundle.assets.get(id)!.height > 1.55)
+    const shape = (id: string) => { const a = bundle.assets.get(id)!, r = a.width / a.height; return r > 1.95 ? 2 : r > 1.55 ? 1 : 0 }
+    const typical = new Map<string, Style | null>()
+    const lookOf = (q: LiveQuestion): Style | null => {
+      if (!typical.has(q.id)) {
+        const all = questionAssets(q).map(id => bundle.styles.get(id)).filter(x => !!x)
+        typical.set(q.id, all.length ? all[0]!.map((_, i) => all.reduce((n, s) => n + s[i]!, 0) / all.length) : null)
+      }
+      return typical.get(q.id)!
+    }
     const build = (c: Card): Card[] => {
-      const q = c.question
-      const chosen = [q]
+      const q = c.question, mine = questionAssets(q), look = lookOf(q), near = { easy: 0.5, medium: 1, hard: 1.8 }[q.tier]
       const rank = groups
-        .filter((g) => !g.marks.some((f) => blocked.has(f)))
-        .map((g) => ({
-          ...g,
-          cost:
-            (g.marks.some((f) => recent.has(f)) ? 100 : 0) +
-            (q.tier === g.q.tier ? 0 : 30) +
-            // Older shows have black bars at the sides; a lone one could be found without knowing it.
-            (wide(q) === wide(g.q) ? 0 : 60) +
-            (q.genres.some((x) => g.q.genres.includes(x)) ? 0 : 10) +
-            (targets.some((c) => c.question.animeId === g.q.animeId) ? 50 : 0) +
-            random(),
-        }))
-        .sort((a, b) => a.cost - b.cost)
-      for (const g of rank) {
-        if (
-          chosen.some(
-            (x) =>
-              x.franchise === g.q.franchise ||
-              x.animeId === g.q.animeId ||
-              x.acceptedIds.some((id) => g.q.acceptedIds.includes(id)),
-          )
-        )
-          continue
-        chosen.push(g.q)
-        if (chosen.length === 4) break
+        .filter(g => g.q.franchise !== q.franchise && g.q.animeId !== q.animeId && !g.q.acceptedIds.some(id => q.acceptedIds.includes(id)) && !g.marks.some(f => blocked.has(f)))
+        .map(g => {
+          const other = lookOf(g.q), shared = q.genres.filter(x => g.q.genres.includes(x)).length
+          return { ...g, cost:
+            (g.marks.some(f => recent.has(f)) ? 100 : 0) + (targets.some(c => c.question.animeId === g.q.animeId) ? 50 : 0) +
+            // Decoys come from shows of a similar look, kind, time and fame. Harder boards insist on it more.
+            near * ((look && other ? 9 * unlike(look, other) : 0) + (shared ? -4 * Math.min(2, shared) : 8) + (q.year && g.q.year ? Math.min(12, Math.abs(q.year - g.q.year)) : 4)) +
+            Math.abs(q.difficulty.knowledge - g.q.difficulty.knowledge) * 0.15 +
+            // Older shows are narrower; a lone one could be found without knowing it.
+            20 * Math.min(...[0, 1, 2].map(k => Math.abs(questionAssets(g.q).filter(i => shape(i) === k).length - mine.filter(i => shape(i) === k).length))) + random() * 14 }
+        })
+        .sort((a, b) => a.cost - b.cost).slice(0, 40)
+      if (rank.length < 3) return []
+      const goal = { easy: 0.15, medium: 0.3, hard: 0.42 }[q.tier], styled = [...mine, ...rank.flatMap(g => questionAssets(g.q))].every(i => bundle.styles.has(i))
+      let best: { rows: string[][]; links: string[]; cost: number } | undefined
+      for (let attempt = 0; attempt < 72; attempt++) {
+        // Lean towards the best decoys, and look further down the list only when the board gives itself away.
+        const chosen: typeof rank = []
+        for (let k = 0; k < 40 && chosen.length < 3; k++) {
+          const g = rank[Math.floor(random() ** 1.6 * Math.min(rank.length, 8 + attempt))]!
+          if (!chosen.some(x => x.q.franchise === g.q.franchise || x.q.animeId === g.q.animeId || x.q.acceptedIds.some(id => g.q.acceptedIds.includes(id)))) chosen.push(g)
+        }
+        if (chosen.length < 3) continue
+        const [links, b, d, e] = [q, ...chosen.map(g => g.q)].map(x => { const ids = questionAssets(x); shuffle(ids, random); return ids }) as [string[], string[], string[], string[]]
+        // Every two rows have a second plausible link. Only all three together identify the answer.
+        const pairs = [[b[0]!, d[0]!], [b[1]!, e[0]!], [d[1]!, e[1]!]]
+        shuffle(pairs, random)
+        const rows = pairs.map((pair, i) => { const row = [links[i]!, ...pair]; shuffle(row, random); return row })
+        const alone = rows.filter((row, i) => row.every(x => x === links[i] || shape(x) !== shape(links[i]!))).length
+        const hidden = styled ? disguise(rows.map(r => r.map(i => bundle.styles.get(i)!)), rows.map((r, i) => r.indexOf(links[i]!))) : 1
+        const cost = chosen.reduce((n, g) => n + g.cost, 0) / 3 + (alone === 3 ? 1000 : alone * 25) + (hidden < goal ? 400 + (goal - hidden) * 200 : hidden > 0.94 ? 300 : 0)
+        if (!best || cost < best.cost) best = { rows, links, cost }
+        if (attempt >= 11 && best.cost < 300) break
       }
-      if (chosen.length !== 4) return []
-      const [links, b, d, e] = chosen.map((x) => {
-        const ids = questionAssets(x)
-        shuffle(ids, random)
-        return ids
-      }) as [string[], string[], string[], string[]]
-      // Every two rows have a second plausible intersection. Only the
-      // intersection of all three identifies the solution.
-      const pairs = [
-        [b[0]!, d[0]!],
-        [b[1]!, e[0]!],
-        [d[1]!, e[1]!],
-      ]
-      shuffle(pairs, random)
-      const rows = pairs.map((pair, i) => {
-        const row = [links[i]!, ...pair]
-        shuffle(row, random)
-        return row
-      })
-      const presentation: Presentation = {
-        ...c.presentation,
-        notes: ['One from each row'],
-        stages: [{ atMs: 0, effect: 'still', assetIds: rows.flat() }],
-      }
-      const key = rows.map((row, i) => row.indexOf(links[i]!) + 1).join(' / ')
+      if (!best || best.cost >= 1000) return [] // a board that shows its answer by shape is worse than one board fewer
+      const { rows, links } = best
+      const presentation: Presentation = { ...c.presentation, notes: ['One from each row'], stages: [{ atMs: 0, effect: 'still', assetIds: rows.flat() }] }
       const question = {
         ...q,
         prompt: 'Pick one per row. Name their anime.',
-        explanation: q.explanation + ' · Columns ' + key,
-        presentations: [presentation],
+        explanation: `${q.explanation} · Columns ${rows.map((row, i) => row.indexOf(links[i]!) + 1).join(' / ')}`,
+        presentations: [presentation]
       }
       for (const f of footprint(bundle, question)) blocked.add(f)
       return [{ question, presentation, links }]
@@ -238,10 +263,17 @@ export const planDeck = (input: PlanInput): Deck => {
       protect.includes(c) || !footprint(bundle, c.question).some((f) => blocked.has(f)) ? build(c) : []
     const regular = cards.flatMap(grid)
     const final = boss ? (grid(boss)[0] ?? null) : null
+    const extra = reserves.flatMap(grid)
+    // Fill gaps from the spares, same difficulty first, before shortening the match.
+    while (regular.length < cards.length && extra.length) {
+      const lost = cards.find(c => !regular.some(r => r.question.id === c.question.id) && extra.some(e => e.question.tier === c.question.tier))
+      const at = lost ? cards.indexOf(lost) : regular.length
+      regular.splice(at, 0, extra.splice(Math.max(0, extra.findIndex(e => e.question.tier === lost?.question.tier)), 1)[0]!)
+    }
     return {
       cards: regular,
       boss: final,
-      reserves: reserves.flatMap(grid),
+      reserves: extra,
       bossReserves: bossReserves.flatMap(grid),
     }
   }

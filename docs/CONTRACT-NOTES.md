@@ -20,7 +20,7 @@
 | Forfeited player | `eliminated: true`. Cannot win. |
 | `players[].score` | Changes only at reveal. |
 
-`room.reason` values are listed as `RoomReason` in the extensions file. Error codes: `bad_message`, `bad_rules`, `bad_wager`, `hash_mismatch`, `in_match`, `late`, `match_in_progress`, `need_players`, `no_room`, `not_host`, `not_member`, `not_playing`, `not_ready`, `pool_empty`, `daily_blocked`, `revenge_unavailable`, `premature`, `rate_limited`, `room_full`, `room_not_found`, `server_full`, `stale_match`, `stale_question`, `stale_revision`, `unknown_entry`, `wrong_phase`, `internal`.
+`room.reason` values are listed as `RoomReason` in the extensions file. Error codes: `bad_message`, `bad_rules`, `bad_wager`, `hash_mismatch`, `in_match`, `late`, `match_in_progress`, `need_players`, `no_room`, `not_host`, `not_member`, `not_playing`, `not_ready`, `pool_empty`, `difficulty_unavailable`, `daily_blocked`, `revenge_unavailable`, `premature`, `rate_limited`, `room_full`, `room_not_found`, `server_full`, `stale_match`, `stale_question`, `stale_revision`, `unknown_entry`, `wrong_phase`, `internal`.
 
 Socket close codes: `4001` opened in another tab (do not reconnect), `1008` flooding, `1001` server restart.
 
@@ -51,9 +51,12 @@ Socket close codes: `4001` opened in another tab (do not reconnect), `1008` floo
 - **Progression** has its own file, `aniq-progress-v1.ts`, and [handoff](FRONTEND-HANDOFF.md).
 
 - **Connecting Images.** `question.assets` holds nine pictures, three rows of three. A `guess` must also carry `links`: one public asset ID per row, in row order. A wrong title or tile answers `retry`, without saying which. `reveal.links` and `review.questions[].links` give the solution; nothing carries it earlier. A page loaded before this change cannot win a board until it is refreshed.
-- **Clues.** `apps/server/src/challenge.ts` builds the staged openings. The clear picture is always the last stage. Key art no longer appears as a scene by itself.
+- **Clues.** `apps/server/src/clues.ts` builds the staged openings from what each picture contains. The clear picture is always the last stage. Key art does not appear as a scene by itself.
+- **Time.** Connecting Images boards last 25 seconds (provisional). Always read `question.durationMs`.
+- **Limits before a match.** `POST /api/v1/availability` `{ rules }` gives the real match length and another difficulty to offer. `GET /api/v1/content` adds `modes` and `series[].byDifficulty`. Quick Match and bot matches with no questions are refused with `difficulty_unavailable` (another difficulty would work) or `pool_empty`; `message` is ready to show.
+- **Difficulty** is explained in [DIFFICULTY.md](DIFFICULTY.md), the picture overrides in [CURATION.md](CURATION.md).
 
-**Storage.** SQLite, migrated automatically at start (`user_version`; version 2 adds `profiles` and `history`). Adding a counter to a profile needs no migration. On a free host the disk is wiped on every deploy, so each browser keeps a signed copy of its player and sends it with `POST /api/v1/guest` when the server has lost it. It holds all totals, the last 50 matches and the last 3,000 answers.
+**Storage.** SQLite, migrated automatically at start (`user_version`; version 2 adds `profiles` and `history`, version 3 adds context to `attempts`). Adding a counter to a profile needs no migration. On a free host the disk is wiped on every deploy, so each browser keeps a signed copy of its player and sends it with `POST /api/v1/guest` when the server has lost it. It holds all totals, the last 50 matches and the last 3,000 answers.
 
 - `ANIQ_SAVE_KEY` signs the copies. Without one, a key derived from `ANIQ_PASSWORD` is used; without either, saves are off. Changing the key (or that password) makes old copies useless.
 - The copy lives in one browser. Clearing its data loses progress, and Safari may clear it after seven days without a visit.

@@ -20,5 +20,8 @@ services:
       # Signs the progress each browser keeps, so it survives a deploy. Never change it.
       - key: ANIQ_SAVE_KEY
         generateValue: true
+      # Opens /api/v1/admin/report. Read it in Render's Environment tab.
+      - key: ANIQ_ADMIN_KEY
+        generateValue: true
       - key: ANIQ_PASSWORD
         sync: false

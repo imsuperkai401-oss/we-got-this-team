@@ -1,0 +1,43 @@
+# Before and after: difficulty and picture quality
+
+Before is commit `bf320a2`. Both versions were measured by the same tools on the same pictures. Nothing here comes from player results: there are not enough yet.
+
+## Tiers (Easy / Medium / Hard)
+
+| Questions | Before | After |
+|---|---|---|
+| Characters | 515 / 1437 / 687 | 736 / 757 / 1140 |
+| Scenes, with key art | 272 / 616 / 799 | 238 / 776 / 639 |
+| Guess the Show | 87 / 149 / 107 | 73 / 194 / 73 |
+| Anime DNA | 64 / 96 / 63 | 76 / 130 / 17 |
+| Connecting Images | 87 / 149 / 107 | 51 / 161 / 128 |
+
+2,136 of 5,189 questions changed tier. Before, the tier came from the show's popularity and a leading or supporting label that was often wrong. Examples: Sanji and Nami moved from Medium to Easy, Arlong from Medium to Hard.
+
+## Clues, checked on the drawn pixels of 1,008 planned questions
+
+| Problem | Before | After |
+|---|---|---|
+| Opening too dark | 28 | 0 |
+| Nothing to see at first | 4 | 0 |
+| A later clue adds almost nothing | 14 | 0 |
+
+## Connecting Images
+
+5,311 boards on the new version and 2,720 on the old one. All had exactly one answer, four shows and nine different pictures, with no picture repeated in a match.
+
+| | Before | After | Pure chance |
+|---|---|---|---|
+| Answer is the three closest colours (mixed difficulty) | 11.0% | 2.5% | 3.7% |
+| Answer is the three least alike (mixed difficulty) | 1.6% | 3.7% | 3.7% |
+| Average years between the answer and its decoys | 5.2 | 2.6 | |
+
+The colour test is not the measure the board builder uses. A person can still link a character who appears in two pictures; that is part of the mode.
+
+## Series Focus
+
+Shows with a full match: 199. Empty show-and-difficulty choices: 200 of 597 before, none after. One Piece Hard has 7 characters, so that match is 7 questions, and the server says so first.
+
+## Held back
+
+21 pictures: 10 near-black, 4 blurred, 4 tiny, 2 with a readable name or title, 1 washed out. 22 replacements were made inside sets. 46 questions left play, 17 of them already excluded in the last update. 31 pictures had black bars cut off. Details: `content/quality/report.json`.

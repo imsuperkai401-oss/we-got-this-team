@@ -86,7 +86,21 @@ export type ContentStats = {
   draftPictures: number
   genres: string[]
   categories: string[]
-  series: { id: string; label: string; focusQuestions: number }[]
+  /** `byDifficulty` counts the show's characters as Series Focus would use them. A match has at most that many questions. */
+  series: { id: string; label: string; focusQuestions: number; byDifficulty: Record<Tier, number> }[]
+  /** Questions each mode can draw on, per difficulty, with no filters. Zero means the choice cannot be played. Focus: see `series`. */
+  modes: Partial<Record<Rules['mode'], Record<Tier | 'mixed', number>>>
+}
+
+/** POST /api/v1/availability {rules}. Ask before Quick Match, a bot match or creating a room. Counts the caller's own spoiler exclusions. */
+export type AvailabilityReply = {
+  /** Questions that fit these rules, and the length a match would really have. */
+  eligible: number; requested: number; deck: number; enough: boolean
+  byDifficulty: Record<Tier | 'mixed', number>
+  /** Offer this to the player. The server never switches difficulty by itself. */
+  alternative: { difficulty: Tier | 'mixed'; eligible: number } | null
+  /** Ready to show. Absent when the match would be full. */
+  message?: string
 }
 
 /** POST /api/v1/reports */

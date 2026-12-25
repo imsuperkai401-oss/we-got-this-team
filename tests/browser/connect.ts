@@ -57,6 +57,7 @@ const checks: Record<string, () => Promise<string>> = {
         for (const x of [a, b]) assert.ok(await x.page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.link-grid img')].every(i => i.complete && i.naturalWidth > 0)), 'all nine pictures are up when the clock starts')
         for (const x of s.q.assets) { assert.ok(!seen.has(x.hash), 'no picture comes back in a match'); seen.add(x.hash) }
         assert.ok(!JSON.stringify(s.room.view()).includes('links'), 'the solution is not sent early')
+        assert.equal(s.q.durationMs, 25_000)
         if (n === 1) {
           const box = await grid.nth(s.links[0]!).boundingBox(), at = { x: box!.x + box!.width / 2, y: box!.y + box!.height / 2 } // hold to enlarge
           await a.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] }); await a.page.waitForTimeout(600); await a.page.screenshot({ path: `${shots}/connect-hold.png` })
@@ -82,11 +83,39 @@ const checks: Record<string, () => Promise<string>> = {
     } finally { await app.stop() }
   },
   async 'against the Hard bot'() {
-    const app = await serve({ leadMs: 200, revealMs: 200, questionMs: 3000 })
+    const app = await serve({ leadMs: 200, revealMs: 200, connectMs: 3000 })
     try {
       const p = await open(app, { width: 320, height: 640 }); await p.page.getByRole('button', { name: 'Play a Bot' }).click(); await p.page.getByRole('button', { name: /^Hard/ }).click()
       await started(p, 1); assert.ok(await p.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await p.page.screenshot({ path: `${shots}/connect-small.png` })
       await p.page.getByRole('heading', { name: 'Hard bot wins' }).waitFor({ timeout: 50_000 }); assert.deepEqual(p.problems, []); return `the bot solves boards by the same rules (${await p.page.locator('.result h2').textContent()})`
+    } finally { await app.stop() }
+  },
+  async 'weak phone'() {
+    // Low-end mode, a small script memory and a processor six times slower.
+    const weak = await playwright.chromium.launch({ args: ['--enable-low-end-device-mode', '--js-flags=--max-old-space-size=64'] }), app = await serve({ leadMs: 300, revealMs: 600 })
+    try {
+      const page = await (await weak.newContext({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true })).newPage(), cdp = await page.context().newCDPSession(page), problems: string[] = []; let crashed = false
+      page.on('crash', () => { crashed = true }); page.on('pageerror', (e: Error) => problems.push(e.message)); page.setDefaultTimeout(30_000)
+      await page.addInitScript(() => localStorage.setItem('aniq1', JSON.stringify({ mode: 'connect' }))); await page.goto(`http://127.0.0.1:${app.port}/`); await page.locator('header').waitFor(); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 })
+      await page.getByRole('button', { name: 'Play a Bot' }).click(); await page.getByRole('button', { name: /^Easy/ }).click(); let most = 0
+      for (let n = 1; n <= 8; n++) {
+        await started({ page, problems, id: '', cdp }, n); assert.ok(await page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>('.link-grid img')].every(i => i.complete && i.naturalWidth > 0)), 'every picture is decoded before the clock runs')
+        most = Math.max(most, await page.evaluate(() => (performance as any).memory.usedJSHeapSize)); await page.getByRole('button', { name: 'Pass' }).click(); await page.locator('.link-grid button:disabled').first().waitFor()
+      }
+      assert.ok(!crashed); assert.deepEqual(problems, []); assert.ok(most < 48e6); return `8 boards on a phone six times slower; script memory peaked at ${Math.round(most / 1e6)} MB`
+    } finally { await weak.close(); await app.stop() }
+  },
+  async 'limits before matchmaking'() {
+    const app = await serve({})
+    try {
+      const p = await open(app, { width: 390, height: 844 }), post = (path: string, body: unknown) => p.page.evaluate(async ([path, body]: [string, unknown]) => { const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json() } }, [path, body])
+      await post('/api/v1/guest', { name: 'Ada', avatarId: 'fox' })
+      const rules = { ...duel, mode: 'focus', seriesId: 'one-piece', difficulty: 'hard' }, hard = (await post('/api/v1/availability', { rules })).body
+      assert.ok(hard.deck >= 7 && hard.eligible === hard.byDifficulty.hard); assert.equal(hard.deck < 8, !!hard.message)
+      const { modes, series } = await p.page.evaluate(() => fetch('/api/v1/content').then(r => r.json())); assert.ok(modes.connect.hard > 0); assert.ok(series.every((s: any) => s.focusQuestions === s.byDifficulty.easy + s.byDifficulty.medium + s.byDifficulty.hard))
+      const none = { ...duel, mode: 'show', genres: ['sports'], categories: ['dna'], difficulty: 'hard' }, refused = await post('/api/v1/queue', { rules: none })
+      assert.equal(refused.status, 400); assert.match(refused.body.message, /No pictures are available on Hard/)
+      return hard.message ?? 'full'
     } finally { await app.stop() }
   },
   async 'slow phone'() {

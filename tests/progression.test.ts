@@ -17,7 +17,7 @@ let n = 0
 const solve = (store: Store, q: LiveQuestion, o: Partial<Outcome> = {}, rules = duel, match = `m${++n}`) => {
   const outcome: Outcome = { playerId: 'a', result: 'correct', elapsedMs: 3000, stage: 0, baseAward: 0, speedAward: 0, stakeDelta: 0, delta: 0, total: 0, ...o }
   const asked = { number: 1, boss: false, stages: [{ effect: 'still' }] } as Question
-  const s: Settled = { matchId: match, instanceId: `i${++n}`, rules, question: q, asked, reveal: { instanceId: 'x', answer: '', explanation: '', credits: [], outcomes: [outcome] }, frames: footprint(bundle, q), kind: 'regular' }
+  const s: Settled = { matchId: match, instanceId: `i${++n}`, rules, question: q, asked, reveal: { instanceId: 'x', answer: '', explanation: '', credits: [], outcomes: [outcome] }, frames: footprint(bundle, q), kind: 'regular', wrongs: new Map(), unreliable: new Set() }
   store.settled(s); return s
 }
 const card = (s: Store) => s.collection('a', bundle).cards[0]

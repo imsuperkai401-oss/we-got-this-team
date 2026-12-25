@@ -12,7 +12,7 @@ import { startServer } from '../../apps/server/src/server.ts'
 const playwright = createRequire(import.meta.url)('playwright'), shots = resolve('data/screens'); mkdirSync(shots, { recursive: true })
 const content = new ContentStore({ drafts: true })
 if (content.current.questions.length < 100) { console.log('SKIPPED: run npm run content:friends first'); process.exit(0) }
-const timing = { ...defaultTiming, leadMs: 500, revealMs: 500, questionMs: 6000, speedrunMs: 9000 }
+const timing = { ...defaultTiming, leadMs: 500, revealMs: 500, questionMs: 6000, connectMs: 6000, speedrunMs: 9000 }
 const app = await startServer({ host: '127.0.0.1', port: 0, database: ':memory:', production: false, password: null, fixtures: false, drafts: true, origins: [], trustProxy: false, maxRooms: 20, webRoot: resolve('apps/web/public'), timing }, content)
 const browser = await playwright.chromium.launch()
 const answers = new Map(content.current.questions.flatMap(q => q.presentations.flatMap(p => p.stages.flatMap(s => s.assetIds.map(a => [content.current.assets.get(a)!.hash, { text: q.answer, detail: content.current.catalogues[q.target]!.entries.find(e => e.id === q.acceptedIds[0])!.detail ?? '' }] as const)))))

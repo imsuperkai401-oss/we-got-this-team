@@ -1,8 +1,8 @@
 // Framework-independent AniQ client. No DOM or React dependency.
 import { isSearchCatalogue, isServerMessage } from '../contracts/validate.ts'
 import { protocol } from '../contracts/aniq-contract-v1.ts'
-import type { ClientMessage, Command, Room, SearchCatalogue, SearchKind, ServerMessage } from '../contracts/aniq-contract-v1.ts'
-import type { CatalogueManifest, GuestReply, Upcoming } from '../contracts/aniq-extensions-v1.ts'
+import type { ClientMessage, Command, Room, Rules, SearchCatalogue, SearchKind, ServerMessage } from '../contracts/aniq-contract-v1.ts'
+import type { AvailabilityReply, CatalogueManifest, GuestReply, Upcoming } from '../contracts/aniq-extensions-v1.ts'
 
 type SocketLike = {
   readyState: number
@@ -214,6 +214,8 @@ export const createAniqClient = (baseUrl: string, options: ClientOptions = {}) =
     forgetRoom() { room = null },
     /** Images for the next questions, for lookahead. Extension endpoint. */
     upcoming: () => json<Upcoming>('/api/v1/upcoming'),
+    /** What a match under these rules would offer, before anyone commits to it. */
+    availability: (rules: Rules) => json<AvailabilityReply>('/api/v1/availability', { method: 'POST', body: JSON.stringify({ rules }) }),
     /** Same-origin JSON helper for the extension endpoints. */
     get: <T>(path: string) => json<T>(path),
     post

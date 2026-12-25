@@ -12,11 +12,11 @@ const n = (name: string, fallback: number) => {
 /** Room timing. Tests may override any value. */
 export type Timing = {
   prepareMs: number; leadMs: number; revealMs: number; graceMs: number; graceBudgetMs: number
-  wagerMs: number; seatHoldMs: number; questionMs: number; speedrunMs: number; minWindowMs: number
+  wagerMs: number; seatHoldMs: number; questionMs: number; /** Three picks and a title take longer than one name. Provisional: see the report's Connecting Images section. */ connectMs: number; speedrunMs: number; minWindowMs: number
 }
 export const defaultTiming: Timing = {
   prepareMs: 12_000, leadMs: 1_500, revealMs: 5_000, graceMs: 15_000, graceBudgetMs: 45_000,
-  wagerMs: 12_000, seatHoldMs: 30_000, questionMs: 20_000, speedrunMs: 60_000, minWindowMs: 1_000
+  wagerMs: 12_000, seatHoldMs: 30_000, questionMs: 20_000, connectMs: 25_000, speedrunMs: 60_000, minWindowMs: 1_000
 }
 export const loadConfig = () => {
   const production = process.env.NODE_ENV === 'production'
@@ -25,6 +25,9 @@ export const loadConfig = () => {
   /** Shared password for a private game among friends. Everything except the health check needs it. */
   const password = process.env.ANIQ_PASSWORD || null
   if (password && password.length < 6) throw new Error('ANIQ_PASSWORD must have at least 6 characters')
+  /** Opens the difficulty report, which lists answers. Without it the report does not exist. */
+  const adminKey = process.env.ANIQ_ADMIN_KEY || null
+  if (adminKey && adminKey.length < 12) throw new Error('ANIQ_ADMIN_KEY must have at least 12 characters')
   if (production && fixtures) throw new Error('Test fixtures cannot be enabled in production')
   if (production && drafts && !password) throw new Error('Unapproved draft pictures cannot be enabled in production without ANIQ_PASSWORD')
   const web = resolve(import.meta.dirname, '../../web/public')
@@ -32,7 +35,7 @@ export const loadConfig = () => {
     host: process.env.HOST || '0.0.0.0',
     port: n('PORT', 8787),
     database: process.env.ANIQ_DB || 'data/aniq.sqlite',
-    production, fixtures, drafts, password,
+    production, fixtures, drafts, password, adminKey,
     /** Signs the saves that carry progress across a wiped disk. Must stay the same between deploys. */
     saveKey: saveKeyFrom(process.env.ANIQ_SAVE_KEY || null, password),
     /** Extra browser origins allowed to open the socket, comma separated. Same-origin is always allowed. */
@@ -44,4 +47,4 @@ export const loadConfig = () => {
     timing: defaultTiming
   }
 }
-export type Config = Omit<ReturnType<typeof loadConfig>, 'saveKey'> & { saveKey?: string | null }
+export type Config = Omit<ReturnType<typeof loadConfig>, 'saveKey' | 'adminKey'> & { saveKey?: string | null; adminKey?: string | null }

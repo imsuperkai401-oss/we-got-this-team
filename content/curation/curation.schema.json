@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AniQ curation manifest, version 1",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" }, "version": { "const": 1 }, "author": { "type": "string" }, "updated": { "type": "string" }, "note": { "type": "string" },
+    "assets": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": {
+      "focus": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 },
+      "prominence": { "$ref": "#/$defs/percent" }, "difficulty": { "$ref": "#/$defs/percent" }, "approve": { "const": true }, "exclude": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" } } } },
+    "questions": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": {
+      "tier": { "enum": ["easy", "medium", "hard"] }, "difficulty": { "$ref": "#/$defs/percent" },
+      "modes": { "type": "array", "minItems": 1, "items": { "enum": ["rush", "show", "mixed", "focus", "dna", "connect", "memory", "survival", "speedrun", "tower", "revenge", "mastery", "daily", "adaptive"] } },
+      "clueOrder": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3, "uniqueItems": true },
+      "approve": { "const": true }, "exclude": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" } } } },
+    "characters": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": { "prominence": { "$ref": "#/$defs/percent" }, "note": { "$ref": "#/$defs/text" } } } },
+    "anime": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": { "familiarity": { "$ref": "#/$defs/percent" }, "note": { "$ref": "#/$defs/text" } } } }
+  },
+  "$defs": { "percent": { "type": "number", "minimum": 0, "maximum": 100 }, "text": { "type": "string", "minLength": 1, "maxLength": 300 } }
+}

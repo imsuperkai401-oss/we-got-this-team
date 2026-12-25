@@ -7,3 +7,4 @@ aniq-source.tar.gz
 apps/web/public/app.js
 # Pictures stay out of this public repository
 content/packs/*/originals/
+__pycache__/

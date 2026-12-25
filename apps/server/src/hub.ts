@@ -2,13 +2,15 @@
 import { randomInt } from 'node:crypto'
 import { WebSocket } from 'ws'
 import { isClientMessage, limits, requestIdOf } from '../../../packages/contracts/index.ts'
-import type { ClientMessage, Command, LiveMatch, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
+import type { AvailabilityReply, ClientMessage, Command, LiveMatch, QueueStatus, Rules, ServerMessage } from '../../../packages/contracts/index.ts'
 import { BotPlayer, isBot } from './bot.ts'
 import type { BotLevel } from './bot.ts'
 import type { Clock } from './clock.ts'
 import type { Timing } from './config.ts'
-import type { ContentStore } from './content.ts'
-import { eligible } from './deck.ts'
+import { calibrate, shiftsFrom, usablePlays } from './calibrate.ts'
+import type { Bundle, ContentStore } from './content.ts'
+import { availability, eligible } from './deck.ts'
+import type { Availability } from './deck.ts'
 import { emptyProfile, levelOf } from '../../../packages/rules/progression.ts'
 import { lookOf } from './progress.ts'
 import { CommandError, Room, checkRules } from './room.ts'
@@ -19,6 +21,11 @@ const botLevel = (name: string) => name.startsWith('Hard') ? 20 : name.startsWit
 type Conn = { socket: WebSocket; guest: Guest; tokens: number; refilled: number; rtt: number; trips: number[]; pingAt: number; alive: boolean; strikes: number }
 type Waiting = { guest: Guest; rules: Rules; key: string; since: number; seen: number; skill: number }
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+const shortage = (a: Availability, r: Rules) => {
+  const level = r.difficulty === 'mixed' ? '' : ` on ${r.difficulty[0]!.toUpperCase()}${r.difficulty.slice(1)}`
+  const offer = a.alternative ? ` ${a.alternative.difficulty[0]!.toUpperCase()}${a.alternative.difficulty.slice(1)} has ${a.alternative.eligible}.` : ''
+  return `${a.deck ? `Only ${a.deck} of ${a.requested} pictures are available${level}.` : `No pictures are available${level}.`}${offer}`
+}
 const burst = 40, perSecond = 20, rememberedReplies = 200, queueTimeout = 15_000
 /** Half the quickest recent round trip, so one late reply cannot buy time, and never more than a quarter second. */
 export const lagOf = (trips: number[]) => trips.length ? Math.min(250, Math.min(...trips) / 2) : 0
@@ -35,6 +42,7 @@ export class Hub {
   private closing = false
   private readonly hooks: RoomHooks
   private readonly beat: NodeJS.Timeout
+  private sinceCalibration = 0
   readonly clock: Clock
   readonly timing: Timing
   readonly store: Store
@@ -49,11 +57,20 @@ export class Hub {
       excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), // A bot has no history, so Revenge against one uses the person's own misses.
       misses: id => o.store.misses(isBot(id) ? this.roomOf(id)?.members().find(m => !isBot(m)) ?? id : id),
       towerCheckpoint: id => o.store.towerCheckpoint(id), adaptiveShift: ids => o.store.adaptiveShift(ids.filter(id => !isBot(id))),
-      settled: s => this.persist(() => o.store.settled(s)), finished: (r, f) => this.persist(() => o.store.finished(r, f, id => o.content.current.anime.get(id)?.genres ?? [])),
+      settled: s => { this.persist(() => o.store.settled(s)); this.sinceCalibration++ }, finished: (r, f) => this.persist(() => o.store.finished(r, f, id => o.content.current.anime.get(id)?.genres ?? [])),
       released: id => { this.homes.delete(id); queueMicrotask(() => this.sweep()) }
     }
     this.beat = setInterval(() => this.heartbeat(), 5_000)
     this.beat.unref()
+    this.calibrate()
+  }
+  /** Relearns difficulty from every genuine answer so far. Applies to matches that start later. */
+  calibrate() {
+    this.sinceCalibration = 0
+    this.persist(() => {
+      const plays = usablePlays(this.store.plays()).plays, base = this.content.current.baseline ?? this.content.current
+      this.content.calibrate(shiftsFrom(calibrate(plays, new Map(base.questions.map(q => [q.id, q.difficulty.score]))), base.questions))
+    })
   }
   /** A storage failure loses that record, never the live match or the process. */
   private persist(save: () => void) { try { save() } catch (e) { console.error('Could not save match progress', e) } }
@@ -86,6 +103,8 @@ export class Hub {
   private ping(c: Conn) { c.alive = false; c.pingAt = this.clock.now(); if (c.socket.readyState === WebSocket.OPEN) c.socket.ping() }
   private heartbeat() {
     for (const c of this.conns.values()) { if (!c.alive && this.clock.now() - c.pingAt > 9_000) c.socket.terminate(); else if (c.alive) this.ping(c) }
+    // Only while nobody is playing, so a heavy sum can never disturb a clock.
+    if (this.sinceCalibration >= 40 && ![...this.rooms.values()].some(r => r.live)) this.calibrate()
     for (const id of this.replies.keys()) if (!this.conns.has(id) && !this.homes.has(id)) this.replies.delete(id)
     this.sweep()
   }
@@ -215,12 +234,32 @@ export class Hub {
     }) }
   }
 
+  /** What a match under these rules would offer this player. */
+  available(id: string, rules: Rules): AvailabilityReply {
+    checkRules(rules, this.content.current)
+    const excluded = this.store.excluded(id), bundle = this.content.current, key = excluded.length ? '' : JSON.stringify({ ...rules, capacity: 2 })
+    if (this.offers?.bundle !== bundle) this.offers = { bundle, seen: new Map() }
+    const kept = key && this.offers.seen.get(key)
+    if (kept) return kept
+    const a = availability(bundle, rules, new Set(excluded)), reply: AvailabilityReply = { ...a, ...(a.enough ? {} : { message: shortage(a, rules) }) }
+    if (key && this.offers.seen.size < 2_000) this.offers.seen.set(key, reply)
+    return reply
+  }
+  private offers: { bundle: Bundle; seen: Map<string, AvailabilityReply> } | null = null
+  /** Nobody should wait for a rival, or sit in a lobby, for a match that cannot start. */
+  private mustExist(id: string, rules: Rules) {
+    if (eligible(this.content.current, rules, new Set(this.store.excluded(id))).length) return
+    const a = this.available(id, rules)
+    throw new CommandError(a.alternative ? 'difficulty_unavailable' : 'pool_empty', a.message!)
+  }
+
   // ---- computer rival ----
   /** Seats the player and a bot in a two-player duel that starts once the player is ready. */
   practice(guest: Guest, level: BotLevel, asked: Rules): QueueStatus {
     if (!this.conns.has(guest.id)) throw new CommandError('not_connected', 'Connect before starting a match', true)
     const rules = { ...asked, capacity: 2 }
     checkRules(rules, this.content.current)
+    this.mustExist(guest.id, rules)
     this.depart(guest.id)
     this.sweep()
     const room = this.open(rules, true), bot = new BotPlayer(level, this.clock, {
@@ -242,6 +281,7 @@ export class Hub {
   enqueue(guest: Guest, rules: Rules): QueueStatus {
     checkRules(rules, this.content.current)
     if (this.roomOf(guest.id)?.live) throw new CommandError('in_match', 'Leave your current match first')
+    this.mustExist(guest.id, rules)
     this.dequeue(guest.id); this.matched.delete(guest.id)
     const now = this.clock.now(), key = JSON.stringify([rules.mode, rules.difficulty, rules.count, rules.capacity, [...rules.genres].sort(), [...rules.categories].sort(), rules.seriesId ?? '', rules.hints, rules.boss])
     this.queue.push({ guest, rules, key, since: now, seen: now, skill: this.store.skill(guest.id) })

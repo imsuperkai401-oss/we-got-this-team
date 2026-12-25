@@ -8,6 +8,7 @@ import type { Collection, HistoryEntry, MatchReview, Presentation, Rank, Report,
 import { emptyProfile } from '../../../packages/rules/progression.ts'
 import type { Profile } from '../../../packages/rules/progression.ts'
 import { isBot } from './bot.ts'
+import type { Play } from './calibrate.ts'
 import type { Bundle } from './content.ts'
 import { footprint } from './deck.ts'
 import { applyMatch } from './progress.ts'
@@ -39,6 +40,11 @@ const migrations = [`
   CREATE INDEX history_recent ON history(player, finished DESC);
   CREATE INDEX attempts_match ON attempts(player, match);
   CREATE INDEX attempts_question ON attempts(question, result);
+`, `
+  ALTER TABLE attempts ADD COLUMN wrongs INTEGER;
+  ALTER TABLE attempts ADD COLUMN mode TEXT;
+  ALTER TABLE attempts ADD COLUMN duration INTEGER;
+  ALTER TABLE attempts ADD COLUMN reliable INTEGER NOT NULL DEFAULT 1;
 `]
 /** How much of a player travels in a save. Totals always travel in full. */
 const savedAttempts = 3_000, savedMatches = 50, keptMatches = 200
@@ -115,8 +121,8 @@ export class Store {
     this.transaction(() => {
       for (const o of s.reveal.outcomes) {
         if (o.result === 'skip' || o.result === 'forfeit' || isBot(o.playerId)) continue
-        const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at)
-          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at)
+        const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at, s.wrongs.get(o.playerId) ?? 0, s.rules.mode, s.asked.durationMs ?? null, s.unreliable.has(o.playerId) ? 0 : 1)
         if (!changes) continue
         const old = this.one('SELECT frames, solves FROM misses WHERE player=? AND target=? AND subject=?', o.playerId, q.target, q.subjectId)
         const before = old ? JSON.parse(old.frames) as string[] : [], merged = JSON.stringify([...new Set([...before, ...s.frames])])
@@ -179,9 +185,23 @@ export class Store {
       .map(r => ({ question: r.question as string, tier: r.tier as Tier, answers: r.n as number, players: r.players as number, rate: r.rate as number, averageMs: r.ms as number | null }))
   }
 
+  /** Every recorded answer without names, oldest first, for calibration. Bots are never recorded. */
+  plays(): Play[] {
+    const seen = new Set<string>(), alias = new Map<string, string>()
+    return this.all('SELECT question, anime, format, mode, player, match, result, elapsed, duration, stage, wrongs, known, reliable, frames FROM attempts ORDER BY at, seq').map(r => {
+      const marks = [`q:${r.question}`, ...JSON.parse(r.frames) as string[]].map(f => `${r.player}/${f}`), seenBefore = marks.some(m => seen.has(m))
+      for (const m of marks) seen.add(m)
+      if (!alias.has(r.player)) alias.set(r.player, String(alias.size + 1))
+      return { question: r.question, anime: r.anime, format: r.format, mode: r.mode, player: alias.get(r.player)!, match: r.match, correct: r.result === 'correct', result: r.result,
+        elapsed: r.elapsed, duration: r.duration, stage: r.stage, wrongs: r.wrongs, known: !!r.known, seenBefore, reliable: !!r.reliable }
+    })
+  }
+  /** Player reports per question. */
+  reported() { return this.all('SELECT question, reason, COUNT(*) n FROM reports GROUP BY question, reason ORDER BY n DESC').map(r => ({ question: r.question as string, reason: r.reason as string, count: r.n as number })) }
+
   // ---- saves ----
   exportPlayer(player: string) {
-    const attempts = this.all(`SELECT question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at FROM
+    const attempts = this.all(`SELECT question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable FROM
       (SELECT * FROM attempts WHERE player=? ORDER BY seq DESC LIMIT ?) ORDER BY seq`, player, savedAttempts).map(r => Object.values(r))
     return {
       player: this.one('SELECT id, name, avatar, tower, created FROM players WHERE id=?', player), profile: this.profile(player), attempts,
@@ -196,8 +216,8 @@ export class Store {
       this.run('INSERT INTO players(id, name, avatar, tower, created) VALUES(?,?,?,?,?)', id, name, avatar, tower, created)
       this.saveProfile(id, s.profile)
       const old = `saved:${id}`
-      s.attempts.forEach((a, i) => this.run(`INSERT INTO attempts(question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, player, instance, match)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, ...a as SQLInputValue[], id, `${old}:${i}`, old))
+      s.attempts.forEach((a, i) => this.run(`INSERT INTO attempts(question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable, player, instance, match)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, ...[...a, ...[null, null, null, 1].slice(a.length - 13)] as SQLInputValue[], id, `${old}:${i}`, old))
       // Two placeholder matches keep the rule that Revenge waits for one match after a miss.
       for (const m of [old, `${old}:later`]) this.run("INSERT INTO match_players VALUES(?,?,0,'[]')", m, id)
       for (const [target, subject, frames, solves, at] of s.misses as SQLInputValue[][]) this.run('INSERT INTO misses(player, target, subject, match, frames, solves, at) VALUES(?,?,?,?,?,?,?)', id, target!, subject!, old, frames!, solves!, at!)

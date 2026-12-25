@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "ChatGPT",
+  "note": "Moved unchanged from challenge.ts",
+  "assets": {
+    "aw-11469-e5": {"prominence":95},
+    "aw-11469-e8": {"prominence":95},
+    "aw-11469-e12": {"prominence":95},
+    "aw-10740-e8": {"prominence":95},
+    "aw-1376-e1": {"prominence":95},
+    "aw-1376-e5": {"prominence":95},
+    "aw-3936-e5": {"prominence":95},
+    "aw-3936-e8": {"prominence":95},
+    "aw-8053-e5": {"prominence":95},
+    "aw-7708-e5": {"prominence":95},
+    "aw-7708-e8": {"prominence":95},
+    "aw-4397-e5": {"prominence":95},
+    "aw-4397-e8": {"prominence":95},
+    "aw-4397-e12": {"prominence":95},
+    "aw-6061-e8": {"prominence":95},
+    "aw-5710-e5": {"prominence":95},
+    "aw-7005-e12": {"prominence":95}
+  },
+  "questions": {
+    "aw-q-11469-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-11469-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-11469-e12": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-10740-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-1376-e1": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-1376-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-3936-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-3936-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-8053-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-7708-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-7708-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-4397-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-4397-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-4397-e12": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-6061-e8": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-5710-e5": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"},
+    "aw-q-7005-e12": {"exclude":"One face fills the frame, so it is used only for linking and as a late clue"}
+  }
+}

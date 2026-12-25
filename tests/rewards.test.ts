@@ -87,7 +87,7 @@ test('a saved match is recorded once, however often it is reported', () => {
 test('an older database gains progression without losing anything', () => {
   const dir = mkdtempSync(join(tmpdir(), 'aniq-')), file = join(dir, 'x.sqlite')
   let store = new Store(file); const { guest } = store.createGuest('Old', 'fox'); store.close()
-  const raw = new DatabaseSync(file); raw.exec('DROP TABLE profiles; DROP TABLE history; DROP INDEX attempts_match; DROP INDEX attempts_question; PRAGMA user_version=1'); raw.close()
+  const raw = new DatabaseSync(file); raw.exec('ALTER TABLE attempts DROP COLUMN wrongs; ALTER TABLE attempts DROP COLUMN mode; ALTER TABLE attempts DROP COLUMN duration; ALTER TABLE attempts DROP COLUMN reliable; DROP TABLE profiles; DROP TABLE history; DROP INDEX attempts_match; DROP INDEX attempts_question; PRAGMA user_version=1'); raw.close()
   store = new Store(file); assert.equal((store as any).one('SELECT name FROM players WHERE id=?', guest.id).name, 'Old'); assert.equal(store.profile(guest.id).xp, 0)
   store.close(); rmSync(dir, { recursive: true })
 })
@@ -127,8 +127,4 @@ test('live: progress, rewards, events and look, then a full return on a wiped se
     const thief = new Bot(app.url, 'Eve'); await thief.client.guest('Eve', 'fox', save!.slice(0, -3) + 'abc'); assert.equal((await thief.client.get<Progress>('/api/v1/me/progress')).level.xp, 0)
     const twice = new Bot(app.url, 'Ada'); assert.equal((await twice.client.guest('Ada', 'fox', save!)).playerId, was.playerId, 'a second device with the save is the same player')
   } finally { await app.stop() }
-})
-test('difficulty suggestions only move clear cases', async () => {
-  const { suggest } = await import('../content/tools/difficulty.ts')
-  assert.deepEqual([suggest('hard', .9), suggest('easy', .2), suggest('easy', .65), suggest('easy', .5), suggest('hard', .45), suggest('hard', .6), suggest('medium', .5)], ['easy', 'hard', 'easy', 'medium', 'hard', 'medium', 'medium'])
 })

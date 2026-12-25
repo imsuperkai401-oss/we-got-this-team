@@ -21,8 +21,22 @@ export type AssetSource = {
   /** Title/logo masks in normalized coordinates, baked into every derivative. */
   masks?: Rect[]
 }
+/** What a picture looks like, in numbers. Byte arrays are base64. Measured by content/tools/look.ts after masks and trimming. */
+export type Look = {
+  /** 12 by 12 grids, left to right and top to bottom: average brightness, and contrast inside each cell (twice the deviation). */
+  light: string; detail: string
+  /** 4 by 4 grid of average RGB. */
+  colour: string
+  /** Twelve hue shares, and how colourful the picture is overall. */
+  hues: string; vivid: number
+  /** Strength of the crispest edges at 400 px wide. Low means blurred. */
+  sharp: number
+}
 export type BuiltAsset = AssetSource & {
   hash: string; width: number; height: number; bytes: number; variants: number[]; dhash: string
+  look?: Look
+  /** Part of the original that was kept, when black bars were cut off. */
+  trim?: Rect
 }
 export type PresentationKind = 'still' | 'ladder' | 'dna' | 'connect' | 'zoom' | 'tiles' | 'pixel' | 'spotlight' | 'silhouette' | 'blur'
 export type Presentation = {

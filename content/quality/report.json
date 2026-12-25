@@ -1,0 +1,2489 @@
+{
+ "pictures": 4326,
+ "questions": 5189,
+ "shows": 485,
+ "clues": {
+  "cards": 1008,
+  "dark opening": 0,
+  "nothing to see at first": 0,
+  "opening shows nearly all": 0,
+  "later clue adds little": 0,
+  "any problem": 0
+ },
+ "connectingImages": {
+  "boards": 1219,
+  "notOneAnswer": 0,
+  "foundByShape": 0,
+  "foundByStyle": 0,
+  "foundAsOddOneOut": 0
+ },
+ "decksTooShort": {},
+ "questionsByDifficulty": {
+  "all": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985
+  },
+  "cast": {
+   "easy": 736,
+   "medium": 757,
+   "hard": 1140
+  },
+  "genre: sci-fi": {
+   "easy": 116,
+   "medium": 261,
+   "hard": 351
+  },
+  "genre: classics": {
+   "easy": 51,
+   "medium": 107,
+   "hard": 143
+  },
+  "genre: action": {
+   "easy": 564,
+   "medium": 822,
+   "hard": 813
+  },
+  "genre: romance": {
+   "easy": 228,
+   "medium": 580,
+   "hard": 684
+  },
+  "genre: slice of life": {
+   "easy": 235,
+   "medium": 661,
+   "hard": 783
+  },
+  "genre: comedy": {
+   "easy": 356,
+   "medium": 843,
+   "hard": 870
+  },
+  "genre: fantasy": {
+   "easy": 419,
+   "medium": 759,
+   "hard": 769
+  },
+  "genre: films": {
+   "easy": 19,
+   "medium": 51,
+   "hard": 120
+  },
+  "genre: sports": {
+   "easy": 41,
+   "medium": 60,
+   "hard": 73
+  },
+  "genre: mystery": {
+   "easy": 185,
+   "medium": 364,
+   "hard": 410
+  },
+  "scenes": {
+   "easy": 84,
+   "medium": 602,
+   "hard": 627
+  },
+  "connect": {
+   "easy": 51,
+   "medium": 161,
+   "hard": 128
+  },
+  "dna": {
+   "easy": 76,
+   "medium": 130,
+   "hard": 17
+  },
+  "show": {
+   "easy": 73,
+   "medium": 194,
+   "hard": 73
+  }
+ },
+ "questionsByMode": {
+  "rush": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "show": {
+   "easy": 73,
+   "medium": 194,
+   "hard": 73,
+   "mixed": 340
+  },
+  "mixed": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "dna": {
+   "easy": 76,
+   "medium": 130,
+   "hard": 17,
+   "mixed": 223
+  },
+  "connect": {
+   "easy": 51,
+   "medium": 161,
+   "hard": 128,
+   "mixed": 340
+  },
+  "memory": {
+   "easy": 820,
+   "medium": 1359,
+   "hard": 1767,
+   "mixed": 3946
+  },
+  "survival": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "speedrun": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "tower": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "revenge": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "mastery": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "daily": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  },
+  "adaptive": {
+   "easy": 1020,
+   "medium": 1844,
+   "hard": 1985,
+   "mixed": 4849
+  }
+ },
+ "seriesFocus": {
+  "showsWithAFullMatch": 199,
+  "showsWithAnEmptyDifficulty": 0,
+  "byShow": {
+   "91-days": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "a-certain-magical-index": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "a-place-further-than-the-universe": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "a-silent-voice": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "accel-world": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "ajin-demi-human": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "akame-ga-kill": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "aldnoah-zero": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "amagi-brilliant-park": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "angel-beats": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "anohana-the-flower-we-saw-that-day": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "another": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "assassination-classroom": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "attack-on-titan": {
+    "easy": 6,
+    "medium": 5,
+    "hard": 5
+   },
+   "azumanga-daioh": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "baccano": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "baka-test-summon-the-beasts": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "bakemonogatari": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "bakuman": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "barakamon": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "beelzebub": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "berserk": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "beyond-the-boundary": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "black-bullet": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "black-butler": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "black-clover": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "black-lagoon": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "bleach": {
+    "easy": 7,
+    "medium": 6,
+    "hard": 6
+   },
+   "blood-blockade-battlefront": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "blue-exorcist": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "btooom": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "bungo-stray-dogs": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "bunny-drop": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "cardcaptor-sakura": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "chaika-the-coffin-princess": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "chainsaw-man": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "charlotte": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "chihayafuru": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "chobits": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "clannad": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "code-geass": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "cowboy-bebop": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "d-frag": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "d-gray-man": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "daily-lives-of-high-school-boys": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "danganronpa-the-animation": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "darker-than-black": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "darling-in-the-franxx": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "date-a-live": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "deadman-wonderland": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "death-note": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "death-parade": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "detective-conan": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "devilman-crybaby": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "dragon-ball-z": {
+    "easy": 6,
+    "medium": 6,
+    "hard": 6
+   },
+   "durarara": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "dusk-maiden-of-amnesia": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "eden-of-the-east": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "elfen-lied": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "engaged-to-the-unidentified": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "erased": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "fairy-tail": {
+    "easy": 6,
+    "medium": 6,
+    "hard": 6
+   },
+   "fate-stay-night-unlimited-blade-works": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "fate-zero": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "free": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "from-the-new-world": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "fruits-basket-2019": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "full-metal-panic": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "fullmetal-alchemist-brotherhood": {
+    "easy": 7,
+    "medium": 6,
+    "hard": 6
+   },
+   "gargantia-on-the-verdurous-planet": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "gintama": {
+    "easy": 7,
+    "medium": 7,
+    "hard": 6
+   },
+   "golden-time": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "great-teacher-onizuka": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "grimgar-ashes-and-illusions": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "guilty-crown": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "gurren-lagann": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "haganai-i-don-t-have-many-friends": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "haikyu": {
+    "easy": 7,
+    "medium": 6,
+    "hard": 6
+   },
+   "hanasaku-iroha-blossoms-for-tomorrow": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "haruhi-suzumiya": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "hellsing": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "higurashi-when-they-cry": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "himouto-umaru-chan": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "howls-moving-castle": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "hunter-x-hunter-2011": {
+    "easy": 7,
+    "medium": 6,
+    "hard": 6
+   },
+   "hyouka": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "in-another-world-with-my-smartphone": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "inu-x-boku-secret-service": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "inuyasha": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "is-it-wrong-to-try-to-pick-up-girls-in-a-dungeon": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "jojos-bizarre-adventure": {
+    "easy": 5,
+    "medium": 5,
+    "hard": 5
+   },
+   "jormungand": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "jujutsu-kaisen": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "k": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "k-on": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "kabaneri-of-the-iron-fortress": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "kakegurui-compulsive-gambler": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "kamisama-kiss": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "katanagatari": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "katekyo-hitman-reborn": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "kaze-no-stigma": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "kids-on-the-slope": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "kikis-delivery-service": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "kill-la-kill": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "kimi-ni-todoke-from-me-to-you": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "kiznaiver": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "kokoro-connect": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "konosuba": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "kurokos-basketball": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "little-witch-academia": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "log-horizon": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "love-chunibyo-other-delusions": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "love-live-school-idol-project": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "lovely-complex": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "lucky-star": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "made-in-abyss": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "madoka-magica": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "magi-the-labyrinth-of-magic": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "maid-sama": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "maoyu-archenemy-hero": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "maquia-when-the-promised-flower-blooms": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "mekakucity-actors": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "miss-kobayashi-s-dragon-maid": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "mob-psycho-100": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "monster": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "monthly-girls-nozaki-kun": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "mushishi": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "my-hero-academia": {
+    "easy": 7,
+    "medium": 6,
+    "hard": 6
+   },
+   "my-little-monster": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "my-teen-romantic-comedy-snafu": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "nana": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "naruto-shippuden": {
+    "easy": 10,
+    "medium": 10,
+    "hard": 9
+   },
+   "neon-genesis-evangelion": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "new-game": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "nichijou": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "nisekoi-false-love": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "no-game-no-life": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "nodame-cantabile": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "non-non-biyori": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "noragami": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "one-piece": {
+    "easy": 8,
+    "medium": 8,
+    "hard": 7
+   },
+   "one-punch-man": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "ouran-high-school-host-club": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "overlord": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "pandorahearts": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "parasyte-the-maxim": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "plastic-memories": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "princess-mononoke": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "problem-children-are-coming-from-another-world-aren-t-they": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "psycho-pass": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "rage-of-bahamut-genesis": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "re-creators": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "re-zero": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "recovery-of-an-mmo-junkie": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "relife": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "rurouni-kenshin-1996": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "samurai-champloo": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "say-i-love-you": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "sayonara-zetsubou-sensei": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "school-live": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "seraph-of-the-end-vampire-reign": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "serial-experiments-lain": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "shirobako": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "snow-white-with-the-red-hair": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "soul-eater": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "sound-euphonium": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "spirited-away": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "steins-gate": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "sword-art-online": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "tamako-market": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "tanaka-kun-is-always-listless": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "teasing-master-takagi-san": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "terror-in-resonance": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "that-time-i-got-reincarnated-as-a-slime": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "the-ancient-magus-bride": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "the-future-diary": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "the-girl-who-leapt-through-time": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "the-irregular-at-magic-high-school": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "the-pet-girl-of-sakurasou": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "the-seven-deadly-sins": {
+    "easy": 4,
+    "medium": 3,
+    "hard": 3
+   },
+   "tokyo-ghoul": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "toradora": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "trigun": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "tsukigakirei": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "twin-star-exorcists": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "vampire-knight": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "violet-evergarden": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "wagnaria": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "waiting-in-the-summer": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "welcome-to-the-n-h-k": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 3
+   },
+   "wolf-children": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "wolf-girl-black-prince": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "world-trigger": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "yamada-kun-and-the-seven-witches": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "yona-of-the-dawn": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "your-lie-in-april": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 3
+   },
+   "your-name": {
+    "easy": 4,
+    "medium": 4,
+    "hard": 4
+   },
+   "yu-yu-hakusho": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   },
+   "yuruyuri-happy-go-lily": {
+    "easy": 3,
+    "medium": 3,
+    "hard": 2
+   }
+  }
+ },
+ "pictureFlags": {
+  "blurred (review)": 45,
+  "text (review)": 18,
+  "cut_off_subject (review)": 2,
+  "low_resolution (review)": 6,
+  "black_bars (fixed)": 31,
+  "near_black (review)": 29,
+  "low_resolution (block)": 4,
+  "blurred (block)": 4,
+  "name_visible (block)": 1,
+  "near_black (block)": 10,
+  "empty (review)": 16,
+  "too_bright (review)": 9,
+  "too_bright (block)": 1,
+  "title_visible (block)": 1,
+  "duplicate (review)": 2
+ },
+ "replacedInsideSets": [
+  {
+   "question": "set-dna-noragami",
+   "from": "aw-7881-e8",
+   "to": "aw-7881-e12"
+  },
+  {
+   "question": "set-show-fate-zero",
+   "from": "aw-6028-e5",
+   "to": "aw-6028-e12"
+  },
+  {
+   "question": "set-connect-fate-zero",
+   "from": "aw-6028-e5",
+   "to": "aw-6028-e1"
+  },
+  {
+   "question": "set-dna-fate-zero",
+   "from": "aw-6028-e5",
+   "to": "aw-6028-e8"
+  },
+  {
+   "question": "set-connect-soul-eater",
+   "from": "aw-3128-e12",
+   "to": "aw-3128-e1"
+  },
+  {
+   "question": "set-connect-grimgar-ashes-and-illusions",
+   "from": "aw-11447-e12",
+   "to": "aw-11447-e1"
+  },
+  {
+   "question": "set-show-god-eater",
+   "from": "aw-9130-e8",
+   "to": "aw-9130-e12"
+  },
+  {
+   "question": "set-connect-god-eater",
+   "from": "aw-9130-e8",
+   "to": "aw-9130-e1"
+  },
+  {
+   "question": "set-connect-paranoia-agent",
+   "from": "aw-290-e5",
+   "to": "aw-290-e1"
+  },
+  {
+   "question": "set-show-rainbow",
+   "from": "aw-4430-e5",
+   "to": "aw-4430-e12"
+  },
+  {
+   "question": "set-connect-rainbow",
+   "from": "aw-4430-e5",
+   "to": "aw-4430-e1"
+  },
+  {
+   "question": "set-dna-rainbow",
+   "from": "aw-4430-e5",
+   "to": "aw-4430-e8"
+  },
+  {
+   "question": "set-dna-one-week-friends",
+   "from": "aw-8096-c",
+   "to": "aw-8096-e8"
+  },
+  {
+   "question": "set-show-c-control",
+   "from": "aw-6061-e4",
+   "to": "aw-6061-e11"
+  },
+  {
+   "question": "set-connect-c-control",
+   "from": "aw-6061-e4",
+   "to": "aw-6061-e1"
+  },
+  {
+   "question": "set-dna-c-control",
+   "from": "aw-6061-e4",
+   "to": "aw-6061-e8"
+  },
+  {
+   "question": "set-show-ef-a-tale-of-memories",
+   "from": "aw-2649-e8",
+   "to": "aw-2649-e12"
+  },
+  {
+   "question": "set-connect-ef-a-tale-of-memories",
+   "from": "aw-2649-e8",
+   "to": "aw-2649-e1"
+  },
+  {
+   "question": "set-show-air",
+   "from": "aw-7660-e5",
+   "to": "aw-7660-e12"
+  },
+  {
+   "question": "set-connect-air",
+   "from": "aw-7660-e5",
+   "to": "aw-7660-e1"
+  },
+  {
+   "question": "set-dna-kanon",
+   "from": "aw-122-c",
+   "to": "aw-122-e12"
+  },
+  {
+   "question": "set-connect-afro-samurai",
+   "from": "aw-1165-e5",
+   "to": "aw-1165-e1"
+  }
+ ],
+ "heldBack": [
+  {
+   "id": "ac-34914",
+   "animeId": "haganai-i-don-t-have-many-friends",
+   "kind": "picture",
+   "reasons": [
+    "low_resolution: 130 by 192"
+   ]
+  },
+  {
+   "id": "ac-28164",
+   "animeId": "summer-wars",
+   "kind": "picture",
+   "reasons": [
+    "low_resolution: 110 by 134"
+   ]
+  },
+  {
+   "id": "ac-28166",
+   "animeId": "summer-wars",
+   "kind": "picture",
+   "reasons": [
+    "low_resolution: 110 by 134"
+   ]
+  },
+  {
+   "id": "ac-8118",
+   "animeId": "castle-in-the-sky",
+   "kind": "picture",
+   "reasons": [
+    "low_resolution: 130 by 130"
+   ]
+  },
+  {
+   "id": "ac-7312",
+   "animeId": "perfect-blue",
+   "kind": "picture",
+   "reasons": [
+    "blurred: Edge strength 9"
+   ]
+  },
+  {
+   "id": "ac-40540",
+   "animeId": "the-kawai-complex-guide-to-manors-and-hostel-behavior",
+   "kind": "picture",
+   "reasons": [
+    "name_visible: Reads \"河合律\", like \"河合 律\""
+   ]
+  },
+  {
+   "id": "aw-7881-e8",
+   "animeId": "noragami",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 17 of 255; 9% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-6028-e5",
+   "animeId": "fate-zero",
+   "kind": "picture",
+   "reasons": [
+    "blurred: Edge strength 11"
+   ]
+  },
+  {
+   "id": "aw-3128-e12",
+   "animeId": "soul-eater",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 19 of 255; 19% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-11447-e12",
+   "animeId": "grimgar-ashes-and-illusions",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 17 of 255; 21% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-9130-e8",
+   "animeId": "god-eater",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 20 of 255; 17% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-290-e5",
+   "animeId": "paranoia-agent",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 19 of 255; 26% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-290-e12",
+   "animeId": "paranoia-agent",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 23 of 255; 24% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-4430-e5",
+   "animeId": "rainbow",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 24 of 255; 28% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-8096-c",
+   "animeId": "one-week-friends",
+   "kind": "picture",
+   "reasons": [
+    "too_bright: Average brightness 244 of 255"
+   ]
+  },
+  {
+   "id": "aw-6061-e4",
+   "animeId": "c-control",
+   "kind": "picture",
+   "reasons": [
+    "blurred: Edge strength 11"
+   ]
+  },
+  {
+   "id": "aw-2649-e8",
+   "animeId": "ef-a-tale-of-memories",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 24 of 255; 18% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-7660-e5",
+   "animeId": "air",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 14 of 255; 15% of it is lit"
+   ]
+  },
+  {
+   "id": "aw-122-c",
+   "animeId": "kanon",
+   "kind": "picture",
+   "reasons": [
+    "title_visible: Reads \"Kanon\", like \"Kanon\""
+   ]
+  },
+  {
+   "id": "aw-1165-e5",
+   "animeId": "afro-samurai",
+   "kind": "picture",
+   "reasons": [
+    "blurred: Edge strength 16"
+   ]
+  },
+  {
+   "id": "aw-7879-e12",
+   "animeId": "magical-warfare",
+   "kind": "picture",
+   "reasons": [
+    "near_black: Average brightness 22 of 255; 17% of it is lit"
+   ]
+  },
+  {
+   "id": "ac-q-34914",
+   "animeId": "haganai-i-don-t-have-many-friends",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-34914"
+   ]
+  },
+  {
+   "id": "ac-q-28164",
+   "animeId": "summer-wars",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-28164"
+   ]
+  },
+  {
+   "id": "ac-q-28166",
+   "animeId": "summer-wars",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-28166"
+   ]
+  },
+  {
+   "id": "ac-q-8118",
+   "animeId": "castle-in-the-sky",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-8118"
+   ]
+  },
+  {
+   "id": "ac-q-7312",
+   "animeId": "perfect-blue",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-7312"
+   ]
+  },
+  {
+   "id": "ac-q-40540",
+   "animeId": "the-kawai-complex-guide-to-manors-and-hostel-behavior",
+   "kind": "question",
+   "reasons": [
+    "picture held back: ac-40540"
+   ]
+  },
+  {
+   "id": "aw-q-11469-e5",
+   "animeId": "my-hero-academia",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-11469-e8",
+   "animeId": "my-hero-academia",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-11469-e12",
+   "animeId": "my-hero-academia",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-10740-e8",
+   "animeId": "one-punch-man",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-1376-e1",
+   "animeId": "death-note",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-1376-e5",
+   "animeId": "death-note",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-3936-e5",
+   "animeId": "fullmetal-alchemist-brotherhood",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-3936-e8",
+   "animeId": "fullmetal-alchemist-brotherhood",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-7881-e8",
+   "animeId": "noragami",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-7881-e8"
+   ]
+  },
+  {
+   "id": "aw-q-8147-e11",
+   "animeId": "parasyte-the-maxim",
+   "kind": "question",
+   "reasons": [
+    "unusable clues: opening_dark"
+   ]
+  },
+  {
+   "id": "aw-q-6028-e5",
+   "animeId": "fate-zero",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-6028-e5"
+   ]
+  },
+  {
+   "id": "aw-q-3128-e12",
+   "animeId": "soul-eater",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-3128-e12"
+   ]
+  },
+  {
+   "id": "aw-q-8053-e5",
+   "animeId": "the-irregular-at-magic-high-school",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-7708-e5",
+   "animeId": "golden-time",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-7708-e8",
+   "animeId": "golden-time",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-4397-e5",
+   "animeId": "kimi-ni-todoke-from-me-to-you",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-4397-e8",
+   "animeId": "kimi-ni-todoke-from-me-to-you",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-4397-e12",
+   "animeId": "kimi-ni-todoke-from-me-to-you",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-11447-e12",
+   "animeId": "grimgar-ashes-and-illusions",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-11447-e12"
+   ]
+  },
+  {
+   "id": "aw-q-7239-e10",
+   "animeId": "problem-children-are-coming-from-another-world-aren-t-they",
+   "kind": "question",
+   "reasons": [
+    "unusable clues: stage_adds_nothing"
+   ]
+  },
+  {
+   "id": "aw-q-9130-e8",
+   "animeId": "god-eater",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-9130-e8"
+   ]
+  },
+  {
+   "id": "aw-q-290-e5",
+   "animeId": "paranoia-agent",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-290-e5"
+   ]
+  },
+  {
+   "id": "aw-q-290-e12",
+   "animeId": "paranoia-agent",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-290-e12"
+   ]
+  },
+  {
+   "id": "aw-q-4430-e5",
+   "animeId": "rainbow",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-4430-e5"
+   ]
+  },
+  {
+   "id": "aw-q-8096-c",
+   "animeId": "one-week-friends",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-8096-c"
+   ]
+  },
+  {
+   "id": "aw-q-6061-e4",
+   "animeId": "c-control",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-6061-e4"
+   ]
+  },
+  {
+   "id": "aw-q-6061-e8",
+   "animeId": "c-control",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-5710-e5",
+   "animeId": "ground-control-to-psychoelectric-girl",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-7005-e12",
+   "animeId": "little-busters",
+   "kind": "question",
+   "reasons": [
+    "curated_exclusion: One face fills the frame, so it is used only for linking and as a late clue"
+   ]
+  },
+  {
+   "id": "aw-q-2649-e8",
+   "animeId": "ef-a-tale-of-memories",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-2649-e8"
+   ]
+  },
+  {
+   "id": "aw-q-7660-e5",
+   "animeId": "air",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-7660-e5"
+   ]
+  },
+  {
+   "id": "aw-q-122-c",
+   "animeId": "kanon",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-122-c"
+   ]
+  },
+  {
+   "id": "aw-q-1165-e5",
+   "animeId": "afro-samurai",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-1165-e5"
+   ]
+  },
+  {
+   "id": "aw-q-7879-e12",
+   "animeId": "magical-warfare",
+   "kind": "question",
+   "reasons": [
+    "picture held back: aw-7879-e12"
+   ]
+  },
+  {
+   "id": "set-show-noragami",
+   "animeId": "noragami",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7881-e8"
+   ]
+  },
+  {
+   "id": "set-connect-noragami",
+   "animeId": "noragami",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7881-e8"
+   ]
+  },
+  {
+   "id": "set-show-paranoia-agent",
+   "animeId": "paranoia-agent",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-290-e5"
+   ]
+  },
+  {
+   "id": "set-connect-paranoia-agent",
+   "animeId": "paranoia-agent",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-290-e12"
+   ]
+  },
+  {
+   "id": "set-show-magical-warfare",
+   "animeId": "magical-warfare",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7879-e12"
+   ]
+  },
+  {
+   "id": "set-connect-magical-warfare",
+   "animeId": "magical-warfare",
+   "kind": "question",
+   "reasons": [
+    "no replacement for aw-7879-e12"
+   ]
+  }
+ ],
+ "needsReview": [
+  {
+   "picture": "ac-2909",
+   "problem": "blurred",
+   "detail": "Edge strength 16"
+  },
+  {
+   "picture": "ac-32518",
+   "problem": "text",
+   "detail": "Text covers 6%: \"CRT\""
+  },
+  {
+   "picture": "ac-76321",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "ac-6565",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "ac-35831",
+   "problem": "text",
+   "detail": "Text covers 12%: \"SEIRIN\""
+  },
+  {
+   "picture": "ac-85780",
+   "problem": "text",
+   "detail": "Text covers 5%: \"让我欢快一番吧\""
+  },
+  {
+   "picture": "ac-32031",
+   "problem": "text",
+   "detail": "Text covers 21%: \"00\""
+  },
+  {
+   "picture": "ac-6571",
+   "problem": "text",
+   "detail": "Text covers 7%: \"EORCIA MAX\""
+  },
+  {
+   "picture": "ac-68952",
+   "problem": "cut_off_subject",
+   "detail": "The face touches the edge"
+  },
+  {
+   "picture": "ac-61440",
+   "problem": "text",
+   "detail": "Text covers 6%: \"PIPCORN\""
+  },
+  {
+   "picture": "ac-62636",
+   "problem": "blurred",
+   "detail": "Edge strength 13"
+  },
+  {
+   "picture": "ac-91613",
+   "problem": "cut_off_subject",
+   "detail": "The face touches the edge"
+  },
+  {
+   "picture": "ac-39",
+   "problem": "low_resolution",
+   "detail": "175 by 181"
+  },
+  {
+   "picture": "ac-60725",
+   "problem": "near_black",
+   "detail": "Average brightness 34 of 255"
+  },
+  {
+   "picture": "ac-61295",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "ac-34915",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "ac-34915",
+   "problem": "low_resolution",
+   "detail": "166 by 233"
+  },
+  {
+   "picture": "ac-6380",
+   "problem": "blurred",
+   "detail": "Edge strength 15"
+  },
+  {
+   "picture": "ac-6380",
+   "problem": "low_resolution",
+   "detail": "200 by 134"
+  },
+  {
+   "picture": "ac-6382",
+   "problem": "blurred",
+   "detail": "Edge strength 13"
+  },
+  {
+   "picture": "ac-6382",
+   "problem": "low_resolution",
+   "detail": "200 by 133"
+  },
+  {
+   "picture": "ac-6378",
+   "problem": "low_resolution",
+   "detail": "225 by 150"
+  },
+  {
+   "picture": "ac-6379",
+   "problem": "blurred",
+   "detail": "Edge strength 16"
+  },
+  {
+   "picture": "ac-82396",
+   "problem": "blurred",
+   "detail": "Edge strength 12"
+  },
+  {
+   "picture": "ac-7311",
+   "problem": "blurred",
+   "detail": "Edge strength 11"
+  },
+  {
+   "picture": "ac-8875",
+   "problem": "blurred",
+   "detail": "Edge strength 13"
+  },
+  {
+   "picture": "ac-8876",
+   "problem": "blurred",
+   "detail": "Edge strength 11"
+  },
+  {
+   "picture": "ac-19091",
+   "problem": "blurred",
+   "detail": "Edge strength 11"
+  },
+  {
+   "picture": "ac-19545",
+   "problem": "text",
+   "detail": "Text covers 3%: \"Lovely\""
+  },
+  {
+   "picture": "ac-17336",
+   "problem": "blurred",
+   "detail": "Edge strength 12"
+  },
+  {
+   "picture": "ac-62591",
+   "problem": "text",
+   "detail": "Text covers 6%: \"PITTY MODE★\""
+  },
+  {
+   "picture": "ac-60730",
+   "problem": "blurred",
+   "detail": "Edge strength 15"
+  },
+  {
+   "picture": "ac-1562",
+   "problem": "text",
+   "detail": "Text covers 5%: \"古文\""
+  },
+  {
+   "picture": "ac-28793",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "aw-7442-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 35 of 255"
+  },
+  {
+   "picture": "aw-5646-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 24"
+  },
+  {
+   "picture": "aw-5646-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 20"
+  },
+  {
+   "picture": "aw-42765-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 27 of 255"
+  },
+  {
+   "picture": "aw-8271-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-7881-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-7881-e8",
+   "problem": "empty",
+   "detail": "Only 15% of it has visible detail"
+  },
+  {
+   "picture": "aw-7881-c",
+   "problem": "text",
+   "detail": "Text covers 23%: \"冬中！ 090\""
+  },
+  {
+   "picture": "aw-11-e8",
+   "problem": "too_bright",
+   "detail": "Average brightness 228 of 255"
+  },
+  {
+   "picture": "aw-8147-e11",
+   "problem": "near_black",
+   "detail": "Average brightness 28 of 255"
+  },
+  {
+   "picture": "aw-12230-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 20"
+  },
+  {
+   "picture": "aw-3128-e12",
+   "problem": "empty",
+   "detail": "Only 15% of it has visible detail"
+  },
+  {
+   "picture": "aw-115-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 30 of 255"
+  },
+  {
+   "picture": "aw-6462-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 35 of 255"
+  },
+  {
+   "picture": "aw-13273-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 25 of 255"
+  },
+  {
+   "picture": "aw-13273-e5",
+   "problem": "empty",
+   "detail": "Only 16% of it has visible detail"
+  },
+  {
+   "picture": "aw-13593-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-13593-e12",
+   "problem": "empty",
+   "detail": "Only 16% of it has visible detail"
+  },
+  {
+   "picture": "aw-2039-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 31 of 255"
+  },
+  {
+   "picture": "aw-2039-e5",
+   "problem": "empty",
+   "detail": "Only 18% of it has visible detail"
+  },
+  {
+   "picture": "aw-4765-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 26"
+  },
+  {
+   "picture": "aw-9965-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 36 of 255"
+  },
+  {
+   "picture": "aw-7099-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 32 of 255"
+  },
+  {
+   "picture": "aw-7129-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 35 of 255"
+  },
+  {
+   "picture": "aw-7129-e1",
+   "problem": "empty",
+   "detail": "Only 18% of it has visible detail"
+  },
+  {
+   "picture": "aw-419-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 26"
+  },
+  {
+   "picture": "aw-41083-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 33 of 255"
+  },
+  {
+   "picture": "aw-7708-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-3725-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 24"
+  },
+  {
+   "picture": "aw-7157-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 32 of 255"
+  },
+  {
+   "picture": "aw-7157-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 18"
+  },
+  {
+   "picture": "aw-306-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 33 of 255"
+  },
+  {
+   "picture": "aw-306-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 25"
+  },
+  {
+   "picture": "aw-24-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 19"
+  },
+  {
+   "picture": "aw-5374-e5",
+   "problem": "too_bright",
+   "detail": "Average brightness 225 of 255"
+  },
+  {
+   "picture": "aw-6552-e4",
+   "problem": "text",
+   "detail": "Text covers 7%: \"有罪\""
+  },
+  {
+   "picture": "aw-8259-c",
+   "problem": "text",
+   "detail": "Text covers 6%: \"记念卓球大会\""
+  },
+  {
+   "picture": "aw-11447-e12",
+   "problem": "empty",
+   "detail": "Only 16% of it has visible detail"
+  },
+  {
+   "picture": "aw-7109-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-6060-e11",
+   "problem": "too_bright",
+   "detail": "Average brightness 232 of 255"
+  },
+  {
+   "picture": "aw-7239-e10",
+   "problem": "near_black",
+   "detail": "Average brightness 26 of 255"
+  },
+  {
+   "picture": "aw-10029-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 30 of 255"
+  },
+  {
+   "picture": "aw-8576-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 25 of 255"
+  },
+  {
+   "picture": "aw-1833-e8",
+   "problem": "text",
+   "detail": "Text covers 17%: \"Deparie 10:20 0212 10:35燕康中 ANE 0793 10:50 ANE 特票手虎店中 2562 1\""
+  },
+  {
+   "picture": "aw-11368-e12",
+   "problem": "empty",
+   "detail": "Only 19% of it has visible detail"
+  },
+  {
+   "picture": "aw-11368-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "aw-99-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-7753-e5",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-7753-e5",
+   "problem": "empty",
+   "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-290-e5",
+   "problem": "empty",
+   "detail": "Only 13% of it has visible detail"
+  },
+  {
+   "picture": "aw-290-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 20"
+  },
+  {
+   "picture": "aw-43211-e8",
+   "problem": "near_black",
+   "detail": "Average brightness 27 of 255"
+  },
+  {
+   "picture": "aw-43211-e8",
+   "problem": "empty",
+   "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-43211-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 19"
+  },
+  {
+   "picture": "aw-6318-c",
+   "problem": "text",
+   "detail": "Text covers 11%: \"SEIZON SENRYAKU!!\""
+  },
+  {
+   "picture": "aw-13949-e1",
+   "problem": "text",
+   "detail": "Text covers 8%: \"MATCH LESS JNK- YURI\""
+  },
+  {
+   "picture": "aw-8697-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 235 of 255"
+  },
+  {
+   "picture": "aw-6726-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 27 of 255"
+  },
+  {
+   "picture": "aw-5067-e12",
+   "problem": "too_bright",
+   "detail": "Average brightness 225 of 255"
+  },
+  {
+   "picture": "aw-7996-c",
+   "problem": "near_black",
+   "detail": "Average brightness 28 of 255"
+  },
+  {
+   "picture": "aw-7996-c",
+   "problem": "empty",
+   "detail": "Only 17% of it has visible detail"
+  },
+  {
+   "picture": "aw-10846-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 231 of 255"
+  },
+  {
+   "picture": "aw-7245-e12",
+   "problem": "too_bright",
+   "detail": "Average brightness 237 of 255"
+  },
+  {
+   "picture": "aw-7245-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 25"
+  },
+  {
+   "picture": "aw-6203-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 17"
+  },
+  {
+   "picture": "aw-6061-e4",
+   "problem": "low_resolution",
+   "detail": "243 by 225"
+  },
+  {
+   "picture": "aw-4242-e8",
+   "problem": "text",
+   "detail": "Text covers 19%: \"REIJI 国集/Nationality JAPAN 性测/Sex 免行年月日/Dateof is 有效期闻遇了日/Da\""
+  },
+  {
+   "picture": "aw-6742-c",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-11023-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 225 of 255"
+  },
+  {
+   "picture": "aw-10051-e5",
+   "problem": "text",
+   "detail": "Text covers 8%: \"食品一\""
+  },
+  {
+   "picture": "aw-2649-e8",
+   "problem": "empty",
+   "detail": "Only 14% of it has visible detail"
+  },
+  {
+   "picture": "aw-2649-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-7660-e5",
+   "problem": "empty",
+   "detail": "Only 15% of it has visible detail"
+  },
+  {
+   "picture": "aw-763-e12",
+   "problem": "empty",
+   "detail": "Only 14% of it has visible detail"
+  },
+  {
+   "picture": "aw-763-e12",
+   "problem": "blurred",
+   "detail": "Edge strength 26"
+  },
+  {
+   "picture": "aw-7657-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 33 of 255"
+  },
+  {
+   "picture": "aw-214-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 21"
+  },
+  {
+   "picture": "aw-1165-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 25"
+  },
+  {
+   "picture": "aw-1165-e2",
+   "problem": "blurred",
+   "detail": "Edge strength 20"
+  },
+  {
+   "picture": "aw-1165-e4",
+   "problem": "blurred",
+   "detail": "Edge strength 19"
+  },
+  {
+   "picture": "aw-1165-c",
+   "problem": "near_black",
+   "detail": "Average brightness 25 of 255"
+  },
+  {
+   "picture": "aw-3763-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 36 of 255"
+  },
+  {
+   "picture": "aw-5191-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 26"
+  },
+  {
+   "picture": "aw-1547-e1",
+   "problem": "near_black",
+   "detail": "Average brightness 29 of 255"
+  },
+  {
+   "picture": "aw-1547-e12",
+   "problem": "near_black",
+   "detail": "Average brightness 28 of 255"
+  },
+  {
+   "picture": "aw-49-e1",
+   "problem": "blurred",
+   "detail": "Edge strength 23"
+  },
+  {
+   "picture": "aw-49-e5",
+   "problem": "blurred",
+   "detail": "Edge strength 21"
+  },
+  {
+   "picture": "aw-4900-e8",
+   "problem": "blurred",
+   "detail": "Edge strength 24"
+  },
+  {
+   "picture": "aw-13277-e4",
+   "problem": "text",
+   "detail": "Text covers 6%: \"ketOffice 定期券 0~20:00\""
+  },
+  {
+   "picture": "aw-10706-c",
+   "problem": "too_bright",
+   "detail": "Average brightness 222 of 255"
+  },
+  {
+   "picture": "aw-7879-e12",
+   "problem": "empty",
+   "detail": "Only 20% of it has visible detail"
+  },
+  {
+   "picture": "ac-69147",
+   "problem": "duplicate",
+   "detail": "Nearly the same picture as ac-92626; never used together"
+  },
+  {
+   "picture": "ac-66875",
+   "problem": "duplicate",
+   "detail": "Nearly the same picture as ac-69147; never used together"
+  }
+ ],
+ "curationProblems": []
+}

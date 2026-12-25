@@ -1,18 +1,13 @@
-// npm run content:difficulty [-- <database>] : compares each picture's difficulty with how people really did. Suggests; never edits.
+// npm run content:difficulty [-- <database>] : the administrator's report from a local database, as JSON. The server offers the same at /api/v1/admin/report.
 import { existsSync } from 'node:fs'
+import { calibrate, shiftsFrom, usablePlays } from '../../apps/server/src/calibrate.ts'
+import { ContentStore } from '../../apps/server/src/content.ts'
+import { difficultyReport } from '../../apps/server/src/report.ts'
 import { Store } from '../../apps/server/src/store.ts'
 
-/** Fewer answers than this say more about the player than the picture. */
-export const least = 20
-/** Generous overlaps, so a picture near a border keeps the tier it has. */
-export const suggest = (tier: 'easy' | 'medium' | 'hard', rate: number) =>
-  rate >= 0.8 ? 'easy' : rate <= 0.3 ? 'hard' : tier === 'easy' && rate < 0.6 ? 'medium' : tier === 'hard' && rate > 0.5 ? 'medium' : tier
-
-if (import.meta.main) {
-  const file = process.argv[2] ?? process.env.ANIQ_DB ?? 'data/aniq.sqlite'
-  if (!existsSync(file)) { console.error(`No database at ${file}`); process.exit(2) }
-  const store = new Store(file), all = store.solveRates(), ready = all.filter(r => r.answers >= least && r.players >= 5), moves = ready.map(r => ({ ...r, suggested: suggest(r.tier, r.rate) })).filter(r => r.suggested !== r.tier)
-  store.close()
-  console.log(`${all.length} pictures answered; ${ready.length} have ${least}+ answers from 5+ people; ${moves.length} look misplaced`)
-  for (const m of moves) console.log(`${m.question}\t${m.tier} -> ${m.suggested}\t${Math.round(m.rate * 100)}% of ${m.answers}`)
-}
+const file = process.argv[2] ?? process.env.ANIQ_DB ?? 'data/aniq.sqlite'
+if (!existsSync(file)) { console.error(`No database at ${file}`); process.exit(2) }
+const store = new Store(file), content = new ContentStore({ drafts: true }), base = content.current
+content.calibrate(shiftsFrom(calibrate(usablePlays(store.plays()).plays, new Map(base.questions.map(q => [q.id, q.difficulty.score]))), base.questions))
+console.log(JSON.stringify(difficultyReport(store, content.current, content.stats().modes), null, 2))
+store.close()

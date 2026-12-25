@@ -22,6 +22,10 @@ type Kind = 'regular' | 'boss' | 'sudden'
 export type Settled = {
   matchId: string; instanceId: string; rules: Rules; question: LiveQuestion; asked: Question; reveal: Reveal
   frames: string[]; kind: Kind
+  /** Different wrong answers tried, per player. */
+  wrongs: Map<string, number>
+  /** Players whose result says nothing about the question: offline at the end, or their pictures failed. */
+  unreliable: Set<string>
 }
 export type RoomHooks = {
   clock: Clock
@@ -53,6 +57,7 @@ type Contender = {
 type Live = {
   card: Card; kind: Kind; question: Question; hashes: Set<string>; publicIds: Map<string, string>
   players: Set<string>; prepared: Set<string>; locks: Map<string, Lock>
+  wrongs: Map<string, Set<string>>
   faults: Map<string, number>; liveFaults: Set<string>; prepareBy: number; timeouts: number
 }
 type Match = {
@@ -296,8 +301,11 @@ export class Room {
       return lock(q.acceptedIds.includes(c.selectedId) ? 'correct' : 'miss')
     }
     if (!m.bundle.members[input.target]?.has(c.selectedId)) throw new CommandError('unknown_entry', 'That entry is not in this catalogue')
-    if (live.card.links?.some((a, i) => live.publicIds.get(a) !== c.links?.[i])) return 'retry'
-    return q.acceptedIds.includes(c.selectedId) ? lock('correct') : 'retry'
+    if (q.acceptedIds.includes(c.selectedId) && !live.card.links?.some((a, i) => live.publicIds.get(a) !== c.links?.[i])) return lock('correct')
+    const tried = live.wrongs.get(id) ?? new Set<string>()
+    live.wrongs.set(id, tried)
+    if (tried.size < 200) tried.add([c.selectedId, ...c.links ?? []].join())
+    return 'retry'
   }
 
   /** What a locked correct answer is worth, for the private reply to the player who gave it. */
@@ -340,7 +348,8 @@ export class Room {
       seed = dailySeed(daily.date, daily.version)
     }
     const plan = planDeck({
-      bundle, rules, seed, count, excluded: daily ? new Set() : excluded, ...(daily ? {} : { recent }),
+      // Everyone's Daily is the same all day, so corrections learned meanwhile must not change it.
+      bundle: daily ? bundle.baseline ?? bundle : bundle, rules, seed, count, excluded: daily ? new Set() : excluded, ...(daily ? {} : { recent }),
       ...(tiers ? { tiers } : {}), ...(required ? { required } : {})
     })
     const deck = plan.cards
@@ -388,7 +397,8 @@ export class Room {
   private playing() { return [...this.match!.players.values()].filter(p => !p.forfeited) }
   private ask(card: Card, kind: Kind, now: number, timeouts = 0) {
     const m = this.match!, q = card.question
-    const duration = m.speedLeft !== null && kind === 'regular' ? Math.min(this.h.timing.questionMs, Math.floor(m.speedLeft)) : this.h.timing.questionMs
+    const full = card.links ? this.h.timing.connectMs : this.h.timing.questionMs
+    const duration = m.speedLeft !== null && kind === 'regular' ? Math.min(full, Math.floor(m.speedLeft)) : full
     // Clues that could never appear inside a shortened window are not sent at all.
     const stages = card.presentation.stages.filter(s => s.atMs < duration)
     const publicIds = new Map([...new Set(stages.flatMap(s => s.assetIds))].map(a => [a, m.bundle.assets.get(a)!.hash.slice(0, 16)]))
@@ -409,7 +419,7 @@ export class Room {
       kind === 'sudden' ? m.sudden!.ids.includes(p.id) : p.outAt === Infinity && !(kind === 'boss' && p.wager === 'skip')).map(p => p.id))
     m.live = {
       card, kind, question, hashes: new Set(question.assets.map(a => a.hash)), publicIds, players, timeouts,
-      prepared: new Set(), locks: new Map(), faults: new Map(), liveFaults: new Set(), prepareBy: now + this.h.timing.prepareMs
+      prepared: new Set(), locks: new Map(), wrongs: new Map(), faults: new Map(), liveFaults: new Set(), prepareBy: now + this.h.timing.prepareMs
     }
     m.frames.push(...footprint(m.bundle, q))
     this.reveal = null; this.startAt = this.endAt = this.wagerDeadline = null
@@ -475,7 +485,9 @@ export class Room {
     }
     const s: Settled = {
       matchId: m.id, instanceId: q.instanceId, rules: m.rules, question: live.card.question, asked: q, reveal: this.reveal,
-      frames: footprint(m.bundle, live.card.question), kind: live.kind
+      frames: footprint(m.bundle, live.card.question), kind: live.kind,
+      wrongs: new Map([...live.wrongs].map(([id, w]) => [id, w.size])),
+      unreliable: new Set([...live.players].filter(id => live.liveFaults.has(id) || !this.seats.get(id)?.connected))
     }
     m.log.push(s)
     this.h.settled(s)

@@ -13,7 +13,8 @@ import { systemClock } from './clock.ts'
 import type { Config } from './config.ts'
 import { ContentStore } from './content.ts'
 import { Hub, maxMessageBytes } from './hub.ts'
-import { createGate, gatePage } from './gate.ts'
+import { createGate, gatePage, sameSecret } from './gate.ts'
+import { difficultyReport, reportPage } from './report.ts'
 import { CommandError, checkRules } from './room.ts'
 import type { Guest } from './room.ts'
 import { equip, inventoryView, progressView } from './progress.ts'
@@ -161,7 +162,26 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       return reply(res, { playerId: g.id, name: g.name, avatarId: g.avatarId }, cookie(token))
     }
 
+    if (path === '/api/v1/admin/report' && method === 'GET') {
+      // Lists every answer, so it needs its own key even inside a private game. Any user name works.
+      if (!config.adminKey) throw new HttpError(404, 'not_found', 'Not found')
+      const given = Buffer.from(/^Basic (.+)$/.exec(req.headers.authorization ?? '')?.[1] ?? '', 'base64').toString('utf8')
+      if (!given) { res.writeHead(401, { 'www-authenticate': 'Basic realm="AniQ report", charset="UTF-8"', 'cache-control': 'no-store' }).end('Key needed'); return }
+      throttle(req, 'admin', 20)
+      if (!sameSecret(given.slice(given.indexOf(':') + 1), config.adminKey)) { res.writeHead(401, { 'www-authenticate': 'Basic realm="AniQ report", charset="UTF-8"', 'cache-control': 'no-store' }).end('Wrong key'); return }
+      const report = difficultyReport(store, content.current, content.stats().modes)
+      if (url.searchParams.get('format') === 'json') return reply(res, report)
+      res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" })
+      res.end(req.method === 'HEAD' ? undefined : reportPage(report)); return
+    }
+
     const me = need(req)
+    if (on === 'POST /api/v1/availability') {
+      const rules = (await readJson(req))?.rules
+      if (!isRules(rules)) throw new HttpError(400, 'bad_rules', 'Invalid rules')
+      throttle(req, 'availability', 120)
+      return reply(res, hub.available(me.id, rules))
+    }
     if (on === 'POST /api/v1/me/link') return reply(res, store.createLink(me.id))
     if (on === 'GET /api/v1/me/collection') return reply(res, store.collection(me.id, content.current))
     if (on === 'GET /api/v1/me/progress') return reply(res, progressView(me.id, store.profile(me.id), Date.now()))

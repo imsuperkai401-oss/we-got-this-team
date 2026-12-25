@@ -4,7 +4,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { IncomingMessage } from 'node:http'
 
 const name = 'aniq_pass'
-const same = (a: string, b: string) => {
+export const sameSecret = (a: string, b: string) => {
   const x = createHmac('sha256', 'aniq').update(a).digest(), y = createHmac('sha256', 'aniq').update(b).digest()
   return timingSafeEqual(x, y)
 }
@@ -13,8 +13,8 @@ export const createGate = (password: string, secure: boolean) => {
   const pass = createHmac('sha256', password).update('aniq private game v1').digest('hex')
   return {
     allowed: (req: IncomingMessage): boolean =>
-      (req.headers.cookie ?? '').split(';').some(c => { const [k, v] = c.trim().split('='); return k === name && !!v && same(v, pass) }),
-    matches: (attempt: unknown): boolean => typeof attempt === 'string' && same(attempt, password),
+      (req.headers.cookie ?? '').split(';').some(c => { const [k, v] = c.trim().split('='); return k === name && !!v && sameSecret(v, pass) }),
+    matches: (attempt: unknown): boolean => typeof attempt === 'string' && sameSecret(attempt, password),
     cookie: `${name}=${pass}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000${secure ? '; Secure' : ''}`
   }
 }

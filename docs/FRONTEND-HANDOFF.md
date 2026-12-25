@@ -90,3 +90,14 @@ The server knows only IDs and names; the art lives in `apps/web`. The profile ed
 ## Commits
 
 See `git log` on `claude/aniq-backend`: "Search by whole words…", "Fair timing on slow connections…", "Add progression, signed saves…", "Add 1,038 characters…".
+
+## Difficulty update: what the frontend can use
+
+No web file changed, and nothing below is required for the app to keep working.
+
+1. **Show limits before a match.** `GET /api/v1/content` returns `series[].byDifficulty` and `modes[mode][difficulty]`. Next to each difficulty, show the count or dim it at 0. For exact numbers with the player's spoiler filters, call `client.availability(rules)`: when `enough` is false, show `message` and offer a button for `alternative.difficulty`. Let the player choose; do not switch for them.
+2. **Error `difficulty_unavailable`** from Quick Match and bot matches: show the server's `message`.
+3. **Connecting Images lasts 25 seconds.** The timer already reads `durationMs`.
+4. **Openings vary more.** Any crop window and any set of tiles can now appear, up to 10 tiles at the start. The effects are the same as before.
+5. **Smaller pictures on boards.** Nine full-size pictures are heavy. `/assets/<hash>/480.webp` is enough for tiles, with the full one for holding. Keep reporting the contract `hash`. Not every picture has a 480 version; the server then sends the full one.
+6. **Curation.** Send focal points, difficulty and exclusions as a file in `content/curation/`. See `docs/CURATION.md`. Your 17 late-clue pictures were moved there from `challenge.ts`, unchanged in effect.
