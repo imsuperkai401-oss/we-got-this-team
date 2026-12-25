@@ -1,3 +1,4 @@
+import type {Waiting} from './Discovery.tsx'
 // Connects the screens to the real server. No scores, rivals or answers are invented here.
 import { useSyncExternalStore } from 'react'
 import { AniqError, createAniqClient } from '../../../packages/client/index.ts'
@@ -17,7 +18,7 @@ const texts: Record<string, string> = {
   pool_empty: 'No pictures are available for this match yet.', disconnected: 'Could not reach the server. Try again.', in_match: 'Leave your current match first.'
 }
 export const client = createAniqClient(location.origin)
-type State = { user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
+type State = { waiting?: Waiting; user: User; room: Room | null; status: string; queue: QueueStatus['status']; error: string; content: ContentStats | null; review: MatchReview | null; collection: Collection | null; busy: boolean }
 let state: State = {
   user: load<User>('aniq1', { avatarId:'lg-0-0-0-0', name: `Guest ${Math.floor(100 + Math.random() * 900)}`, sound: false, games: 0, best: 0, mode: 'rush', difficulty: 'mixed', pictures: 'all', series: 'one-piece' }),
   room: null, status: 'offline', queue: 'idle', error: '', content: null, review: null, collection: null, busy: false
@@ -84,7 +85,7 @@ export const setReady = (ready: boolean) => act(async () => {
 })
 export const rematch = () => act(() => send({ type: 'rematch', matchId: state.room!.matchId! }))
 export const leave = () => act(async () => {
-  if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
+  if (state.queue !== 'idle') { patch({ queue: 'idle', waiting:undefined }); await client.post('/api/v1/queue', {}, 'DELETE') }
   if (state.room) { try { if (client.status === 'online') await send({ type: 'leave' }); else { client.close(); client.forgetRoom() } } finally { remember(null); patch({ room: null, review: null }) } }
 })
 /** Reasons that pressing Ready again cannot fix. */
@@ -100,24 +101,33 @@ const readyUp = async () => {
 }
 export type BotLevel = 'easy' | 'normal' | 'hard'
 export const playBot = (level: BotLevel) => act(async () => {
-  if (state.queue !== 'idle') { patch({ queue: 'idle' }); await client.post('/api/v1/queue', {}, 'DELETE') }
+  if (state.queue !== 'idle') { patch({ queue: 'idle', waiting:undefined }); await client.post('/api/v1/queue', {}, 'DELETE') }
   await enter()
   await client.post<QueueStatus>('/api/v1/practice', { level, rules: rulesFor(state.user) })
   await readyUp()
 })
+let searchTicket=0
 export const quickMatch = () => act(async () => {
   await enter()
   let q = await client.post<QueueStatus>('/api/v1/queue', { rules: rulesFor(state.user) })
-  patch({ queue: q.status })
+  patch({ queue: q.status, waiting:q.status==='waiting'?q:undefined })
+  const ticket=++searchTicket
   void (async () => {
     try {
-      while (state.queue === 'waiting' && q.status === 'waiting') { await new Promise(ok => setTimeout(ok, 1500)); if (state.queue === 'waiting') q = await client.get<QueueStatus>('/api/v1/queue') }
-      if (state.queue === 'idle') return
-      patch({ queue: 'idle' })
+      while (state.queue === 'waiting' && q.status === 'waiting') {
+        await new Promise(ok => setTimeout(ok,1500))
+        if(state.queue!=='waiting'||ticket!==searchTicket)return
+        q=await client.get<QueueStatus>('/api/v1/queue')
+        if(ticket!==searchTicket||state.queue!=='waiting')return
+        if(q.status==='waiting')patch({waiting:q})
+      }
+      if (state.queue === 'idle'||ticket!==searchTicket) return
+      patch({ queue: 'idle', waiting:undefined })
       if (q.status !== 'matched') return patch({ error: 'The search ended. Try again.' })
       await send({ type: 'join', code: q.code })
       await readyUp()
-    } catch (e) { patch({ queue: 'idle', error: explain(e) }) }
+    } catch (e) { if(ticket===searchTicket&&state.queue!=='idle')patch({ queue:'idle',waiting:undefined,error:explain(e) })
+      else if(ticket===searchTicket&&q.status==='matched')patch({error:explain(e)}) }
   })()
 })
 export const loadContent = () => client.get<ContentStats>('/api/v1/content').then(content => patch({ content })).catch(() => {})

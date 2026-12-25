@@ -1,3 +1,4 @@
+import { Genres } from './Discovery.tsx'
 import { Emblem } from './Emblem.tsx'
 import { useEffect, useState, useRef } from 'react'
 import { matchStats } from '../../../packages/client/events.ts'
@@ -223,7 +224,31 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
     </div>
   )
 }
+const size = 20
+const pageOfHistory = (before?: number) =>
+  client.get<History>(
+    '/api/v1/me/history?limit=' + (size + 1) + (before === undefined ? '' : '&before=' + before),
+  )
 export function RecordPage() {
+  const [more, hasMore] = useState(false),
+    [loading, wait] = useState(false),
+    [pageError, error] = useState(false)
+  async function older() {
+    if (loading) return
+    wait(true)
+    error(false)
+    try {
+      const page = await pageOfHistory(history?.matches.at(-1)?.finishedAt)
+      const seen = new Set(history?.matches.map((m) => m.matchId))
+      const extra = page.matches.filter((m) => !seen.has(m.matchId)).slice(0, size)
+      load({ matches: [...(history?.matches ?? []), ...extra] })
+      hasMore(page.matches.length > size && extra.length > 0)
+    } catch {
+      error(true)
+    } finally {
+      wait(false)
+    }
+  }
   const [data, set] = useState<Progress>(),
     [history, load] = useState<History>(),
     [failed, fail] = useState(false)
@@ -233,7 +258,16 @@ export function RecordPage() {
       .then(() =>
         Promise.all([
           client.get<Progress>('/api/v1/me/progress').then((x) => !off && set(x)),
-          client.get<History>('/api/v1/me/history?limit=20').then((x) => !off && load(x)),
+          pageOfHistory()
+            .then((x) => {
+              if (!off) {
+                load({ matches: x.matches.slice(0, size) })
+                hasMore(x.matches.length > size)
+              }
+            })
+            .catch(() => {
+              if (!off) error(true)
+            }),
         ]),
       )
       .catch(() => !off && fail(true))
@@ -263,6 +297,7 @@ export function RecordPage() {
           ['Avg. correct', seconds(a.averageMs)],
         ]}
       />
+      <Genres data={data.genres} />
       <details>
         <summary>Daily challenges</summary>
         {data.daily.challenges.map((c) => (
@@ -293,14 +328,23 @@ export function RecordPage() {
       </details>
       <h3>Match history</h3>
       {!history ? (
-        <p>{failed ? 'History unavailable' : 'Loading…'}</p>
+        pageError ? null : (
+          <p>Loading…</p>
+        )
       ) : !history.matches.length ? (
         <p>Finish a duel to start your history.</p>
       ) : (
         history.matches.map((g) => (
-          <div className="row item" key={g.matchId}>
+          <div className="row item history-entry" key={g.matchId}>
             <span>
               {g.rival?.name ?? 'Rival'}
+              <time dateTime={new Date(g.finishedAt).toISOString()}>
+                {new Date(g.finishedAt).toLocaleDateString(undefined, {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </time>
               <span className="alias">
                 {modeName(g.mode)} · {g.result} · {g.xp} XP
               </span>
@@ -310,6 +354,12 @@ export function RecordPage() {
             </b>
           </div>
         ))
+      )}
+      {pageError && <p role="alert">Couldn’t load matches. Try again.</p>}
+      {(more || pageError) && (
+        <button className="glass older" onClick={older} disabled={loading}>
+          {loading ? 'Loading…' : pageError ? 'Retry history' : 'Load older matches'}
+        </button>
       )}
     </>
   )

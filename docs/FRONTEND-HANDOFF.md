@@ -1,6 +1,6 @@
 # Frontend handoff: progression and live match data
 
-For the designer. The server, types and client helpers below are done and tested, and the Lunar Glass screens now use them. Not on screen yet: history beyond the latest 20 matches, genre and format statistics, and players waiting in other modes. `aniq-contract-v1.ts` is untouched; everything here is additive.
+For the designer. The server, types and client helpers below are done and tested, and the Lunar Glass screens now use them. Not on screen yet: format statistics. `aniq-contract-v1.ts` is untouched; everything here is additive.
 
 Types: `packages/contracts/aniq-progress-v1.ts`. Helpers: `packages/client/events.ts`. All calls are same-origin JSON with the session cookie, through `client.get(...)` and `client.post(path, body, method)`.
 

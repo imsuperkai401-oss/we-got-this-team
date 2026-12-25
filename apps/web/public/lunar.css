@@ -827,3 +827,17 @@ summary {
 .identity .wardrobe summary {
   min-height: 44px;
 }
+.activity .row{gap:10px;text-align:left;padding:12px 0;border-bottom:var(--line)}
+.activity .row>span:not(.mode-icon){flex:1}
+.activity .row>b{color:var(--gold);font-size:13px}
+.activity .row img,.activity .row svg{width:32px;height:32px}
+.activity p.note,.genres p.note{font-size:13px;color:#b9d0e5}
+.genres select{background:#09223c;color:var(--ice);border:var(--line);border-radius:12px;min-height:44px;padding:0 8px;font-size:16px}
+.genre{padding:13px 0 5px;text-transform:capitalize}
+.genre .row:last-child{font-size:12px;color:#b9d0e5;text-transform:none}
+.meter{height:6px;background:#071629;border-radius:9px;margin:8px 0;overflow:hidden}
+.meter div{transform-origin:left;height:100%;background:linear-gradient(90deg,#449dca,#95f4ff);border-radius:9px}
+.history-entry time{display:block;font-size:11px;font-weight:400;color:#a9bed3;margin:4px 0}
+.history-entry>span{min-width:0;overflow-wrap:anywhere}
+.history-entry>b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.older{min-height:48px}

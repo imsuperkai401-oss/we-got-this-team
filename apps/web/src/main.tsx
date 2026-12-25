@@ -1,3 +1,4 @@
+import {SearchActivity} from './Discovery.tsx'
 import {Count,Prize,useLooks,Review,Breakdown,RecordPage} from './Record.tsx'
 import {Identity,Portrait,Title} from './Identity.tsx'
 import { ModeIcon } from './ModeIcon.tsx'
@@ -46,7 +47,7 @@ function App() {
     {(error || (room && status !== 'online')) && <div className="banner" role="alert" onClick={clearError}>{status === 'replaced' ? 'AniQ is open in another tab.' : error || 'Reconnecting · keeping your seat…'}</div>}
     <header><button aria-label="AniQ home" disabled={active} onClick={() => go('Play')}><Brand /></button>{!active && <nav>{tabs.map(([label, Icon]) => <button key={label} className={page === label ? 'on' : ''} onClick={() => go(label)}><Icon size={20} />{label}</button>)}</nav>}<div className="profile">{!active && <button aria-label="Settings" className="circle" onClick={() => go('Settings')}><Settings size={20} /></button>}<button disabled={active} aria-label="Edit player" onClick={()=>go('Profile')}><Portrait id={user.avatarId}/></button></div></header>
     <main>{room ? on ? <Duel room={room} /> : <section className="panel">{room.phase === 'lobby' ? <Lobby room={room} busy={busy} /> : room.phase === 'wager' ? <Wager room={room} /> : <Results room={room} review={review} busy={busy} />}</section>
-      : queue !== 'idle' ? <section className="panel search"><div className="radar"><Portrait id={user.avatarId}/></div><h2>Finding a rival</h2><p role="status">Waiting for another player to search for a match. This only pairs you with real people, so it can take a while.</p><button className="primary" disabled={busy} onClick={() => { ping(); void playBot('normal') }}><Bot />Play a bot instead</button><button className="glass" onClick={leave}>Cancel</button></section>
+      : queue !== 'idle' ? <section className="panel search"><div className="radar"><Portrait id={user.avatarId}/></div><h2>Finding a rival</h2><SearchActivity/><button className="primary" disabled={busy} onClick={() => { ping(); void playBot('normal') }}><Bot />Play a bot instead</button><button className="glass" onClick={leave}>Cancel</button></section>
       : home ? <section className="menu"><Brand /><div className="tag">Every frame counts.</div>
         <button className="primary" onClick={() => go('Play Versus')}><Swords size={30} />Play Versus<ChevronRight /></button>
         <button className="glass solo" disabled={empty} onClick={() => go('Play a Bot')}><img className="bot-mini" src="/bot.webp" alt="" />Play a Bot</button>
