@@ -11,7 +11,7 @@
       "prominence": { "$ref": "#/$defs/percent" }, "difficulty": { "$ref": "#/$defs/percent" }, "approve": { "const": true }, "exclude": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" } } } },
     "questions": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": {
       "tier": { "enum": ["easy", "medium", "hard"] }, "difficulty": { "$ref": "#/$defs/percent" },
-      "modes": { "type": "array", "minItems": 1, "items": { "enum": ["rush", "show", "mixed", "focus", "dna", "connect", "memory", "survival", "speedrun", "tower", "revenge", "mastery", "daily", "adaptive"] } },
+      "modes": { "type": "array", "minItems": 1, "items": { "enum": ["rush", "show", "mixed", "focus", "dna", "connect", "memory", "survival", "speedrun", "tower", "revenge", "mastery", "daily", "adaptive", "mindgames"] } },
       "clueOrder": { "type": "array", "items": { "type": "string" }, "minItems": 3, "maxItems": 3, "uniqueItems": true },
       "approve": { "const": true }, "exclude": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" } } } },
     "characters": { "type": "object", "additionalProperties": { "type": "object", "additionalProperties": false, "properties": { "prominence": { "$ref": "#/$defs/percent" }, "note": { "$ref": "#/$defs/text" } } } },

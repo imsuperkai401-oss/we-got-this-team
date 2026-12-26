@@ -33,9 +33,9 @@ export class FakeClock implements Clock {
 let shared: ContentStore | undefined
 export const fixtures = () => shared ??= new ContentStore({ fixtures: true })
 export const questionOf = (bundle: Bundle, hashes: string[]): LiveQuestion => {
-  const owner = new Map([...bundle.assets.values()].map(a => [a.hash, a.id]))
-  const id = owner.get(hashes[0]!)
-  return bundle.questions.find(q => q.presentations.some(p => p.stages.some(s => s.assetIds.includes(id!))))!
+  // One picture file can belong to two packs.
+  const ids = [...bundle.assets.values()].filter(a => a.hash === hashes[0]).map(a => a.id)
+  return bundle.questions.find(q => q.presentations.some(p => p.stages.some(s => s.assetIds.some(a => ids.includes(a)))))!
 }
 /** A valid catalogue entry (or option) that is not accepted. */
 export const wrongFor = (bundle: Bundle, q: LiveQuestion) =>

@@ -5,6 +5,7 @@ import type { Mode, Rules, Tier } from '../../../packages/contracts/index.ts'
 import type { Bundle, LiveQuestion } from './content.ts'
 import { categories, presentationAssets, questionAssets, visualCategories } from './content-schema.ts'
 import type { Presentation } from './content-schema.ts'
+import { planMind } from './mind-content.ts'
 import { disguise, unlike } from './style.ts'
 import type { Style } from './style.ts'
 
@@ -64,7 +65,7 @@ const allowed: Partial<Record<Mode, (q: LiveQuestion, r: Rules) => boolean>> = {
 const tierIn = (q: LiveQuestion, r: Pick<Rules, 'mode'>): Tier => r.mode === 'focus' ? q.focusTier ?? q.tier : q.tier
 /** Everything the current rules and everyone's exclusions permit. */
 export const eligible = (bundle: Bundle, rules: Rules, excluded: ReadonlySet<string>): LiveQuestion[] =>
-  bundle.questions.filter(q =>
+  (rules.mode === 'mindgames' ? (bundle.mind ?? []).filter(q => !q.boss) : bundle.questions).filter(q =>
     !(q.category === 'scenes' && q.id.endsWith('-c')) && (!q.modes || q.modes.includes(rules.mode)) &&
     !q.spoilerScope.some(s => excluded.has(s)) && !excluded.has(q.franchise) &&
     (rules.difficulty === 'mixed' || rules.mode === 'tower' || tierIn(q, rules) === rules.difficulty) &&
@@ -108,6 +109,7 @@ export const towerTiers: Tier[] = ['easy', 'easy', 'easy', 'medium', 'medium', '
 const rank: Record<Tier, number> = { easy: 0, medium: 1, hard: 2 }
 
 export const planDeck = (input: PlanInput): Deck => {
+  if (input.rules.mode === 'mindgames') return planMind(input)
   const { bundle, rules, seed } = input
   const random = seeded(seed), recent = input.recent ?? new Set<string>()
   const pool = eligible(bundle, rules, input.excluded)

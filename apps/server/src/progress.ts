@@ -1,6 +1,7 @@
 // Applies one finished match to one player's profile. No storage and no clock here, so every rule can be tested directly.
 import type { Challenge, Equipped, HistoryEntry, Inventory, MatchReview, Mode, Progress, RewardLine, Rewards, Tally, Tier } from '../../../packages/contracts/index.ts'
 import { cosmetics, defaultLook, fatigue, feats, levelOf, owns, requirementOf, tasks, weeklyTasks, xpFor } from '../../../packages/rules/progression.ts'
+import { countMind } from './mind-stats.ts'
 import type { Count, Deed, Profile } from '../../../packages/rules/progression.ts'
 import { isBot } from './bot.ts'
 import { seeded, shuffle } from './deck.ts'
@@ -45,6 +46,7 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
   p.shows = shows; p.tower = Math.max(p.tower, tower)
 
   if (calibrated) p.calibrated = 1
+  const mind = countMind(p, review, id, !!bot, result === 'void' ? 'void' : result === 'win' ? 'win' : 'other')
 
   const week = weekOf(review.finishedAt)
   if (p.week.id !== week) p.week = { id: week, challenges: {} }
@@ -83,7 +85,7 @@ export const applyMatch = (old: Profile, review: MatchReview, id: string, answer
       const deed: Deed = {
         mode: review.rules.mode, won: result === 'win', bot, score: me.score, questions: review.questions.length, answered: answers.length, correct: fair.length,
         unaided: fair.filter(a => a.stage === 0).length, hard: fair.filter(a => a.tier === 'hard').length, characters: fair.filter(a => a.target === 'character').length,
-        genres: new Set(fair.flatMap(a => a.genres)).size, run: longest
+        genres: new Set(fair.flatMap(a => a.genres)).size, run: longest, ...(mind ? { clean: mind.clean, cases: mind.cases } : {})
       }
       const list = tasksFor(date), was = list.filter(t => (p.today.challenges[t.id] ?? 0) >= t.goal).length
       for (const t of list) {

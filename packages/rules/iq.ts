@@ -20,6 +20,8 @@ export const iqRules = {
   perPoint: 0.04,
   /** How much easier each further clue makes a question, in units, for at most two clues. */
   clue: 0.35, clues: 2,
+  /** Mind Games shows whole pictures one by one instead of uncovering one, so each helps a little less but up to five count. */
+  mind: { clue: 0.25, clues: 5 },
   /** The most that speed can ever be worth. About a third of one clue. */
   speed: 0.12,
   /** A right answer this likely proves nothing, so it earns nothing. This is what stops farming. A miss still counts. */
@@ -51,9 +53,9 @@ export const measureIq = (answers: Evidence[]): IqState => {
     for (const m of marks) seen.add(m)
     const difficulty = (a.score - 50) * r.perPoint, guess = a.choices ? 1 / a.choices : 0
     // A miss means every clue was not enough. A solve is worth more the fewer clues it took.
-    const used = Math.min(r.clues, a.correct ? a.stage ?? 0 : Math.max(0, (a.stages ?? 1) - 1))
+    const by = a.mode === 'mindgames' ? r.mind : r, used = Math.min(by.clues, a.correct ? a.stage ?? 0 : Math.max(0, (a.stages ?? 1) - 1))
     const pace = a.correct && a.elapsed !== null && a.duration ? r.speed * Math.max(0, 1 - a.elapsed / a.duration) : 0
-    const hard = difficulty - r.clue * used + pace, knows = sigmoid(ability - hard)
+    const hard = difficulty - by.clue * used + pace, knows = sigmoid(ability - hard)
     const why: Reason | null = repeat ? 'repeat' : a.known ? 'title_known' : a.mode === 'revenge' ? 'revenge' : !a.reliable ? 'connection' : !awake.has(a.match) ? 'idle'
       : a.correct && (a.elapsed ?? 0) < r.tooFast ? 'too_fast' : a.correct && knows > r.obvious ? 'too_easy' : null
     if (why) ignored[why] = (ignored[why] ?? 0) + 1

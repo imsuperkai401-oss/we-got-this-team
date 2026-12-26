@@ -13,12 +13,20 @@ export type Profile = {
   /** 1 once Anime IQ has stopped being provisional. */
   calibrated: number
   genres: Record<string, Count>; formats: Record<string, Count>; modes: Record<string, { played: number; wins: number }>
+  mind?: { people: MindCount; bots: MindCount }
   days: { last: string; streak: number; best: number }
   today: { date: string; matches: number; rivals: Record<string, number>; challenges: Record<string, number> }
   week: { id: string; challenges: Record<string, number> }
   achievements: Record<string, number>
   equipped: Partial<Record<Slot, string | null>>
 }
+/** Mind Games totals, kept apart for matches against people and against bots. */
+export type MindCount = {
+  matches: number; wins: number; rounds: number; correct: number; clues: number; /** Points paid in solved rounds, and the sum of the shares of the base kept there. */ spent: number; retained: number
+  clean: number; privates: number; privateSolved: number; assisted: number; bosses: number; bossesSolved: number
+  fastest: { ms: number; matchId: string } | null; efficient: { share: number; matchId: string; number: number } | null
+}
+export const emptyMind = (): MindCount => ({ matches: 0, wins: 0, rounds: 0, correct: 0, clues: 0, spent: 0, retained: 0, clean: 0, privates: 0, privateSolved: 0, assisted: 0, bosses: 0, bossesSolved: 0, fastest: null, efficient: null })
 export type Count = { answered: number; correct: number; ms: number }
 export const emptyProfile = (): Profile => ({
   xp: 0, played: 0, wins: 0, losses: 0, draws: 0, botWins: 0, hardBotWins: 0, answered: 0, correct: 0, unaided: 0, hard: 0, characters: 0, shows: 0,
@@ -50,6 +58,8 @@ export const fatigue = (matchesToday: number) => matchesToday < 10 ? 1 : matches
 export type Deed = {
   mode: string; won: boolean; bot: string | null; score: number; questions: number
   answered: number; correct: number; unaided: number; hard: number; characters: number; genres: number; run: number
+  /** Mind Games: rounds solved without buying a clue, and Black Cases solved. */
+  clean?: number; cases?: number
 }
 type Task = { id: string; name: string; goal: number; gain: (d: Deed) => number; /** Best single match rather than a running total. */ best?: true }
 /** Three are drawn for everyone each UTC day. All can be done against a bot. */
@@ -63,6 +73,7 @@ export const tasks: Task[] = [
   { id: 'daily-duel', name: 'Play the Daily Duel', goal: 1, gain: d => d.mode === 'daily' && d.correct ? 1 : 0 },
   { id: 'score-700', name: 'Score 700 in one match', goal: 700, gain: d => d.score, best: true },
   { id: 'run-4', name: 'Get 4 right in a row in one match', goal: 4, gain: d => d.run, best: true },
+  { id: 'mind-clean-3', name: 'Solve 3 Mind Games rounds without buying a clue', goal: 3, gain: d => d.clean ?? 0 },
   { id: 'genres-4', name: 'Solve 4 genres in one match', goal: 4, gain: d => d.genres, best: true }
 ]
 
@@ -74,10 +85,12 @@ export const weeklyTasks: Task[] = [
   { id: 'week-characters-15', name: 'Name 15 characters', goal: 15, gain: d => d.characters },
   { id: 'week-wins-5', name: 'Win 5 matches', goal: 5, gain: d => d.won ? 1 : 0 },
   { id: 'week-matches-10', name: 'Finish 10 matches', goal: 10, gain: d => d.correct ? 1 : 0 },
+  { id: 'week-mind-cases-2', name: 'Solve 2 Black Cases in Mind Games', goal: 2, gain: d => d.cases ?? 0 },
   { id: 'week-run-6', name: 'Get 6 right in a row in one match', goal: 6, gain: d => d.run, best: true },
   { id: 'week-score-1000', name: 'Score 1,000 in one match', goal: 1000, gain: d => d.score, best: true }
 ]
 
+const mindSum = (p: Profile, k: 'matches' | 'clean' | 'bossesSolved') => (p.mind?.people[k] ?? 0) + (p.mind?.bots[k] ?? 0)
 type Feat = { id: string; name: string; about: string; goal: number; value: (p: Profile) => number }
 export const feats: Feat[] = [
   { id: 'first-win', name: 'First Light', about: 'Win a match', goal: 1, value: p => p.wins + p.botWins },
@@ -106,6 +119,9 @@ export const feats: Feat[] = [
   { id: 'rival-25', name: 'Old Rivals', about: 'Beat real people 25 times', goal: 25, value: p => p.wins },
   { id: 'met-5', name: 'Good Company', about: 'Finish matches against 5 different people', goal: 5, value: p => p.met.length },
   { id: 'weekly-10', name: 'Steady Hand', about: 'Complete 10 weekly challenges', goal: 10, value: p => p.weeklies },
+  { id: 'mind-first', name: 'Opening Move', about: 'Finish a Mind Games match', goal: 1, value: p => mindSum(p, 'matches') },
+  { id: 'mind-clean-25', name: 'Cold Read', about: 'Solve 25 Mind Games rounds without buying a clue', goal: 25, value: p => mindSum(p, 'clean') },
+  { id: 'mind-cases-10', name: 'Case Closed', about: 'Solve 10 Black Cases', goal: 10, value: p => mindSum(p, 'bossesSolved') },
   { id: 'calibrated', name: 'Connoisseur', about: 'Answer enough for a settled Anime IQ', goal: 1, value: p => p.calibrated }
 ]
 
@@ -113,7 +129,7 @@ const starter: Unlock = { by: 'starter' }, level = (n: number): Unlock => ({ by:
 /** Rarity follows effort: the level needed, or how long the achievement takes. It never changes what an item does. */
 const rarities: Record<string, Rarity> = {
   'first-win': 'common', 'correct-50': 'common', 'days-3': 'common', 'rival-5': 'uncommon', 'hard-bot': 'uncommon', 'wins-10': 'uncommon', 'fast-2s': 'uncommon', 'met-5': 'uncommon', 'shows-25': 'uncommon', 'daily-7': 'uncommon',
-  'correct-1000': 'legendary', 'wins-50': 'legendary', 'shows-100': 'epic', 'rival-25': 'epic', 'weekly-10': 'epic', 'flawless': 'epic', 'days-7': 'epic', 'correct-250': 'rare'
+  'mind-first': 'common', 'mind-clean-25': 'rare', 'mind-cases-10': 'epic', 'correct-1000': 'legendary', 'wins-50': 'legendary', 'shows-100': 'epic', 'rival-25': 'epic', 'weekly-10': 'epic', 'flawless': 'epic', 'days-7': 'epic', 'correct-250': 'rare'
 }
 const rarityOf = (u: Unlock): Rarity => u.by === 'starter' ? 'common' : u.by === 'achievement' ? rarities[u.achievement] ?? 'rare' : u.level < 5 ? 'uncommon' : u.level < 12 ? 'rare' : u.level < 25 ? 'epic' : 'legendary'
 const item = (slot: Slot, key: string, name: string, unlock: Unlock): Cosmetic => ({ id: `${slot}-${key}`, slot, name, unlock, rarity: rarityOf(unlock) })
@@ -127,7 +143,7 @@ export const cosmetics: Cosmetic[] = [
   ...['Moon Chaser', 'Frame Hunter', 'Night Owl', 'Scene Scout', 'Rival', 'Quiet Storm'].map((n, i) => item('title', String(i), n, starter)),
   item('title', 'rising', 'Rising Star', level(2)), item('title', 'veteran', 'Veteran', level(10)), item('title', 'legend', 'Living Legend', level(25)),
   item('title', 'lightning', 'Lightning', feat('fast-2s')), item('title', 'unstoppable', 'Unstoppable', feat('run-10')), item('title', 'flawless', 'Flawless', feat('flawless')),
-  item('title', 'archivist', 'Archivist', feat('shows-100')), item('title', 'machine-breaker', 'Machine Breaker', feat('hard-bot')), item('title', 'every-frame', 'Every Frame Counts', feat('correct-1000')),
+  item('title', 'archivist', 'Archivist', feat('shows-100')), item('title', 'cold-read', 'Cold Read', feat('mind-clean-25')), item('title', 'case-closed', 'Case Closed', feat('mind-cases-10')), item('title', 'machine-breaker', 'Machine Breaker', feat('hard-bot')), item('title', 'every-frame', 'Every Frame Counts', feat('correct-1000')),
   item('title', 'old-rival', 'Old Rival', feat('rival-25')), item('title', 'steady-hand', 'Steady Hand', feat('weekly-10')), item('title', 'connoisseur', 'Connoisseur', feat('calibrated')),
   ...feats.map(f => item('badge', f.id, f.name, feat(f.id)))
 ]

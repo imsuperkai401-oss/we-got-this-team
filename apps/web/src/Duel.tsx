@@ -11,6 +11,7 @@ import { search } from '../../../packages/search/index.ts'
 import { client, leave, send, useLive } from './live.ts'
 import { lookAhead, searchReady } from './load.ts'
 import { modeName } from './modes.ts'
+import { CaseFile, Investigation } from './Mind.tsx'
 import { Picture } from './Picture.tsx'
 import { ping } from './sound.ts'
 
@@ -128,7 +129,7 @@ export function Duel({ room }: { room: Room }) {
   // The clock only starts once this player can both see the picture and search for it.
   const prepared = loaded === q.instanceId && (q.input.kind !== 'search' || !!catalogue)
   useEffect(() => {
-    if (prepared) lookAhead().catch(() => {})
+    if (prepared && !room.mind) lookAhead().catch(() => {})
   }, [prepared, q.instanceId])
   // Also repeats after a reconnect, because the server then asks for readiness again.
   useEffect(() => {
@@ -144,6 +145,10 @@ export function Duel({ room }: { room: Room }) {
     const typed = input.current?.value
     busy.current = true
     try {
+      // Mind Games paces wrong guesses. Waiting here means nobody has to press again.
+      const pause = room.mind ? room.mind.you.guessAt - client.serverNow() : 0
+      if (pause > 0) { say('One moment…'); await new Promise((ok) => setTimeout(ok, pause + 30)) }
+      if (current.current !== target.instanceId) return
       const r = await send({ type: 'guess', selectedId: entry.id, ...(grid ? { links } : {}), ...target })
       if (current.current !== target.instanceId || r.type !== 'ack') return
       if (r.status === 'retry') {
@@ -162,7 +167,7 @@ export function Duel({ room }: { room: Room }) {
       } // keep anything typed since
     } catch (e) {
       if (current.current === target.instanceId)
-        say(e instanceof AniqError && e.code === 'late' ? 'Just too late' : 'Not sent · Try again')
+        say(e instanceof AniqError && e.code === 'late' ? 'Just too late' : e instanceof AniqError && e.code === 'cooldown' ? e.message : 'Not sent · Try again')
     } finally {
       busy.current = false
     }
@@ -199,7 +204,7 @@ export function Duel({ room }: { room: Room }) {
     >
       <div className="row">
         <small>
-          {q.boss ? 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : modeName(room.rules.mode)}
+          {q.boss ? room.rules.mode === 'mindgames' ? 'The Black Case' : 'Final Boss' : room.reason === 'sudden_death' ? 'Sudden death' : modeName(room.rules.mode)}
           {' · '}{String(q.number).padStart(2, '0')}
           {room.rules.mode === 'speedrun'
             ? ''
@@ -254,7 +259,9 @@ export function Duel({ room }: { room: Room }) {
           +{mine?.delta ?? points}
         </strong>
       )}
-      <Picture
+      {reveal?.mind ? <CaseFile key={q.instanceId} mind={reveal.mind} names={new Map(room.players.map((p) => [p.id, p.name]))} self={me.id} />
+        : room.mind ? <Investigation key={q.instanceId} room={room} question={q} elapsed={ms} onReady={ready} onFault={fault} />
+        : <Picture
         key={q.instanceId}
         question={q}
         picks={reveal?.links ?? links}
@@ -272,7 +279,7 @@ export function Duel({ room }: { room: Room }) {
         reveal={!!reveal}
         onReady={ready}
         onFault={fault}
-      />
+      />}
       {reveal ? (
         <>
           <p className="row">
@@ -331,7 +338,7 @@ export function Duel({ room }: { room: Room }) {
               submit()
             }}
           >
-            {!rows.length && !reveal && !me.locked && <ClueTrack room={room} stage={stage} elapsed={ms} lives={me.lives} links={links} />}
+            {!rows.length && !reveal && !me.locked && !room.mind && <ClueTrack room={room} stage={stage} elapsed={ms} lives={me.lives} links={links} />}
             <input
               ref={input}
               role="combobox"

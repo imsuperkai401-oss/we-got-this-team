@@ -27,7 +27,7 @@ test('only the last quarter is hard at every length: 2, 3, 4 and 5 questions', (
 })
 test('players choose the length where it makes sense, and fixed modes ignore it', () => {
   assert.deepEqual(lengths, [8, 12, 16, 20])
-  assert.deepEqual(sized.sort(), ['adaptive', 'connect', 'dna', 'memory', 'mixed', 'revenge', 'rush', 'show'])
+  assert.deepEqual(sized.sort(), ['adaptive', 'connect', 'dna', 'memory', 'mindgames', 'mixed', 'revenge', 'rush', 'show'])
   for (const mode of Object.keys(modes) as PlayMode[]) for (const length of lengths) {
     const r = rulesFor({ ...setup, mode, length }), usual = rulesFor({ ...setup, mode }).count
     assert.equal(r.count, modeInfo(mode).length ? length : usual, mode); checkRules(r, fixtures().current.anime.has('one-piece') ? fixtures().current : real)
@@ -40,16 +40,16 @@ test('rarely known shows are always Hard and side characters are never Easy', ()
 })
 const skip = !installed && 'pictures are not installed'
 test('real content: nothing rarely known before the last quarter, at any length, in any sized mode', { skip }, () => {
-  for (const mode of sized.filter(m => m !== 'revenge')) for (const count of lengths) {
+  for (const mode of sized.filter(m => m !== 'revenge' && (m !== 'mindgames' || real.mind!.length))) for (const count of lengths) {
     const rules: Rules = { ...duel, ...modeInfo(mode).rules, mode: mode as Mode, count }, edge = count * 3 / 4
     const d = planDeck({ bundle: real, rules, excluded: none, seed: `${mode}${count}` }), at = `${mode} ${count}`
     assert.equal(d.cards.length, count, at); assert.equal(new Set(d.cards.map(c => c.question.franchise)).size, count, `${at}: every show once`)
     const marks = [...d.cards, ...d.reserves].flatMap(c => footprint(real, c.question)); assert.equal(new Set(marks).size, marks.length, at)
     d.cards.forEach((c, i) => {
       if (i < edge) { assert.notEqual(c.question.tier, 'hard', `${at} question ${i + 1}: ${c.question.answer}`); assert.ok(c.question.difficulty.source === 'curated' || !c.question.difficulty.floor || c.question.difficulty.floor < borders.hard) }
-      if (i && c.question.tier === d.cards[i - 1]!.question.tier) assert.ok(c.question.difficulty.score >= d.cards[i - 1]!.question.difficulty.score, `${at}: the climb is gradual`)
+      if (i && !c.question.boss && c.question.tier === d.cards[i - 1]!.question.tier) assert.ok(c.question.difficulty.score >= d.cards[i - 1]!.question.difficulty.score, `${at}: the climb is gradual`)
     })
-    for (const difficulty of ['easy', 'medium', 'hard'] as Tier[]) if (mode !== 'adaptive') assert.ok(planDeck({ bundle: real, rules: { ...rules, difficulty }, excluded: none, seed: at }).cards.every(c => c.question.tier === difficulty), `${at} ${difficulty} stays ${difficulty}`)
+    for (const difficulty of ['easy', 'medium', 'hard'] as Tier[]) if (mode !== 'adaptive') assert.ok(planDeck({ bundle: real, rules: { ...rules, difficulty }, excluded: none, seed: at }).cards.every(c => c.question.boss || c.question.tier === difficulty), `${at} ${difficulty} stays ${difficulty}`)
   }
 })
 test('real content: Easy characters are leads or famous, from famous shows', { skip }, () => {

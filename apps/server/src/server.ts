@@ -2,7 +2,7 @@
 import { isBotLevel } from './bot.ts'
 import { createReadStream, readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
-import { stat } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
@@ -21,12 +21,14 @@ import { equip, inventoryView, progressView } from './progress.ts'
 import { Accounts } from './accounts.ts'
 import { createApi } from './api.ts'
 import { HttpError, cleanName, createLimiter, deviceOf, readJson } from './http.ts'
+import { mindStats } from './mind-stats.ts'
 import { Mirror } from './mirror.ts'
 import { createSaves, maxSaveBytes } from './save.ts'
 import { Social } from './social.ts'
 import { Stats } from './stats.ts'
 import { viewIq } from '../../../packages/rules/iq.ts'
 import { Store } from './store.ts'
+import { seal } from './vault.ts'
 
 const cookieName = 'aniq_session'
 /** Replies to browsers that accept gzip. Pictures are already compressed. */
@@ -104,6 +106,15 @@ export const startServer = async (config: Config, content = new ContentStore({ f
       const at = content.file(image[1]!, image[2] ? Number(image[2]) : undefined)
       if (at && await file(req, res, at, gate ? 'private, max-age=31536000, immutable' : 'public, max-age=31536000, immutable')) return
       throw new HttpError(404, 'not_found', 'No such image')
+    }
+    const evidence = /^\/evidence\/([\w-]{24})(\.webp)?$/.exec(path)
+    if (evidence && method === 'GET') {
+      const found = hub.vault.get(evidence[1]!, need(req).id, !!evidence[2]), at = found && content.file(found.hash)
+      if (!at) throw new HttpError(404, 'not_found', 'No such evidence')
+      if (evidence[2]) { await file(req, res, at, 'private, max-age=3600'); return }
+      const body = seal(await readFile(at), found.key, evidence[1]!)
+      res.writeHead(200, { 'content-type': 'application/octet-stream', 'content-length': body.length, 'cache-control': 'private, max-age=3600, immutable' })
+      res.end(req.method === 'HEAD' ? undefined : body); return
     }
     if (!path.startsWith('/api/')) {
       if (config.webRoot && method === 'GET') {
@@ -189,6 +200,7 @@ export const startServer = async (config: Config, content = new ContentStore({ f
     if (on === 'POST /api/v1/me/link') return reply(res, store.createLink(me.id))
     if (on === 'GET /api/v1/me/collection') return reply(res, store.collection(me.id, content.current))
     if (on === 'GET /api/v1/me/progress') return reply(res, progressView(me.id, store.profile(me.id), Date.now()))
+    if (on === 'GET /api/v1/me/mind-games') return reply(res, mindStats(me.id, store.profile(me.id)))
     if (on === 'GET /api/v1/me/inventory') return reply(res, inventoryView(store.profile(me.id)))
     if (on === 'PUT /api/v1/me/equipped') {
       const change = await readJson(req), profile = store.profile(me.id)

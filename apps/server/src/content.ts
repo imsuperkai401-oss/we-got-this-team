@@ -16,6 +16,8 @@ import { loadEvidence } from './evidence.ts'
 import type { Evidence } from './evidence.ts'
 import { afterTrim, inspect } from './quality.ts'
 import type { Flag } from './quality.ts'
+import { loadMind } from './mind-content.ts'
+import type { Exhibits } from './mind-content.ts'
 import { styleOf, unlike } from './style.ts'
 import type { Style } from './style.ts'
 
@@ -28,6 +30,8 @@ export type LiveQuestion = QuestionSource & { fixture: boolean; draft: boolean; 
   /** Only these modes, when a curator says so. */
   modes?: Mode[]
   clueOrder?: string[]
+  /** Mind Games only: what each picture shows and how much it gives away. */
+  exhibits?: Exhibits
   /** First broadcast year; 0 when unknown. */
   year: number
 }
@@ -49,6 +53,8 @@ export type Bundle = {
   swaps: { question: string; from: string; to: string }[]
   /** The same content before matches corrected its difficulty. The daily deck uses it, so one day has one deck. */
   baseline?: Bundle
+  /** Evidence sets for Mind Games. No other mode looks here. */
+  mind?: LiveQuestion[]
 }
 const lines = (file: string): string[][] => existsSync(file)
   ? readFileSync(file, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#')).map(l => l.split('\t')) : []
@@ -147,11 +153,15 @@ export const loadBundle = (root = contentRoot, fixtures = false, drafts = false)
     catalogues[kind] = { version: digest([kind, entries]), kind, entries }
     members[kind] = new Set(entries.map(e => e.id))
   }
-  return { bundle: { version: digest([questions, [...assets.values()].map(a => a.hash)]), anime: shows, questions, assets, catalogues, members, views, styles, flags, held, swaps }, issues }
+  // Taken first, so new evidence never changes the version, and with it the daily deck, of everything else.
+  const version = digest([questions, [...assets.values()].map(a => a.hash)]), mind = loadMind(root, fixtures, drafts, shows, evidence, equal)
+  issues.push(...mind.issues)
+  for (const [id, a] of mind.assets) assets.set(id, a)
+  return { bundle: { version, anime: shows, questions, assets, catalogues, members, views, styles, flags, held, swaps, mind: mind.questions }, issues }
 }
 
 /** Tower, Daily and Adaptive set their own difficulty, so only `mixed` means anything there. */
-const modeCounts = (b: Bundle): NonNullable<ContentStats['modes']> => Object.fromEntries((['rush', 'show', 'mixed', 'dna', 'connect', 'memory', 'survival', 'speedrun', 'tower', 'revenge', 'mastery', 'daily', 'adaptive'] as Mode[]).map(mode => {
+const modeCounts = (b: Bundle): NonNullable<ContentStats['modes']> => Object.fromEntries((['rush', 'show', 'mixed', 'dna', 'connect', 'memory', 'survival', 'speedrun', 'tower', 'revenge', 'mastery', 'daily', 'adaptive', 'mindgames'] as Mode[]).map(mode => {
   const n = { easy: 0, medium: 0, hard: 0, mixed: 0 }
   for (const q of eligible(b, { ...duel, mode, difficulty: 'mixed' }, new Set())) { n[q.tier]++; n.mixed++ }
   return [mode, n]

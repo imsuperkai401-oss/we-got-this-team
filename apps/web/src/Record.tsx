@@ -196,8 +196,8 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
   return (
     <div className="review review-list">
       <h3>Picture review</h3>
-      {review.questions.map(({ question: q, answer, outcomes, explanation, credits, links }) => {
-        const solved = links ? q.assets.filter(a => links.includes(a.id)) : q.assets
+      {review.questions.map(({ question: q, answer, outcomes, explanation, credits, links, mind }) => {
+        const solved = mind ? mind.pictures.map(p => p.asset) : links ? q.assets.filter(a => links.includes(a.id)) : q.assets
         const o = outcomes.find((v) => v.playerId === id)
         return (
           <details key={q.instanceId}>

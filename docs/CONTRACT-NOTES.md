@@ -2,6 +2,8 @@
 
 `packages/contracts/aniq-contract-v1.ts` is byte-identical to the V5 brief; a test checks its hash. **No wire field was changed.** Extensions are plain HTTP in `aniq-extensions-v1.ts`.
 
+**Mind Games** adds `room.mind`, `reveal.mind`, the mode `mindgames` and the command `investigate` in `aniq-mind-v1.ts`. `types.ts` combines them with v1; older modes never carry these fields. See `MIND-GAMES-HANDOFF.md`.
+
 ## How the server interprets v1
 
 | Topic | Behaviour |

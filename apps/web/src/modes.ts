@@ -18,6 +18,7 @@ export const modes = {
   daily: { name: 'Daily Duel', about: 'Play the same 8-picture challenge all day', rules: {}, fixed: true },
   focus: { name: 'Series Focus', about: 'Choose a show and identify its characters', rules: {} },
   revenge: { name: 'Revenge', about: 'Revisit past misses with fresh pictures. Needs earlier misses.', length: true, rules: {} },
+  mindgames: { name: 'Mind Games', about: 'Investigate with six pictures. Spend points on clues, but your rival sees them too.', length: true, rules: { boss: true } },
   adaptive: { name: 'Adaptive', about: 'Recent performance sets the difficulty mix for this duel', length: true, rules: {}, fixed: true }
 } satisfies Partial<Record<Mode, Choice>>
 export type PlayMode = keyof typeof modes

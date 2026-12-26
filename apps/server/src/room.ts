@@ -1,14 +1,19 @@
 // One room: lobby, match flow and settlement. Single-threaded and driven only by commands and the injected clock.
 import { randomUUID } from 'node:crypto'
+import { mindBase, mindRules } from '../../../packages/rules/mind.ts'
 import type { Command, Outcome, Question, Reveal, Room as RoomState, Rules, ServerMessage, Tier } from '../../../packages/contracts/index.ts'
-import type { MatchReview, Receipt, RoomReason } from '../../../packages/contracts/index.ts'
+import type { MatchReview, MindAward, MindReveal, Receipt, RoomReason } from '../../../packages/contracts/index.ts'
 import { award, maxStake, tierPoints } from '../../../packages/rules/index.ts'
 import type { Clock } from './clock.ts'
 import type { Timing } from './config.ts'
 import type { Bundle, LiveQuestion } from './content.ts'
 import { cardAssets, dailySeed, eligible, footprint, knownCategory, planDeck, seeded, shuffle, towerTiers } from './deck.ts'
 import type { Card } from './deck.ts'
+import { bossesOf } from './mind-content.ts'
+import { MindRound } from './mind.ts'
+import type { Exhibit } from './mind.ts'
 import { decided, leaders, livesModes } from './standings.ts'
+import { Vault } from './vault.ts'
 
 export class CommandError extends Error {
   code: string; retryable: boolean; refresh: boolean
@@ -26,10 +31,15 @@ export type Settled = {
   wrongs: Map<string, number>
   /** Players whose result says nothing about the question: offline at the end, or their pictures failed. */
   unreliable: Set<string>
+  mind?: MindReveal
+  /** Sudden Death in Mind Games: who was right first, both when it was too close to call. */
+  firsts?: string[]
 }
 export type RoomHooks = {
   clock: Clock
   timing: Timing
+  /** Holds the sealed evidence pictures. A room makes its own when none is given. */
+  vault?: Vault
   content(): Bundle
   intact(hash: string): boolean
   send(playerId: string, message: ServerMessage): void
@@ -59,11 +69,14 @@ type Live = {
   players: Set<string>; prepared: Set<string>; locks: Map<string, Lock>
   wrongs: Map<string, Set<string>>
   faults: Map<string, number>; liveFaults: Set<string>; prepareBy: number; timeouts: number
+  mind: MindRound | null
 }
 type Match = {
   id: string; bundle: Bundle; rules: Rules; deck: Card[]; reserves: Card[]; boss: Card | null; bossReserves: Card[]
   index: number; number: number; players: Map<string, Contender>; live: Live | null
   speedLeft: number | null; sudden: { ids: string[]; asked: number } | null; bossDone: boolean; swaps: number
+  /** Private Investigations left, and the sealed pictures of each planned question. */
+  privates: Map<string, number>; exhibits: Map<string, Exhibit[]>
   log: Settled[]; frames: string[]; retired: Set<string>; daily?: { date: string; version: string }
 }
 /** Replacements in a row before a match is called off. A settled question starts the count again. */
@@ -96,9 +109,10 @@ export class Room {
   private closed = false
   private cancelTimer: (() => void) | null = null
   private readonly h: RoomHooks
+  private readonly vault: Vault
 
   constructor(roomCode: string, rules: Rules, hooks: RoomHooks, autoStart = false) {
-    this.code = roomCode; this.rules = rules; this.h = hooks; this.autoStart = autoStart
+    this.code = roomCode; this.rules = rules; this.h = hooks; this.autoStart = autoStart; this.vault = hooks.vault ?? new Vault()
   }
 
   // ---------- roster ----------
@@ -187,8 +201,8 @@ export class Room {
     this.reason = undefined
     if (this.rules.mode === 'adaptive') this.reason = code(`adaptive_${this.h.adaptiveShift(this.present().map(s => s.id))}`)
     if (this.rules.mode === 'tower') this.reason = code(`tower_from_${this.towerFloor()}`)
-    if (this.pool < this.rules.count) this.reason = code('pool_short')
-    if (this.rules.boss && !eligible(bundle, { ...this.rules, difficulty: 'mixed' }, this.exclusions()).some(q => q.boss)) this.reason = code('boss_unavailable')
+    if (this.pool < this.rules.count - (this.rules.mode === 'mindgames' ? 1 : 0)) this.reason = code('pool_short')
+    if (this.rules.mode === 'mindgames') { if (!bossesOf(bundle, this.rules, this.exclusions()).length) this.reason = code('boss_unavailable') } else if (this.rules.boss && !eligible(bundle, { ...this.rules, difficulty: 'mixed' }, this.exclusions()).some(q => q.boss)) this.reason = code('boss_unavailable')
     if (!this.pool) this.reason = code('pool_empty')
   }
   private towerFloor() { return Math.min(...this.present().map(s => this.h.towerCheckpoint(s.id)), Infinity) || 1 }
@@ -251,7 +265,7 @@ export class Room {
         this.dirty = true
         return 'locked'
       }
-      case 'prepared': case 'fault': case 'guess': case 'pass': return this.answer(seat.id, c, now)
+      case 'prepared': case 'fault': case 'guess': case 'pass': case 'investigate': return this.answer(seat.id, c, now)
       default: throw new CommandError('unsupported', 'Unsupported command')
     }
   }
@@ -277,7 +291,7 @@ export class Room {
         live.liveFaults.add(id)
         // Nobody can void a question alone: the file must really be broken, or most of the room must agree.
         const online = [...live.players].filter(p => this.seats.get(p)?.connected)
-        if ([...live.hashes].some(h => !this.h.intact(h)) || (online.length > 1 && live.liveFaults.size > online.length / 2)) this.replace('question_voided', now)
+        if (live.card.question.presentations.flatMap(p => live.mind ? p.stages.flatMap(s => s.assetIds) : []).map(a => m.bundle.assets.get(a)!.hash).concat(live.mind ? [] : [...live.hashes]).some(h => !this.h.intact(h)) || (online.length > 1 && live.liveFaults.size > online.length / 2)) this.replace('question_voided', now)
         return 'ok'
       }
       const n = (live.faults.get(id) ?? 0) + 1
@@ -289,11 +303,19 @@ export class Room {
     }
     if (this.phase === 'preparing' || this.phase === 'scheduled') throw new CommandError('premature', 'The question has not started', false)
     if (this.phase !== 'active') throw new CommandError('late', 'Time is up', false, true)
-    if (live.locks.has(id)) return 'locked'
+    if (live.locks.has(id)) { if (c.type === 'investigate') throw new CommandError('already_solved', 'You have already answered this one'); return 'locked' }
     // Judged at the moment the player pressed, not when a slow connection delivered it.
     const elapsed = Math.max(0, now - this.startAt! - this.h.lag(id))
     if (elapsed >= live.question.durationMs) throw new CommandError('late', 'Time is up', false, true)
     const lock = (result: Lock['result']) => { live.locks.set(id, { result, elapsed }); this.dirty = true; return 'locked' as const }
+    if (c.type === 'investigate') {
+      if (!live.mind) throw new CommandError('unsupported', 'There is no evidence to buy here')
+      const late = Math.max(0, ...[...live.players].filter(p => p !== id && this.seats.get(p)?.connected).map(p => this.h.lag(p)))
+      const no = live.mind.buy(id, c.slot, c.private, now - this.startAt!, elapsed, late)
+      if (no) throw new CommandError(no.code, no.message, no.retryable, !no.retryable)
+      this.dirty = true
+      return 'ok'
+    }
     if (c.type === 'pass') return lock('pass')
     const q = live.card.question, input = live.question.input
     if (input.kind === 'choice') {
@@ -301,7 +323,11 @@ export class Room {
       return lock(q.acceptedIds.includes(c.selectedId) ? 'correct' : 'miss')
     }
     if (!m.bundle.members[input.target]?.has(c.selectedId)) throw new CommandError('unknown_entry', 'That entry is not in this catalogue')
+    const wait = live.mind?.pause(id, now - this.startAt!) ?? 0
+    if (wait > 0) throw new CommandError('cooldown', `Wait ${Math.ceil(wait / 100) / 10} seconds before the next guess`, true)
+    if (live.mind && q.acceptedIds.includes(c.selectedId)) live.mind.right(id, elapsed, now - this.startAt!)
     if (q.acceptedIds.includes(c.selectedId) && !live.card.links?.some((a, i) => live.publicIds.get(a) !== c.links?.[i])) return lock('correct')
+    live.mind?.wrong(id, now - this.startAt!)
     const tried = live.wrongs.get(id) ?? new Set<string>()
     live.wrongs.set(id, tried)
     if (tried.size < 200) tried.add([c.selectedId, ...c.links ?? []].join())
@@ -312,9 +338,14 @@ export class Room {
   receipt(id: string): Receipt | undefined {
     const live = this.match?.live, l = live?.locks.get(id)
     if (!live || l?.result !== 'correct') return
+    const solved = live.mind?.award(id)
+    if (solved) return { elapsedMs: solved.elapsedMs, points: { base: solved.base + solved.finder, speed: solved.speed, stake: 0, total: solved.total }, mind: solved }
     const a = award(live.question, l.elapsed!), wager = live.kind === 'boss' ? this.match!.players.get(id)!.wager : 0, stake = typeof wager === 'number' ? wager : 0
     return { elapsedMs: Math.round(l.elapsed!), points: { base: a.base, speed: a.speed, stake, total: a.total + stake } }
   }
+
+  /** After a wrong guess in Mind Games: the server time from which the next one is accepted. */
+  retryAt(id: string) { const live = this.match?.live, t = this.h.clock.now(); return live?.mind && live.players.has(id) ? { guessAt: Math.round(t + live.mind.pause(id, t - this.startAt!)) } : undefined }
 
   // ---------- match ----------
   private toLobby() {
@@ -353,6 +384,7 @@ export class Room {
       ...(tiers ? { tiers } : {}), ...(required ? { required } : {})
     })
     const deck = plan.cards
+    if (rules.mode === 'mindgames' && deck.length < 2) throw new CommandError('pool_empty', 'Not enough evidence for these filters')
     if (rules.mode === 'tower') {
       if (plan.boss) deck.push(plan.boss)
       if (deck.length < 10) throw new CommandError('pool_empty', 'Not enough fresh pictures for a full tower section')
@@ -363,8 +395,9 @@ export class Room {
     }
     this.match = {
       id, bundle, rules: { ...rules, count: deck.length }, deck, reserves: plan.reserves,
-      boss: rules.boss && rules.mode !== 'tower' ? plan.boss : null, bossReserves: plan.bossReserves,
-      index: 0, number: floor, live: null, sudden: null, bossDone: false, swaps: 0, log: [], frames: [], retired: new Set(),
+      boss: rules.boss && rules.mode !== 'tower' && rules.mode !== 'mindgames' ? plan.boss : null, bossReserves: plan.bossReserves,
+      index: 0, number: floor, live: null, sudden: null, bossDone: false, swaps: 0, log: [], frames: [], retired: new Set(), exhibits: new Map(),
+      privates: new Map(ids.map(id => [id, privatesFor(rules.count)])),
       speedLeft: rules.mode === 'speedrun' ? this.h.timing.speedrunMs : null,
       players: new Map(this.present().map(s => [s.id, {
         id: s.id, name: s.name, score: 0, correct: 0, unaided: 0, lives: 3, outAt: Infinity, forfeited: false, deficit: 0, wager: null
@@ -417,14 +450,33 @@ export class Room {
     }
     const players = new Set(this.playing().filter(p =>
       kind === 'sudden' ? m.sudden!.ids.includes(p.id) : p.outAt === Infinity && !(kind === 'boss' && p.wager === 'skip')).map(p => p.id))
+    let mind: MindRound | null = null
+    if (q.exhibits) {
+      const share = this.h.timing.mindMs / mindRules.durationMs, exhibits = this.exhibitsOf(card), id = exhibits[0]!.sealed.id, { width, height } = exhibits[0]!
+      question.base = mindBase(q.tier, q.exhibits.boss); question.speedCap = Math.round(question.base * mindRules.speed)
+      question.durationMs = Math.round((q.exhibits.boss ? mindRules.boss.durationMs : mindRules.durationMs) * share); question.boss = q.exhibits.boss
+      // Only the opening has to be ready before the clock starts. It is named by its sealed copy, never by its file.
+      question.assets = [{ id, url: exhibits[0]!.sealed.url, width, height, hash: id }]; question.stages = [{ atMs: 0, effect: 'still', assetIds: [id], baseFactor: 1 }]
+      const total = privatesFor(this.rules.count)
+      mind = new MindRound({ instanceId, kind: kind === 'sudden' ? 'sudden_death' : q.exhibits.boss ? 'black_case' : 'standard', base: question.base, durationMs: question.durationMs, exhibits, players: [...players].map(p => ({ id: p, left: m.privates.get(p) ?? 0, total })) })
+    }
     m.live = {
-      card, kind, question, hashes: new Set(question.assets.map(a => a.hash)), publicIds, players, timeouts,
+      mind, card, kind, question, hashes: new Set(question.assets.map(a => a.hash)), publicIds, players, timeouts,
       prepared: new Set(), locks: new Map(), wrongs: new Map(), faults: new Map(), liveFaults: new Set(), prepareBy: now + this.h.timing.prepareMs
     }
     m.frames.push(...footprint(m.bundle, q))
     this.reveal = null; this.startAt = this.endAt = this.wagerDeadline = null
     this.phase = 'preparing'
     this.dirty = true
+  }
+  /** The pictures of one question, each with a sealed copy that this match's players may fetch early. */
+  private exhibitsOf(card: Card): Exhibit[] {
+    const m = this.match!, q = card.question, had = m.exhibits.get(q.id)
+    if (had) return had
+    const seats = new Set(m.players.keys())
+    const list = q.exhibits!.evidence.map(e => { const a = m.bundle.assets.get(e.asset)!; return { ...e, hash: a.hash, width: a.width, height: a.height, ...this.vault.add(m.id, seats, a) } })
+    m.exhibits.set(q.id, list)
+    return list
   }
   private unschedule(now: number) {
     this.phase = 'preparing'; this.startAt = this.endAt = null
@@ -460,7 +512,7 @@ export class Room {
       if (l && l.elapsed !== null) o.elapsedMs = Math.round(l.elapsed)
       const stake = live.kind === 'boss' && typeof p.wager === 'number' ? p.wager : 0
       if (l?.result === 'correct') {
-        const a = award(q, l.elapsed!)
+        const solved: MindAward | null = live.mind?.award(p.id) ?? null, a = solved ? { stage: live.mind!.cluesSeen(p.id), base: solved.base + solved.finder, speed: solved.speed } : award(q, l.elapsed!)
         o.stage = a.stage; o.baseAward = a.base; o.speedAward = a.speed; o.stakeDelta = stake
         p.correct++
         if (a.stage === 0) p.unaided++
@@ -474,17 +526,23 @@ export class Room {
       o.total = p.score
       outcomes.push(o)
     }
+    const mind = live.mind?.result(), pictures = mind?.pictures.map(p => p.asset)
+    if (live.mind) for (const id of live.players) m.privates.set(id, live.mind.privateLeft(id))
     const top = Math.max(...this.playing().map(p => p.score))
     for (const p of m.players.values()) p.deficit = Math.max(p.deficit, top - p.score)
     if (m.speedLeft !== null && live.kind === 'regular') m.speedLeft -= Math.min(now, this.endAt!) - this.startAt!
     this.reveal = {
       ...(live.card.links ? { links: live.card.links.map(a => live.publicIds.get(a)!) } : {}),
       instanceId: q.instanceId, answer: live.card.question.answer, explanation: live.card.question.explanation,
+      ...(mind ? { mind } : {}),
       credits: [...live.publicIds].map(([a, assetId]) => { const { source, credit } = m.bundle.assets.get(a)!; return { assetId, source, credit } }),
       outcomes
     }
+    // Looked back on, a question shows its real pictures; the sealed copies end with the match.
+    const asked: Question = mind ? { ...q, assets: pictures!, stages: [{ ...q.stages[0]!, assetIds: [pictures![0]!.id] }] } : q
     const s: Settled = {
-      matchId: m.id, instanceId: q.instanceId, rules: m.rules, question: live.card.question, asked: q, reveal: this.reveal,
+      asked,
+      matchId: m.id, instanceId: q.instanceId, rules: m.rules, question: live.card.question, ...(mind ? { mind } : {}), ...(live.mind?.kind === 'sudden_death' ? { firsts: live.mind.firsts() } : {}), reveal: this.reveal,
       frames: footprint(m.bundle, live.card.question), kind: live.kind,
       wrongs: new Map([...live.wrongs].map(([id, w]) => [id, w.size])),
       unreliable: new Set([...live.players].filter(id => live.liveFaults.has(id) || !this.seats.get(id)?.connected))
@@ -523,7 +581,7 @@ export class Room {
       ids = m.sudden.ids.filter(id => !m.players.get(id)!.forfeited)
       const s = m.log.at(-1)
       if (s?.kind === 'sudden') {
-        const deltas = new Map(s.reveal.outcomes.map(o => [o.playerId, o.delta])), best = Math.max(...ids.map(id => deltas.get(id) ?? 0))
+        const deltas = new Map(s.reveal.outcomes.map(o => [o.playerId, s.firsts ? Number(s.firsts.includes(o.playerId)) : o.delta])), best = Math.max(...ids.map(id => deltas.get(id) ?? 0))
         ids = ids.filter(id => (deltas.get(id) ?? 0) === best)
       }
     }
@@ -560,6 +618,7 @@ export class Room {
     this.clearQuestion()
     this.rounds = [...this.rounds, [...m.frames, ...m.retired]].slice(-3)
     for (const s of this.seats.values()) s.ready = false
+    this.vault.forget(m.id)
     this.dirty = true
     const solves = m.log.flatMap(s => s.reveal.outcomes.filter(o => o.result === 'correct' && o.stage === 0)
       .map(o => ({ playerId: o.playerId, number: s.asked.number, elapsedMs: o.elapsedMs! }))).sort((a, b) => a.elapsedMs - b.elapsedMs)
@@ -569,7 +628,7 @@ export class Room {
       players: [...m.players.values()].map(({ id, name, score, correct, unaided, forfeited }) => ({ id, name, score, correct, unaided, forfeited })),
       awards: { biggestComeback: contest && comeback ? { playerId: comeback.id, deficit: comeback.deficit } : null, earliestUnaided: contest ? solves[0] ?? null : null },
       ...(m.daily ? { daily: { ...m.daily, firstAttempt: false } } : {}),
-      questions: m.log.map(s => ({ question: s.asked, answer: s.reveal.answer, ...(s.reveal.links ? { links: s.reveal.links } : {}), explanation: s.reveal.explanation, credits: s.reveal.credits, outcomes: s.reveal.outcomes }))
+      questions: m.log.map(s => ({ question: s.asked, ...(s.mind ? { mind: s.mind } : {}), answer: s.reveal.answer, ...(s.reveal.links ? { links: s.reveal.links } : {}), explanation: s.reveal.explanation, credits: s.reveal.credits, outcomes: s.reveal.outcomes }))
     }, m.frames)
   }
 
@@ -585,12 +644,18 @@ export class Room {
   /** The deadline plus the delay still owed to anyone who has not answered. */
   private closesAt() {
     const live = this.match!.live!
+    // Sudden Death ends with the first right answer, plus the moment in which another one still counts as equal.
+    if (live.mind?.kind === 'sudden_death') {
+      const solved = [...live.locks.values()].flatMap(l => l.result === 'correct' ? l.elapsed! : [])
+      if (solved.length) return Math.min(this.endAt!, this.startAt! + Math.min(...solved) + mindRules.suddenTieMs) + Math.max(0, ...[...live.players].filter(p => !live.locks.has(p)).map(p => this.h.lag(p)))
+    }
     return this.endAt! + Math.max(0, ...[...live.players].filter(p => !live.locks.has(p) && this.seats.get(p)?.connected).map(p => this.h.lag(p)))
   }
   private step(now: number): boolean {
     const m = this.match, live = m?.live
+    if (this.phase === 'active' && live!.mind?.advance(Math.min(now, this.endAt!) - this.startAt!)) { this.dirty = true; return true }
     // A question deadline that came first is settled before a later grace expiry.
-    if (this.phase === 'active' && now >= this.closesAt()) { this.settle(this.endAt!); return true }
+    if (this.phase === 'active' && now >= this.closesAt()) { this.settle(Math.min(this.endAt!, now)); return true }
     for (const s of this.seats.values()) if (s.graceUntil !== null && now >= s.graceUntil) {
       s.graceUntil = null
       if (this.live) { this.forfeit(s.id); this.checkRoster(); this.moveHost() } else if (this.phase === 'lobby') {
@@ -647,7 +712,7 @@ export class Room {
     const due: number[] = [...this.seats.values()].flatMap(s => s.graceUntil ?? [])
     if (this.phase === 'preparing' && !this.awaited().length) due.push(this.match!.live!.prepareBy)
     if (this.phase === 'scheduled') due.push(this.startAt!)
-    if (this.phase === 'active') due.push(this.closesAt())
+    if (this.phase === 'active') { due.push(this.closesAt()); const next = this.match!.live!.mind?.due(); if (next != null) due.push(this.startAt! + next) }
     if (this.phase === 'reveal' && this.reason !== 'waiting_for_player') due.push(this.revealUntil)
     if (this.phase === 'wager') due.push(this.wagerDeadline!)
     return due.length ? Math.min(...due) : null
@@ -667,11 +732,13 @@ export class Room {
     if (!this.dirty) return
     this.dirty = false
     this.revision++
-    const room = this.view(), serverAt = this.h.clock.now()
-    for (const s of this.present()) if (s.connected) this.h.send(s.id, { type: 'snapshot', serverAt, selfId: s.id, room })
+    const serverAt = this.h.clock.now(), shared = this.match?.live?.mind ? null : this.view()
+    // In Mind Games every player gets a view of their own.
+    for (const s of this.present()) if (s.connected) this.h.send(s.id, { type: 'snapshot', serverAt, selfId: s.id, room: shared ?? this.view(s.id) })
   }
-  snapshotFor(id: string) { this.h.send(id, { type: 'snapshot', serverAt: this.h.clock.now(), selfId: id, room: this.view() }) }
-  view(): RoomState {
+  snapshotFor(id: string) { this.h.send(id, { type: 'snapshot', serverAt: this.h.clock.now(), selfId: id, room: this.view(id) }) }
+  /** `seat`: whose copy this is. Without one it holds only what everybody may know. */
+  view(seat?: string): RoomState {
     const m = this.match, live = m?.live
     const inMatch = !!m && this.phase !== 'lobby', lives = inMatch && livesModes.includes(m.rules.mode)
     return {
@@ -688,13 +755,26 @@ export class Room {
       matchId: inMatch ? m.id : null, question: live?.question ?? null, startAt: this.startAt, endAt: this.endAt,
       ...(m?.speedLeft != null && live?.kind === 'regular' && this.phase !== 'reveal' ? { roundRemainingAtStartMs: Math.max(0, Math.floor(m.speedLeft)) } : {}),
       ...(this.wagerDeadline !== null ? { wagerDeadline: this.wagerDeadline } : {}),
+      ...(live?.mind && seat !== undefined ? { mind: this.mindView(seat, live.mind) } : {}),
       reveal: this.reveal, winnerIds: this.winnerIds, ...(this.reason ? { reason: this.reason } : {})
     }
+  }
+  private mindView(seat: string, mind: MindRound) {
+    const m = this.match!, shown = this.phase !== 'preparing', next = m.sudden ? m.reserves[0] : m.deck[m.index + 1]
+    const view = mind.view(seat, { startAt: this.startAt, shown, next: next ? this.exhibitsOf(next).map(e => e.sealed) : [] })
+    for (const p of [view.opening.picture, ...view.clues.map(c => c.picture)]) if (p) this.vault.open(p.id, seat)
+    return view
+  }
+  /** What a computer rival may reason about: the strength of the pictures it can see, and how known the show is. */
+  evidenceFor(id: string) {
+    const live = this.match?.live
+    return live?.mind && this.phase === 'active' && live.players.has(id) ? { sees: live.mind.sees(id), knowledge: live.card.question.difficulty.knowledge, genres: live.card.question.genres } : undefined
   }
   /** Images for the next two cards, for preloading only. Carries no question or answer data. */
   upcoming() {
     const m = this.match
-    if (!m || !this.live) return { matchId: null, assets: [] }
+    // Mind Games lists its next pictures inside each snapshot, sealed, so none can be opened early.
+    if (!m || !this.live || m.rules.mode === 'mindgames') return { matchId: null, assets: [] }
     const cards = m.sudden ? m.reserves.slice(0, 1) : m.deck.slice(m.index + 1, m.index + 3)
     if (m.rules.mode === 'connect') cards.splice(1)
     if (cards.length < 2 && !m.sudden && m.boss) cards.push(m.boss)
@@ -731,6 +811,8 @@ export class Room {
   }
 }
 
+/** Private Investigations for a match of this length. */
+export const privatesFor = (count: number) => count >= 20 ? 3 : count >= 12 ? 2 : 1
 export const adaptiveTiers = (count: number, shift: 'up' | 'down' | 'hold'): Tier[] => {
   const order: Tier[] = ['easy', 'medium', 'hard'], n = Math.round(count / 4)
   const base = Array.from({ length: count }, (_, i): Tier => i < count / 4 ? 'easy' : i < count * 3 / 4 ? 'medium' : 'hard')
@@ -751,6 +833,7 @@ export const checkRules = (r: Rules, bundle: Bundle) => {
   if (r.mode === 'mastery' && (r.categories.length !== 1 || r.count > 8)) bad('Mastery Clash needs one category and at most eight questions')
   if (r.mode === 'adaptive' && r.difficulty !== 'mixed') bad('Adaptive rooms use mixed difficulty')
   if (r.mode === 'tower' && (r.count !== 10 || r.boss)) bad('A tower section has exactly ten floors and its own boss')
+  if (r.mode === 'mindgames' && (!mindRules.counts.includes(r.count) || r.capacity !== 2 || r.categories.length || r.seriesId || !r.hints || !r.boss)) bad('Mind Games is for two players, 8, 12, 16 or 20 questions, and always ends with the Black Case')
   if (r.mode === 'memory' && !r.hints) bad('Memory Flash cannot be a static match')
   if (!r.hints && (r.mode === 'dna' || r.mode === 'show' || r.mode === 'connect')) bad('This mode needs its picture sequence')
   if (r.mode === 'daily' && (r.count !== 8 || r.genres.length || r.categories.length || r.seriesId || r.difficulty !== 'mixed' || r.boss || !r.hints)) bad('The Daily Duel has fixed rules')

@@ -1,7 +1,8 @@
 // Framework-independent AniQ client. No DOM or React dependency.
 import { isSearchCatalogue, isServerMessage } from '../contracts/validate.ts'
 import { protocol } from '../contracts/aniq-contract-v1.ts'
-import type { ClientMessage, Command, Room, Rules, SearchCatalogue, SearchKind, ServerMessage } from '../contracts/aniq-contract-v1.ts'
+import type { SearchCatalogue, SearchKind } from '../contracts/aniq-contract-v1.ts'
+import type { ClientMessage, Command, Room, Rules, ServerMessage } from '../contracts/types.ts'
 import type { AvailabilityReply, CatalogueManifest, GuestReply, Upcoming } from '../contracts/aniq-extensions-v1.ts'
 
 type SocketLike = {

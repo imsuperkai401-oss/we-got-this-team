@@ -21,7 +21,7 @@ For a miss, the clues and time of the whole question count, because the player h
 ## What counts, in order
 
 1. **Right or wrong, against difficulty.** By far the most.
-2. **Clue stage.** Each extra clue is worth about 5 points of difference.
+2. **Clue stage.** Each extra clue is worth about 5 points of difference. In Mind Games up to five clues count, 0.25 units each, because every one is a separate picture rather than more of the same one.
 3. **Speed.** At most 0.12 units, about a third of one clue. In testing, answering everything instantly changed the result by 1 point.
 
 ## What does not count

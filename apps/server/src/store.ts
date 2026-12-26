@@ -113,13 +113,13 @@ export class Store {
     const q = s.question, at = Date.now(), frames = JSON.stringify(s.frames)
     // A series filter tells the player the title, so title solves there are practice only.
     const known = s.rules.seriesId && q.target === 'anime' ? 1 : 0
-    const format = s.asked.stages.some(x => x.effect === 'flash') ? 'memory' : s.asked.stages.length > 1 && s.asked.stages[0]!.effect === 'still' ? q.category === 'dna' ? 'dna' : 'ladder' : q.category === 'connect' ? 'connect' : s.asked.stages[0]!.effect
+    const format = s.mind ? 'evidence' : s.asked.stages.some(x => x.effect === 'flash') ? 'memory' : s.asked.stages.length > 1 && s.asked.stages[0]!.effect === 'still' ? q.category === 'dna' ? 'dna' : 'ladder' : q.category === 'connect' ? 'connect' : s.asked.stages[0]!.effect
     this.transaction(() => {
       for (const o of s.reveal.outcomes) {
         if (o.result === 'skip' || o.result === 'forfeit' || isBot(o.playerId)) continue
         const { changes } = this.run(`INSERT OR IGNORE INTO attempts(player, instance, match, question, target, subject, anime, category, format, tier, result, elapsed, stage, frames, known, at, wrongs, mode, duration, reliable, speed, score, genres, stages, choices)
           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, o.playerId, s.instanceId, s.matchId, q.id, q.target, q.subjectId, q.animeId, q.category, format, q.tier, o.result, o.elapsedMs, o.stage, frames, known, at, s.wrongs.get(o.playerId) ?? 0, s.rules.mode, s.asked.durationMs ?? null, s.unreliable.has(o.playerId) ? 0 : 1,
-          o.speedAward ?? null, q.difficulty?.score ?? null, JSON.stringify(q.genres ?? []), s.asked.stages.length, s.asked.input?.kind === 'choice' ? s.asked.input.options.length : null)
+          o.speedAward ?? null, q.difficulty?.score ?? null, JSON.stringify(q.genres ?? []), s.mind?.pictures.length ?? s.asked.stages.length, s.asked.input?.kind === 'choice' ? s.asked.input.options.length : null)
         if (!changes) continue
         const old = this.one('SELECT frames, solves FROM misses WHERE player=? AND target=? AND subject=?', o.playerId, q.target, q.subjectId)
         const before = old ? JSON.parse(old.frames) as string[] : [], merged = JSON.stringify([...new Set([...before, ...s.frames])])
@@ -201,7 +201,7 @@ export class Store {
   /** Every recorded answer without names, oldest first, for calibration. Bots are never recorded. */
   plays(): Play[] {
     const seen = new Set<string>(), alias = new Map<string, string>()
-    return this.all('SELECT question, anime, format, mode, player, match, result, elapsed, duration, stage, wrongs, known, reliable, frames FROM attempts ORDER BY at, seq').map(r => {
+    return this.all('SELECT question, anime, format, mode, player, match, result, elapsed, duration, stage, wrongs, known, reliable, frames FROM attempts WHERE mode IS NOT \'mindgames\' ORDER BY at, seq').map(r => {
       const marks = [`q:${r.question}`, ...JSON.parse(r.frames) as string[]].map(f => `${r.player}/${f}`), seenBefore = marks.some(m => seen.has(m))
       for (const m of marks) seen.add(m)
       if (!alias.has(r.player)) alias.set(r.player, String(alias.size + 1))

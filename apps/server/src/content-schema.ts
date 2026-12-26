@@ -20,6 +20,8 @@ export type AssetSource = {
   credit: string
   /** Title/logo masks in normalized coordinates, baked into every derivative. */
   masks?: Rect[]
+  /** The part of the original to use, for example without a watermark in its corner. */
+  cut?: Rect
 }
 /** What a picture looks like, in numbers. Byte arrays are base64. Measured by content/tools/look.ts after masks and trimming. */
 export type Look = {

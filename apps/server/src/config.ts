@@ -14,10 +14,12 @@ const n = (name: string, fallback: number) => {
 export type Timing = {
   prepareMs: number; leadMs: number; revealMs: number; graceMs: number; graceBudgetMs: number
   wagerMs: number; seatHoldMs: number; questionMs: number; /** Three picks and a title take longer than one name. Provisional: see the report's Connecting Images section. */ connectMs: number; speedrunMs: number; minWindowMs: number
+  /** A Mind Games question. The Black Case lasts seven sixths of it. */
+  mindMs: number
 }
 export const defaultTiming: Timing = {
   prepareMs: 12_000, leadMs: 1_500, revealMs: 5_000, graceMs: 15_000, graceBudgetMs: 45_000,
-  wagerMs: 12_000, seatHoldMs: 30_000, questionMs: 20_000, connectMs: 25_000, speedrunMs: 60_000, minWindowMs: 1_000
+  wagerMs: 12_000, seatHoldMs: 30_000, questionMs: 20_000, connectMs: 25_000, speedrunMs: 60_000, minWindowMs: 1_000, mindMs: 30_000
 }
 export const loadConfig = () => {
   const production = process.env.NODE_ENV === 'production'

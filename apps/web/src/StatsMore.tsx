@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, Medal } from 'lucide-react'
-import type { AnimeIq, PlayerStats, Versus } from '../../../packages/contracts/index.ts'
-import { enterAgain, explain, social, useLive } from './live.ts'
+import type { AnimeIq, MindStats, PlayerStats, Versus } from '../../../packages/contracts/index.ts'
+import { client, enterAgain, explain, social, useLive } from './live.ts'
 import { modeName } from './modes.ts'
 
 const percent = (v: number | null) => v === null ? '—' : Math.round(100 * v) + '%'
@@ -27,6 +27,19 @@ function Knowledge({ iq }: { iq: AnimeIq }) {
       <p>Correct answers on harder pictures carry the most weight. Speed matters a little. Repeats are ignored. Play a variety of shows until the estimate is precise enough to settle.</p>
     </details>
   </div>
+}
+
+/** Plain list for testing. Shown once somebody has played the mode. */
+function MindFigures({ vs }: { vs: PlayerStats['vs'] }) {
+  const [all, set] = useState<MindStats>()
+  useEffect(() => { let on = true; client.get<MindStats>('/api/v1/me/mind-games').then(s => on && set(s)).catch(() => {}); return () => { on = false } }, [])
+  const m = all?.[vs === 'bot' ? 'bots' : 'people']
+  if (!m?.rounds) return null
+  const rows: [string, string][] = [
+    ['Rounds solved', `${m.correct} / ${m.rounds}`], ['Clues bought', `${m.cluesPurchased}`], ['Points kept', percent(m.pointsRetained)], ['Solved without buying', `${m.correctWithoutPurchases}`],
+    ['Private Investigations', `${m.privateSolved} solved of ${m.privateUsed}`], ['Solved with a rival’s clue', `${m.opponentAssisted}`], ['Black Cases solved', `${m.blackCasesSolved} / ${m.blackCases}`], ['Fastest', seconds(m.fastest?.ms ?? null)], ['Best round', percent(m.mostEfficient?.share ?? null)]
+  ]
+  return <details><summary>Mind Games <ChevronDown size={16} aria-hidden/></summary>{rows.map(([k, v]) => <div className="iq-line" key={k}><span>{k}</span><b>{v}</b></div>)}</details>
 }
 
 function Split({ stats }: { stats: PlayerStats }) {
@@ -66,6 +79,7 @@ function Split({ stats }: { stats: PlayerStats }) {
         <b>{percent(row.answers.answered ? row.answers.accuracy : null)}<span>accuracy</span></b>
       </div>)}
     </details>
+    <MindFigures vs={stats.vs} />
     {!!weeks.length && <details>
       <summary>Weekly accuracy <ChevronDown size={16} aria-hidden/></summary>
       {weeks.map(p => <div className="iq-line" key={p.from}>

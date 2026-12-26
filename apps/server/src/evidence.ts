@@ -13,7 +13,7 @@ export type Curation = {
 }
 export type Evidence = { shows: Map<string, { people: number; year: number }>; characters: Map<string, number>; vision: Map<string, Vision>; curation: Curation; issues: Issue[] }
 
-const allModes: Mode[] = ['versus', 'mixed', 'rush', 'show', 'dna', 'connect', 'memory', 'survival', 'speedrun', 'tower', 'mastery', 'daily', 'focus', 'revenge', 'adaptive'] as Mode[]
+const allModes: Mode[] = ['versus', 'mixed', 'rush', 'show', 'dna', 'connect', 'memory', 'survival', 'speedrun', 'tower', 'mastery', 'daily', 'focus', 'revenge', 'adaptive', 'mindgames'] as Mode[]
 const percent = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 100
 const text = (v: unknown) => typeof v === 'string' && !!v.trim() && v.length <= 300
 const fields: Record<keyof Curation, Record<string, (v: any) => boolean>> = {

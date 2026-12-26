@@ -1,6 +1,8 @@
 // AniQ extensions v1. ADDITIVE ONLY: plain JSON over same-origin HTTP, same session cookie.
 // Nothing here changes a WebSocket field in aniq-contract-v1.ts. See docs/CONTRACT-NOTES.md.
-import type { Asset, Outcome, Question, Room, Rules, Tier } from './aniq-contract-v1.ts'
+import type { Asset, Outcome, Question, Tier } from './aniq-contract-v1.ts'
+import type { MindAward, MindReveal } from './aniq-mind-v1.ts'
+import type { Room, Rules } from './types.ts'
 
 export const extensions = 'aniq.ext.v1' as const
 
@@ -36,6 +38,8 @@ export type MatchReview = {
   daily?: { date: string; version: string; firstAttempt: boolean }
   questions: {
     question: Question
+    /** Mind Games: every picture, purchase and reward of this question. */
+    mind?: MindReveal
     answer: string
     links?: string[]
     explanation: string
@@ -45,7 +49,7 @@ export type MatchReview = {
 }
 
 /** Extra fields on the private `ack` of a correct guess. These points are final; the public score changes at the reveal. */
-export type Receipt = { elapsedMs: number; points: { base: number; speed: number; stake: number; total: number } }
+export type Receipt = { elapsedMs: number; points: { base: number; speed: number; stake: number; total: number }; mind?: MindAward }
 
 export type Rank = 'none' | 'bronze' | 'silver' | 'gold' | 'star'
 /** GET /api/v1/me/collection. Shows without a solve are only counted, never named. */

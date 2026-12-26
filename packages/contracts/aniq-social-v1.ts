@@ -1,6 +1,7 @@
 // AniQ accounts, statistics, friends, rivalries, Anime IQ and ranked groundwork, v1.
 // ADDITIVE: plain JSON over same-origin HTTP with the session cookie, plus one event stream. See docs/SOCIAL-FRONTEND-HANDOFF.md.
-import type { Mode, Rules, Tier } from './aniq-contract-v1.ts'
+import type { Tier } from './aniq-contract-v1.ts'
+import type { Mode, Rules } from './types.ts'
 import type { MatchReview } from './aniq-extensions-v1.ts'
 import type { Equipped, Level, Result, Rewards, Tally } from './aniq-progress-v1.ts'
 

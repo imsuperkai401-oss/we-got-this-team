@@ -1,0 +1,2641 @@
+{
+ "1 preparing: every picture sealed": {
+  "phase": "preparing",
+  "startAt": null,
+  "endAt": null,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 0,
+    "privateLeft": 1,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 0,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "2 active: the opening has its key": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 0,
+    "privateLeft": 1,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 0,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "3 private clue, as the buyer sees it": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "private",
+     "picture": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS.webp",
+      "width": 320,
+      "height": 180,
+      "key": "4-vZc5BJKbl-AtIE6hm3h96FTm0_9-pEoEe_1RIN4Qg"
+     },
+     "atMs": 2000
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 10,
+    "privateLeft": 0,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405500,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "4 the same moment, as the rival sees it": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 0,
+    "privateLeft": 1,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 0,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 1,
+    "privateLeft": 0,
+    "locked": false
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "5 public purchase, opening for both": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "opening"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 5,
+    "privateLeft": 1,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405900,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 1,
+    "privateLeft": 0,
+    "locked": false
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "6 public purchase, open": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "public",
+     "picture": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4.webp",
+      "width": 320,
+      "height": 180,
+      "key": "he8GfaBUdpIpCwThEb3JOq5tobMqfS9uNE_XNTgqwYI"
+     },
+     "atMs": 2650,
+     "by": "purchase",
+     "buyers": [
+      "b"
+     ]
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "private",
+     "picture": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS.webp",
+      "width": 320,
+      "height": 180,
+      "key": "4-vZc5BJKbl-AtIE6hm3h96FTm0_9-pEoEe_1RIN4Qg"
+     },
+     "atMs": 2000
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 10,
+    "privateLeft": 0,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405500,
+    "award": null
+   },
+   "rival": {
+    "spent": 5,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    },
+    {
+     "type": "purchase",
+     "atMs": 2650,
+     "slot": 1,
+     "playerIds": [
+      "b"
+     ]
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "7 locked in: your reward is fixed": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "public",
+     "picture": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4.webp",
+      "width": 320,
+      "height": 180,
+      "key": "he8GfaBUdpIpCwThEb3JOq5tobMqfS9uNE_XNTgqwYI"
+     },
+     "atMs": 2650,
+     "by": "purchase",
+     "buyers": [
+      "b"
+     ]
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "private",
+     "picture": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS.webp",
+      "width": 320,
+      "height": 180,
+      "key": "4-vZc5BJKbl-AtIE6hm3h96FTm0_9-pEoEe_1RIN4Qg"
+     },
+     "atMs": 2000
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 10,
+    "privateLeft": 0,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405500,
+    "award": {
+     "elapsedMs": 2850,
+     "share": 1,
+     "base": 90,
+     "spent": 10,
+     "refund": 0,
+     "finder": 0,
+     "speed": 9,
+     "total": 99
+    }
+   },
+   "rival": {
+    "spent": 5,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    },
+    {
+     "type": "purchase",
+     "atMs": 2650,
+     "slot": 1,
+     "playerIds": [
+      "b"
+     ]
+    },
+    {
+     "type": "locked_in",
+     "atMs": 2850,
+     "playerId": "a"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "8 the rival has it, the title stays hidden": {
+  "phase": "active",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "public",
+     "picture": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4.webp",
+      "width": 320,
+      "height": 180,
+      "key": "he8GfaBUdpIpCwThEb3JOq5tobMqfS9uNE_XNTgqwYI"
+     },
+     "atMs": 2650,
+     "by": "purchase",
+     "buyers": [
+      "b"
+     ]
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 5,
+    "privateLeft": 1,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405900,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 1,
+    "privateLeft": 0,
+    "locked": true
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    },
+    {
+     "type": "purchase",
+     "atMs": 2650,
+     "slot": 1,
+     "playerIds": [
+      "b"
+     ]
+    },
+    {
+     "type": "locked_in",
+     "atMs": 2850,
+     "playerId": "a"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  }
+ },
+ "9 reveal": {
+  "phase": "reveal",
+  "startAt": 1767614401500,
+  "endAt": 1767614431500,
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "width": 320,
+     "height": 180,
+     "hash": "Zfbu3fxe-EKzwad4N1mc1yId"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "Zfbu3fxe-EKzwad4N1mc1yId"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "kind": "standard",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "Zfbu3fxe-EKzwad4N1mc1yId",
+     "url": "/evidence/Zfbu3fxe-EKzwad4N1mc1yId.webp",
+     "width": 320,
+     "height": 180,
+     "key": "ujmYWgdYYtKjx27PeuNrbAB4ek3VTGAvVd1W_gy5JAo"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 5,
+     "sealed": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4",
+      "bytes": 16412
+     },
+     "state": "public",
+     "picture": {
+      "id": "cxQEJzIN8ODBNlZuNVaBrsr4",
+      "url": "/evidence/cxQEJzIN8ODBNlZuNVaBrsr4.webp",
+      "width": 320,
+      "height": 180,
+      "key": "he8GfaBUdpIpCwThEb3JOq5tobMqfS9uNE_XNTgqwYI"
+     },
+     "atMs": 2650,
+     "by": "purchase",
+     "buyers": [
+      "b"
+     ]
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 10,
+     "sealed": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS",
+      "bytes": 16412
+     },
+     "state": "public",
+     "picture": {
+      "id": "SYQAc95f7VtUecLXSvpuNoxS",
+      "url": "/evidence/SYQAc95f7VtUecLXSvpuNoxS.webp",
+      "width": 320,
+      "height": 180,
+      "key": "4-vZc5BJKbl-AtIE6hm3h96FTm0_9-pEoEe_1RIN4Qg"
+     },
+     "atMs": 2000,
+     "by": "auto"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 15,
+     "sealed": {
+      "id": "ahOxuUxMVbbyqtWcM4kSWRmu",
+      "url": "/evidence/ahOxuUxMVbbyqtWcM4kSWRmu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "3_YNj8FpNXjooJKCG4Z2NW8N",
+      "url": "/evidence/3_YNj8FpNXjooJKCG4Z2NW8N",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 25,
+     "sealed": {
+      "id": "J5FDnWd4PblogsCJriad3DbO",
+      "url": "/evidence/J5FDnWd4PblogsCJriad3DbO",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 8000
+    },
+    {
+     "share": 0.75,
+     "atMs": 16000
+    },
+    {
+     "share": 0.6,
+     "atMs": 23000
+    },
+    {
+     "share": 0.4,
+     "atMs": 27000
+    }
+   ],
+   "you": {
+    "spent": 10,
+    "privateLeft": 0,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 1767614405500,
+    "award": {
+     "elapsedMs": 2850,
+     "share": 1,
+     "base": 90,
+     "spent": 10,
+     "refund": 0,
+     "finder": 0,
+     "speed": 9,
+     "total": 99
+    }
+   },
+   "rival": {
+    "spent": 5,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": true
+   },
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    },
+    {
+     "type": "purchase",
+     "atMs": 2650,
+     "slot": 1,
+     "playerIds": [
+      "b"
+     ]
+    },
+    {
+     "type": "locked_in",
+     "atMs": 2850,
+     "playerId": "a"
+    },
+    {
+     "type": "auto",
+     "atMs": 8000,
+     "slot": 2
+    },
+    {
+     "type": "locked_in",
+     "atMs": 8900,
+     "playerId": "b"
+    }
+   ],
+   "next": [
+    {
+     "id": "iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "url": "/evidence/iFOHuUx7KJXrxfeg0Cc2ZmnD",
+     "bytes": 16412
+    },
+    {
+     "id": "dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "url": "/evidence/dxZs3F81Bdq1dg6FPfUvPS_Z",
+     "bytes": 16412
+    },
+    {
+     "id": "rebI1Zx9SUfp9p6sfkokvvac",
+     "url": "/evidence/rebI1Zx9SUfp9p6sfkokvvac",
+     "bytes": 16412
+    },
+    {
+     "id": "SDHJgi5y3CBcBuspru9pdoU1",
+     "url": "/evidence/SDHJgi5y3CBcBuspru9pdoU1",
+     "bytes": 16412
+    },
+    {
+     "id": "T3XMTd79wJyN-QRA86A3bwrM",
+     "url": "/evidence/T3XMTd79wJyN-QRA86A3bwrM",
+     "bytes": 16412
+    },
+    {
+     "id": "7vo-cOPLfekYdQBi2eBvehl7",
+     "url": "/evidence/7vo-cOPLfekYdQBi2eBvehl7",
+     "bytes": 16412
+    }
+   ]
+  },
+  "reveal": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "answer": "Ghost in the Shell",
+   "explanation": "Fixture picture 6",
+   "mind": {
+    "kind": "standard",
+    "events": [
+     {
+      "type": "private",
+      "atMs": 2000,
+      "playerId": "a"
+     },
+     {
+      "type": "purchase",
+      "atMs": 2650,
+      "slot": 1,
+      "playerIds": [
+       "b"
+      ]
+     },
+     {
+      "type": "locked_in",
+      "atMs": 2850,
+      "playerId": "a"
+     },
+     {
+      "type": "auto",
+      "atMs": 8000,
+      "slot": 2
+     },
+     {
+      "type": "locked_in",
+      "atMs": 8900,
+      "playerId": "b"
+     }
+    ],
+    "pictures": [
+     {
+      "slot": 0,
+      "category": "environment",
+      "about": "Fixture picture 1",
+      "asset": {
+       "id": "3e0061f1b770d3c9",
+       "url": "/assets/3e0061f1b770d3c98bc6bdbed8e1bc9d.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "3e0061f1b770d3c98bc6bdbed8e1bc9d"
+      }
+     },
+     {
+      "slot": 1,
+      "category": "location",
+      "about": "Fixture picture 2",
+      "asset": {
+       "id": "d4a115f2d76d8c97",
+       "url": "/assets/d4a115f2d76d8c9708cf591630b604b7.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "d4a115f2d76d8c9708cf591630b604b7"
+      }
+     },
+     {
+      "slot": 2,
+      "category": "object",
+      "about": "Fixture picture 3",
+      "asset": {
+       "id": "afc7938f8b089b68",
+       "url": "/assets/afc7938f8b089b6812ad5d8ce12bf3f9.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "afc7938f8b089b6812ad5d8ce12bf3f9"
+      }
+     },
+     {
+      "slot": 3,
+      "category": "equipment",
+      "about": "Fixture picture 4",
+      "asset": {
+       "id": "7fc5a2475b2a04a4",
+       "url": "/assets/7fc5a2475b2a04a44c2d13ff5521f7e8.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "7fc5a2475b2a04a44c2d13ff5521f7e8"
+      }
+     },
+     {
+      "slot": 4,
+      "category": "symbol",
+      "about": "Fixture picture 5",
+      "asset": {
+       "id": "28c5356782a7e347",
+       "url": "/assets/28c5356782a7e347b5be9f6ea479b256.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "28c5356782a7e347b5be9f6ea479b256"
+      }
+     },
+     {
+      "slot": 5,
+      "category": "decisive",
+      "about": "Fixture picture 6",
+      "asset": {
+       "id": "6af5c93a7ba3cdaf",
+       "url": "/assets/6af5c93a7ba3cdaffdd1a5037cd55e5a.webp",
+       "width": 320,
+       "height": 180,
+       "hash": "6af5c93a7ba3cdaffdd1a5037cd55e5a"
+      }
+     }
+    ],
+    "players": [
+     {
+      "playerId": "a",
+      "purchases": [
+       {
+        "slot": 2,
+        "cost": 10,
+        "private": true,
+        "atMs": 2000
+       }
+      ],
+      "spent": 10,
+      "cluesSeen": 2,
+      "wrongs": 0,
+      "award": {
+       "elapsedMs": 2850,
+       "share": 1,
+       "base": 90,
+       "spent": 10,
+       "refund": 0,
+       "finder": 0,
+       "speed": 9,
+       "total": 99
+      },
+      "retained": 0.9,
+      "assisted": true
+     },
+     {
+      "playerId": "b",
+      "purchases": [
+       {
+        "slot": 1,
+        "cost": 5,
+        "private": false,
+        "atMs": 2400
+       }
+      ],
+      "spent": 5,
+      "cluesSeen": 2,
+      "wrongs": 0,
+      "award": {
+       "elapsedMs": 8900,
+       "share": 0.9,
+       "base": 85,
+       "spent": 5,
+       "refund": 0,
+       "finder": 0,
+       "speed": 7,
+       "total": 92
+      },
+      "retained": 0.85,
+      "assisted": false
+     }
+    ]
+   },
+   "credits": [
+    {
+     "assetId": "3e0061f1b770d3c9",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    },
+    {
+     "assetId": "d4a115f2d76d8c97",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    },
+    {
+     "assetId": "afc7938f8b089b68",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    },
+    {
+     "assetId": "7fc5a2475b2a04a4",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    },
+    {
+     "assetId": "28c5356782a7e347",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    },
+    {
+     "assetId": "6af5c93a7ba3cdaf",
+     "source": "Generated by content/tools/fixtures.ts",
+     "credit": "AniQ neutral test fixture"
+    }
+   ],
+   "outcomes": [
+    {
+     "playerId": "a",
+     "elapsedMs": 2850,
+     "stage": 2,
+     "baseAward": 90,
+     "speedAward": 9,
+     "stakeDelta": 0,
+     "delta": 99,
+     "result": "correct",
+     "total": 99
+    },
+    {
+     "playerId": "b",
+     "elapsedMs": 8900,
+     "stage": 2,
+     "baseAward": 85,
+     "speedAward": 7,
+     "stakeDelta": 0,
+     "delta": 92,
+     "result": "correct",
+     "total": 92
+    }
+   ]
+  }
+ },
+ "10 the Black Case": {
+  "phase": "active",
+  "startAt": 1767614458000,
+  "endAt": 1767614493000,
+  "question": {
+   "instanceId": "cc87409c-49a4-4f3f-baf7-0994598d3d31",
+   "number": 8,
+   "boss": true,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "hard",
+   "base": 250,
+   "speedCap": 25,
+   "durationMs": 35000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "p-7DyahRpt3UpX2pozqIHTRq",
+     "url": "/evidence/p-7DyahRpt3UpX2pozqIHTRq",
+     "width": 320,
+     "height": 180,
+     "hash": "p-7DyahRpt3UpX2pozqIHTRq"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "p-7DyahRpt3UpX2pozqIHTRq"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "instanceId": "cc87409c-49a4-4f3f-baf7-0994598d3d31",
+   "kind": "black_case",
+   "opening": {
+    "category": "environment",
+    "sealed": {
+     "id": "p-7DyahRpt3UpX2pozqIHTRq",
+     "url": "/evidence/p-7DyahRpt3UpX2pozqIHTRq",
+     "bytes": 16412
+    },
+    "picture": {
+     "id": "p-7DyahRpt3UpX2pozqIHTRq",
+     "url": "/evidence/p-7DyahRpt3UpX2pozqIHTRq.webp",
+     "width": 320,
+     "height": 180,
+     "key": "h1dyVSqKwtA58kd9IwRNbCLlk6SJbNj5vME0gRnIsE0"
+    }
+   },
+   "clues": [
+    {
+     "slot": 1,
+     "category": "location",
+     "decisive": false,
+     "cost": 13,
+     "sealed": {
+      "id": "pAkyuTV_FOM7JVwaSp54jQ1O",
+      "url": "/evidence/pAkyuTV_FOM7JVwaSp54jQ1O",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "decisive": false,
+     "cost": 20,
+     "sealed": {
+      "id": "mzqVQ2k7jVh5uilSqos4d3gl",
+      "url": "/evidence/mzqVQ2k7jVh5uilSqos4d3gl",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "decisive": false,
+     "cost": 30,
+     "sealed": {
+      "id": "ibnPk0DSF1u3Bt_yJXrFRuda",
+      "url": "/evidence/ibnPk0DSF1u3Bt_yJXrFRuda",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "decisive": false,
+     "cost": 38,
+     "sealed": {
+      "id": "2ph2dL4VSnrwZ07lTQ94xgiR",
+      "url": "/evidence/2ph2dL4VSnrwZ07lTQ94xgiR",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 5,
+     "category": "supporting-character",
+     "decisive": false,
+     "cost": 45,
+     "sealed": {
+      "id": "Lhgy_Sb6_t-JFxZZP0OkN0fu",
+      "url": "/evidence/Lhgy_Sb6_t-JFxZZP0OkN0fu",
+      "bytes": 16412
+     },
+     "state": "locked"
+    },
+    {
+     "slot": 6,
+     "category": "decisive",
+     "decisive": true,
+     "cost": 55,
+     "sealed": {
+      "id": "SBoBdxP6wsLYjvOHTb0_JvHV",
+      "url": "/evidence/SBoBdxP6wsLYjvOHTb0_JvHV",
+      "bytes": 16412
+     },
+     "state": "locked"
+    }
+   ],
+   "decay": [
+    {
+     "share": 1,
+     "atMs": 0
+    },
+    {
+     "share": 0.9,
+     "atMs": 9333
+    },
+    {
+     "share": 0.75,
+     "atMs": 18667
+    },
+    {
+     "share": 0.6,
+     "atMs": 26833
+    },
+    {
+     "share": 0.4,
+     "atMs": 31500
+    }
+   ],
+   "you": {
+    "spent": 0,
+    "privateLeft": 0,
+    "privateTotal": 1,
+    "wrongs": 0,
+    "guessAt": 0,
+    "buyAt": 0,
+    "award": null
+   },
+   "rival": {
+    "spent": 0,
+    "privateUsed": 0,
+    "privateLeft": 1,
+    "locked": false
+   },
+   "events": [],
+   "next": []
+  }
+ },
+ "11 GET /api/v1/me/mind-games": {
+  "playerId": "a",
+  "people": {
+   "matches": 1,
+   "wins": 1,
+   "rounds": 8,
+   "correct": 8,
+   "cluesPurchased": 1,
+   "pointsSpent": 10,
+   "pointsRetained": 0.988,
+   "correctWithoutPurchases": 7,
+   "privateUsed": 1,
+   "privateSolved": 1,
+   "opponentAssisted": 1,
+   "blackCases": 1,
+   "blackCasesSolved": 1,
+   "fastest": {
+    "ms": 0,
+    "matchId": "796338d8-360a-4034-8e5c-a600c0ec85a5"
+   },
+   "mostEfficient": {
+    "share": 1,
+    "matchId": "796338d8-360a-4034-8e5c-a600c0ec85a5",
+    "number": 2
+   }
+  },
+  "bots": {
+   "matches": 0,
+   "wins": 0,
+   "rounds": 0,
+   "correct": 0,
+   "cluesPurchased": 0,
+   "pointsSpent": 0,
+   "pointsRetained": null,
+   "correctWithoutPurchases": 0,
+   "privateUsed": 0,
+   "privateSolved": 0,
+   "opponentAssisted": 0,
+   "blackCases": 0,
+   "blackCasesSolved": 0,
+   "fastest": null,
+   "mostEfficient": null
+  }
+ },
+ "12 one question of GET /api/v1/matches/<id>/review": {
+  "question": {
+   "instanceId": "c05449fa-a1c5-4db3-ba2d-c47aec4569b1",
+   "number": 1,
+   "boss": false,
+   "prompt": "TEST FIXTURE: Name the anime",
+   "category": "scenes",
+   "tier": "easy",
+   "base": 100,
+   "speedCap": 10,
+   "durationMs": 30000,
+   "input": {
+    "kind": "search",
+    "target": "anime",
+    "catalogueVersion": "c47c47cf0aae1e06"
+   },
+   "assets": [
+    {
+     "id": "3e0061f1b770d3c9",
+     "url": "/assets/3e0061f1b770d3c98bc6bdbed8e1bc9d.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "3e0061f1b770d3c98bc6bdbed8e1bc9d"
+    },
+    {
+     "id": "d4a115f2d76d8c97",
+     "url": "/assets/d4a115f2d76d8c9708cf591630b604b7.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "d4a115f2d76d8c9708cf591630b604b7"
+    },
+    {
+     "id": "afc7938f8b089b68",
+     "url": "/assets/afc7938f8b089b6812ad5d8ce12bf3f9.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "afc7938f8b089b6812ad5d8ce12bf3f9"
+    },
+    {
+     "id": "7fc5a2475b2a04a4",
+     "url": "/assets/7fc5a2475b2a04a44c2d13ff5521f7e8.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "7fc5a2475b2a04a44c2d13ff5521f7e8"
+    },
+    {
+     "id": "28c5356782a7e347",
+     "url": "/assets/28c5356782a7e347b5be9f6ea479b256.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "28c5356782a7e347b5be9f6ea479b256"
+    },
+    {
+     "id": "6af5c93a7ba3cdaf",
+     "url": "/assets/6af5c93a7ba3cdaffdd1a5037cd55e5a.webp",
+     "width": 320,
+     "height": 180,
+     "hash": "6af5c93a7ba3cdaffdd1a5037cd55e5a"
+    }
+   ],
+   "stages": [
+    {
+     "atMs": 0,
+     "effect": "still",
+     "assetIds": [
+      "3e0061f1b770d3c9"
+     ],
+     "baseFactor": 1
+    }
+   ]
+  },
+  "mind": {
+   "kind": "standard",
+   "events": [
+    {
+     "type": "private",
+     "atMs": 2000,
+     "playerId": "a"
+    },
+    {
+     "type": "purchase",
+     "atMs": 2650,
+     "slot": 1,
+     "playerIds": [
+      "b"
+     ]
+    },
+    {
+     "type": "locked_in",
+     "atMs": 2850,
+     "playerId": "a"
+    },
+    {
+     "type": "auto",
+     "atMs": 8000,
+     "slot": 2
+    },
+    {
+     "type": "locked_in",
+     "atMs": 8900,
+     "playerId": "b"
+    }
+   ],
+   "pictures": [
+    {
+     "slot": 0,
+     "category": "environment",
+     "about": "Fixture picture 1",
+     "asset": {
+      "id": "3e0061f1b770d3c9",
+      "url": "/assets/3e0061f1b770d3c98bc6bdbed8e1bc9d.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "3e0061f1b770d3c98bc6bdbed8e1bc9d"
+     }
+    },
+    {
+     "slot": 1,
+     "category": "location",
+     "about": "Fixture picture 2",
+     "asset": {
+      "id": "d4a115f2d76d8c97",
+      "url": "/assets/d4a115f2d76d8c9708cf591630b604b7.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "d4a115f2d76d8c9708cf591630b604b7"
+     }
+    },
+    {
+     "slot": 2,
+     "category": "object",
+     "about": "Fixture picture 3",
+     "asset": {
+      "id": "afc7938f8b089b68",
+      "url": "/assets/afc7938f8b089b6812ad5d8ce12bf3f9.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "afc7938f8b089b6812ad5d8ce12bf3f9"
+     }
+    },
+    {
+     "slot": 3,
+     "category": "equipment",
+     "about": "Fixture picture 4",
+     "asset": {
+      "id": "7fc5a2475b2a04a4",
+      "url": "/assets/7fc5a2475b2a04a44c2d13ff5521f7e8.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "7fc5a2475b2a04a44c2d13ff5521f7e8"
+     }
+    },
+    {
+     "slot": 4,
+     "category": "symbol",
+     "about": "Fixture picture 5",
+     "asset": {
+      "id": "28c5356782a7e347",
+      "url": "/assets/28c5356782a7e347b5be9f6ea479b256.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "28c5356782a7e347b5be9f6ea479b256"
+     }
+    },
+    {
+     "slot": 5,
+     "category": "decisive",
+     "about": "Fixture picture 6",
+     "asset": {
+      "id": "6af5c93a7ba3cdaf",
+      "url": "/assets/6af5c93a7ba3cdaffdd1a5037cd55e5a.webp",
+      "width": 320,
+      "height": 180,
+      "hash": "6af5c93a7ba3cdaffdd1a5037cd55e5a"
+     }
+    }
+   ],
+   "players": [
+    {
+     "playerId": "a",
+     "purchases": [
+      {
+       "slot": 2,
+       "cost": 10,
+       "private": true,
+       "atMs": 2000
+      }
+     ],
+     "spent": 10,
+     "cluesSeen": 2,
+     "wrongs": 0,
+     "award": {
+      "elapsedMs": 2850,
+      "share": 1,
+      "base": 90,
+      "spent": 10,
+      "refund": 0,
+      "finder": 0,
+      "speed": 9,
+      "total": 99
+     },
+     "retained": 0.9,
+     "assisted": true
+    },
+    {
+     "playerId": "b",
+     "purchases": [
+      {
+       "slot": 1,
+       "cost": 5,
+       "private": false,
+       "atMs": 2400
+      }
+     ],
+     "spent": 5,
+     "cluesSeen": 2,
+     "wrongs": 0,
+     "award": {
+      "elapsedMs": 8900,
+      "share": 0.9,
+      "base": 85,
+      "spent": 5,
+      "refund": 0,
+      "finder": 0,
+      "speed": 7,
+      "total": 92
+     },
+     "retained": 0.85,
+     "assisted": false
+    }
+   ]
+  },
+  "answer": "Ghost in the Shell",
+  "explanation": "Fixture picture 6",
+  "credits": [
+   {
+    "assetId": "3e0061f1b770d3c9",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   },
+   {
+    "assetId": "d4a115f2d76d8c97",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   },
+   {
+    "assetId": "afc7938f8b089b68",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   },
+   {
+    "assetId": "7fc5a2475b2a04a4",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   },
+   {
+    "assetId": "28c5356782a7e347",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   },
+   {
+    "assetId": "6af5c93a7ba3cdaf",
+    "source": "Generated by content/tools/fixtures.ts",
+    "credit": "AniQ neutral test fixture"
+   }
+  ],
+  "outcomes": [
+   {
+    "playerId": "a",
+    "elapsedMs": 2850,
+    "stage": 2,
+    "baseAward": 90,
+    "speedAward": 9,
+    "stakeDelta": 0,
+    "delta": 99,
+    "result": "correct",
+    "total": 99
+   },
+   {
+    "playerId": "b",
+    "elapsedMs": 8900,
+    "stage": 2,
+    "baseAward": 85,
+    "speedAward": 7,
+    "stakeDelta": 0,
+    "delta": 92,
+    "result": "correct",
+    "total": 92
+   }
+  ]
+ }
+}

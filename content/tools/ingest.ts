@@ -21,10 +21,14 @@ export const parallel = async <T>(items: T[], work: (item: T, index: number) => 
   }))
 }
 
-const buildAsset = async (a: AssetSource, originals: string, out: string): Promise<BuiltAsset> => {
+export const buildAsset = async (a: AssetSource, originals: string, out: string): Promise<BuiltAsset> => {
   const path = resolve(originals, a.file)
   if (!path.startsWith(resolve(originals) + sep)) throw new Error('File is outside the originals directory')
   const upright = await sharp(path, { failOn: 'warning' }).rotate().toBuffer({ resolveWithObject: true })
+  if (a.cut) {
+    const { width: w, height: h } = upright.info, [x, y, cw, ch] = a.cut, cut = await sharp(upright.data).extract({ left: Math.round(x * w), top: Math.round(y * h), width: Math.floor(cw * w), height: Math.floor(ch * h) }).toBuffer({ resolveWithObject: true })
+    upright.data = cut.data; upright.info = cut.info
+  }
   // Baked black bars give older shows away and waste a small screen. Hand-masked pictures keep their coordinates.
   const trim = a.masks?.length ? null : await findBars(upright.data)
   if (trim) {

@@ -2,6 +2,7 @@
 import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from 'node:crypto'
 import type { Account, Privacy } from '../../../packages/contracts/index.ts'
 import type { Count, Profile } from '../../../packages/rules/progression.ts'
+import { mergeMind } from './mind-stats.ts'
 import type { Row, Store } from './store.ts'
 
 // ---- passwords ----
@@ -63,6 +64,7 @@ export const mergeProfiles = (to: Profile, from: Profile): Profile => {
   for (const k of ['genres', 'formats'] as const) for (const [id, c] of Object.entries(from[k])) p[k][id] = addCount(p[k][id], c)
   for (const [id, m] of Object.entries(from.modes)) p.modes[id] = { played: (p.modes[id]?.played ?? 0) + m.played, wins: (p.modes[id]?.wins ?? 0) + m.wins }
   for (const [id, at] of Object.entries(from.achievements)) p.achievements[id] = Math.min(p.achievements[id] ?? Infinity, at)
+  if (from.mind) p.mind = p.mind ? { people: mergeMind(p.mind.people, from.mind.people), bots: mergeMind(p.mind.bots, from.mind.bots) } : structuredClone(from.mind)
   p.met = [...new Set([...p.met, ...from.met])].slice(0, 100)
   p.days = { ...(from.days.last > p.days.last ? from.days : p.days), best: Math.max(p.days.best, from.days.best) }
   const most = (a: Record<string, number>, b: Record<string, number>) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map(k => [k, Math.max(a[k] ?? 0, b[k] ?? 0)]))

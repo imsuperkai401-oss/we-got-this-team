@@ -15,6 +15,7 @@ import { emptyProfile, levelOf } from '../../../packages/rules/progression.ts'
 import { lookOf } from './progress.ts'
 import { CommandError, Room, checkRules } from './room.ts'
 import type { Guest, RoomHooks } from './room.ts'
+import { Vault } from './vault.ts'
 import type { Store } from './store.ts'
 
 const botLevel = (name: string) => name.startsWith('Hard') ? 20 : name.startsWith('Normal') ? 10 : 1
@@ -37,6 +38,7 @@ export class Hub {
   private readonly bots = new Map<string, BotPlayer>()
   private readonly replies = new Map<string, Map<string, ServerMessage>>()
   private readonly held = new Map<string, { ids: Set<string>; until: number }>()
+  readonly vault = new Vault()
   private readonly matched = new Map<string, string>()
   private queue: Waiting[] = []
   private closing = false
@@ -52,7 +54,7 @@ export class Hub {
   constructor(o: { clock: Clock; timing: Timing; store: Store; content: ContentStore; maxRooms: number }) {
     this.clock = o.clock; this.timing = o.timing; this.store = o.store; this.content = o.content; this.maxRooms = o.maxRooms
     this.hooks = {
-      clock: o.clock, timing: o.timing, content: () => o.content.current, intact: h => o.content.intact(h),
+      clock: o.clock, timing: o.timing, vault: this.vault, content: () => o.content.current, intact: h => o.content.intact(h),
       send: (id, m) => this.send(id, m), rtt: id => this.conns.get(id)?.rtt ?? 0, lag: id => lagOf(this.conns.get(id)?.trips ?? []),
       excluded: id => o.store.excluded(id), recentFrames: id => o.store.recentFrames(id), // A bot has no history, so Revenge against one uses the person's own misses.
       misses: id => o.store.misses(isBot(id) ? this.roomOf(id)?.members().find(m => !isBot(m)) ?? id : id),
@@ -154,6 +156,7 @@ export class Hub {
     let reply: ServerMessage, refresh = false
     try {
       reply = { type: 'ack', serverAt: receivedAt, requestId: m.requestId, status: this.apply(guest, m, receivedAt) }
+      if (m.type === 'guess' && reply.status === 'retry') Object.assign(reply, this.roomOf(guest.id)?.retryAt(guest.id))
       if (m.type === 'guess' && reply.status === 'locked') Object.assign(reply, this.roomOf(guest.id)?.receipt(guest.id))
     } catch (e) {
       if (!(e instanceof CommandError)) { console.error('Command failed', m.type, e); reply = fail(m.requestId, 'internal', 'Something went wrong', true) }
@@ -273,7 +276,7 @@ export class Hub {
     this.depart(guest.id)
     this.sweep()
     const room = this.open(rules, true), bot = new BotPlayer(level, this.clock, {
-      send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id), links: id => this.roomOf(id)?.solutionLinks(id)
+      send: (id, c) => this.play(id, c), solution: id => this.roomOf(id)?.solution(id), links: id => this.roomOf(id)?.solutionLinks(id), evidence: id => this.roomOf(id)?.evidenceFor(id)
     })
     this.bots.set(bot.guest.id, bot)
     this.enter(room, guest); this.enter(room, bot.guest) // the person is the host

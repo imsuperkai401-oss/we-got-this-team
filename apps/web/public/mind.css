@@ -1,0 +1,16 @@
+/* Mind Games, basic layout only. The finished design replaces this file. */
+.mind { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.mind-main { position: relative; aspect-ratio: 16 / 9; max-height: 40dvh; margin: 0 auto; width: 100%; border-radius: 14px; overflow: hidden; background: #06121f; display: grid; place-items: center; }
+.mind-main img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
+.mind-main small { position: absolute; left: 8px; bottom: 6px; padding: 2px 8px; border-radius: 9px; background: #000a; }
+.mind-clues { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+.mind-clues button { position: relative; min-width: 0; min-height: 58px; padding: 0; border: 1px solid #ffffff2e; border-radius: 9px; overflow: hidden; background: #0d2236; color: inherit; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.mind-clues button[aria-pressed=true] { border-color: #a1f5ff; }
+.mind-clues button[data-state=private] { border-style: dashed; border-color: #ffc399; }
+.mind-clues img { width: 100%; height: 38px; object-fit: cover; display: block; }
+.mind-clues b { height: 38px; display: grid; place-items: center; font-size: 15px; }
+.mind-clues small { font-size: 9.5px; letter-spacing: 0; text-transform: none; line-height: 1.1; width: 100%; padding: 1px 2px 3px; text-align: center; overflow-wrap: anywhere; }
+.mind-offer { display: flex; gap: 6px; }
+.mind-offer button { flex: 1; min-height: 44px; margin: 0; }
+.mind-line { margin: 0; font-size: 13px; text-align: center; min-height: 18px; }
+.compact .mind-main { max-height: 24dvh; }

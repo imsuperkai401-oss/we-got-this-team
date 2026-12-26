@@ -1,5 +1,6 @@
 // AniQ progression v1. ADDITIVE: plain JSON over same-origin HTTP with the session cookie. See docs/FRONTEND-HANDOFF.md.
-import type { Mode, Outcome } from './aniq-contract-v1.ts'
+import type { Outcome } from './aniq-contract-v1.ts'
+import type { Mode } from './types.ts'
 
 export type Slot = 'avatar' | 'frame' | 'banner' | 'badge' | 'title'
 export type Equipped = Record<Slot, string | null>

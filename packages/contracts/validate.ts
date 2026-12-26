@@ -1,8 +1,10 @@
 // Runtime validators for the v1 wire format. Keep in step with aniq-contract-v1.ts.
-import type { ClientMessage, Mode, Rules, SearchCatalogue, SearchKind, ServerMessage } from './aniq-contract-v1.ts'
+import type { SearchCatalogue, SearchKind } from './aniq-contract-v1.ts'
+import { evidenceCategories } from './aniq-mind-v1.ts'
+import type { ClientMessage, Mode, Rules, ServerMessage } from './types.ts'
 
 export const modes: readonly Mode[] = ['rush', 'show', 'mixed', 'focus', 'dna', 'connect',
-  'memory', 'survival', 'speedrun', 'tower', 'revenge', 'mastery', 'daily', 'adaptive']
+  'memory', 'survival', 'speedrun', 'tower', 'revenge', 'mastery', 'daily', 'adaptive', 'mindgames']
 export const searchKinds: readonly SearchKind[] = ['anime', 'character', 'place', 'object']
 export const limits = { minCount: 1, maxCount: 30, minCapacity: 2, maxCapacity: 8, maxMessageBytes: 16_384 } as const
 
@@ -44,6 +46,7 @@ const commands: Record<ClientMessage['type'], Check> = {
   fault: obj({ ...target, reason: oneOf('decode', 'load', 'presentation') }),
   guess: obj({ ...target, selectedId: id, links: opt(arr(id, 3)) }),
   pass: obj(target),
+  investigate: obj({ ...target, slot: int(1, 6), private: bool }),
   wager: obj({ matchId: id, amount: or(int(0, 100), oneOf('skip')) }),
   rematch: obj({ matchId: id }),
   leave: obj({})
@@ -76,12 +79,24 @@ const reveal = obj({
   instanceId: id, answer: str(300), links: opt(arr(id, 3)), explanation: str(2000, 0),
   credits: arr(obj({ assetId: id, source: str(1000, 0), credit: str(1000, 0) }), 32), outcomes: arr(outcome, 8)
 })
+const sealed = obj({ id, url: str(500), bytes: count })
+const opened = obj({ id, url: str(500), width: count, height: count, key: str(64) })
+const evidence = oneOf(...evidenceCategories)
+const mindAward = obj({ elapsedMs: num, share: num, base: num, spent: num, refund: num, finder: num, speed: num, total: num })
+const mind = obj({
+  instanceId: id, kind: oneOf('standard', 'black_case', 'sudden_death'), opening: obj({ category: evidence, sealed, picture: opt(opened) }),
+  clues: arr(obj({ slot: int(1, 6), category: evidence, decisive: bool, cost: count, state: oneOf('locked', 'opening', 'public', 'private'), sealed, picture: opt(opened), atMs: opt(num), by: opt(oneOf('auto', 'purchase')), buyers: opt(arr(id, 2)) }), 6),
+  decay: arr(obj({ atMs: count, share: num }), 8),
+  you: obj({ spent: count, privateLeft: count, privateTotal: count, wrongs: count, guessAt: num, buyAt: num, award: nil(mindAward) }),
+  rival: nil(obj({ spent: count, privateUsed: count, privateLeft: count, locked: bool })),
+  events: arr(obj({ type: oneOf('auto', 'purchase', 'private', 'locked_in'), atMs: num }), 40), next: arr(sealed, 7)
+})
 const room = obj({
   code: str(16), hostId: id, rules, eligible: count, players: arr(player, 8),
   phase: oneOf('lobby', 'preparing', 'scheduled', 'active', 'reveal', 'wager', 'results', 'cancelled'),
   revision: count, matchId: nil(id), question: nil(question), startAt: nil(num), endAt: nil(num),
   roundRemainingAtStartMs: opt(num), wagerDeadline: opt(num), reveal: nil(reveal),
-  winnerIds: arr(id, 8), reason: opt(str(200))
+  winnerIds: arr(id, 8), reason: opt(str(200)), mind: opt(mind)
 })
 const serverMessages: Record<ServerMessage['type'], Check> = {
   snapshot: obj({ serverAt: num, selfId: id, room }),
