@@ -4,7 +4,7 @@ Mode ID `mindgames`, the 15th mode. Two players get the same opening picture and
 
 Everything below runs today with a plain test interface. The finished design is yours. `docs/mind-examples.json` holds real payloads for every state, made by `node tests/tools/mind-examples.ts`.
 
-- **Based on:** branch `claude/aniq-backend`, commit {{COMMIT}}
+- **Based on:** branch `claude/aniq-backend`, commit `ce39e80` (the commit after it only adds this line)
 - **The frozen contract is unchanged.** Mind Games is additive, in `packages/contracts/aniq-mind-v1.ts`.
 - **All 14 older modes, accounts, friends, progression, cosmetics and the password behave as before.**
 
