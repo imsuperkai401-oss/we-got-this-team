@@ -22,6 +22,10 @@ import {
   MoonStar,
   Orbit,
   Mountain,
+  ShieldHalf,
+  Handshake,
+  CalendarRange,
+  Telescope,
   Star,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -50,6 +54,10 @@ const symbols: Record<string, LucideIcon> = {
   'days-3': MoonStar,
   'days-7': Orbit,
   'tower-1': Mountain,
+  'rival-25': ShieldHalf,
+  'met-5': Handshake,
+  'weekly-10': CalendarRange,
+  calibrated: Telescope,
 }
 export function Emblem({ id }: { id: string }) {
   const key = id.replace(/^badge-/, '')

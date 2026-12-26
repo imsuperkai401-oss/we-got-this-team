@@ -56,6 +56,9 @@ test('two servers during a deploy: each sees the other, and one username has one
   try {
     const both = await Promise.all([a, b].map(x => x.call('POST /account/register', { username: 'ada', password: 'ada loves pocky' }))); assert.deepEqual(both.map(r => r.status).sort(), [200, 409]); const id = both.find(r => r.status === 200)!.body.account.playerId, other = both[0]!.status === 200 ? two : one, from = other === one ? two : one
     assert.equal((await new Browser(other.url).ok('POST /account/login', { username: 'ada', password: 'ada loves pocky' })).account.playerId, id); record(from.store, [{ id, name: 'ada', times: [2000] }, { id: 'bot:1', name: 'Bot', times: [null] }], fresh(1)); await until(() => other.store.profile(id).played === 1, 'the match arrived')
+    // A password reset on one server counts on the other at once, in both directions.
+    const again = await new Browser(other.url).ok('POST /account/recover', { username: 'ada', code: both.find(r => r.status === 200)!.body.recoveryCode, password: 'ada loves mochi' }); assert.equal(await new Browser(from.url).fails('POST /account/login', { username: 'ada', password: 'ada loves pocky' }), '403 wrong_login'); await new Browser(from.url).ok('POST /account/login', { username: 'ada', password: 'ada loves mochi' })
+    await new Browser(from.url).ok('POST /account/recover', { username: 'ada', code: again.recoveryCode, password: 'ada loves dango' }); await new Browser(other.url).ok('POST /account/login', { username: 'ada', password: 'ada loves dango' })
     assert.equal((await db.query("SELECT COUNT(*)::int n FROM aniq_rows WHERE tbl='accounts' AND data IS NOT NULL"))[0].n, 1); const revs = (await db.query('SELECT rev FROM aniq_rows')).map(r => r.rev); assert.equal(new Set(revs).size, revs.length)
   } finally { await one.stop(); await two.stop() }
 })

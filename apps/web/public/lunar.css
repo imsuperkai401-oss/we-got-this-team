@@ -1,3 +1,7 @@
+@import url("/gear.css");
+@import url("/records.css");
+@import url("/stats.css");
+@import url("/social.css");
 .playing:has(.game) header {
   display: none;
 }

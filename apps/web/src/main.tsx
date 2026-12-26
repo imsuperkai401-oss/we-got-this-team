@@ -1,3 +1,4 @@
+import { UserRound, UsersRound } from 'lucide-react'
 import { rulesFor } from './modes.ts'
 import type { AvailabilityReply } from '../../../packages/contracts/index.ts'
 import {SearchActivity} from './Discovery.tsx'
@@ -105,12 +106,12 @@ function App() {
           {!modeInfo(user.mode).fixed && difficulty}
           {modeInfo(user.mode).pictures && <div className="segments" role="group" aria-label="Pictures">{pictures.filter(p => p !== 'all' || user.mode !== 'mastery').map(p => <button key={p} aria-pressed={user.pictures === p || (user.mode === 'mastery' && p === 'shows' && user.pictures === 'all')} onClick={() => save({ pictures: p })}>{p === 'all' ? 'Everything' : p}</button>)}</div>}
           {offered.map(m => <button key={m} aria-pressed={user.mode === m} className={'item mode' + (user.mode === m ? ' on' : '')} onClick={() => { ping(); save({ mode: m }); go(back) }}><ModeIcon mode={m} /><span className="mode-label"><b>{modes[m].name}</b><small>{modes[m].about}</small></span>{user.mode === m && <Check size={18} />}</button>)}</>}
-        {page === 'Profile' && <><Identity done={()=>go('Play')}/><button className="glass" onClick={()=>go('Account')}>Account</button><button className="glass" onClick={()=>go('Friends')}>Friends &amp; rivals</button><button className="glass" onClick={()=>go('Stats')}>Performance &amp; history</button><button className="glass" onClick={()=>go('Index')}>Index progression</button></>}
+        {page === 'Profile' && <><div className="social-links"><button onClick={()=>go('Account')}><UserRound size={17}/>Account</button><button onClick={()=>go('Friends')}><UsersRound size={17}/>Friends &amp; rivals</button></div><Identity done={()=>go('Play')}/><button className="glass" onClick={()=>go('Stats')}>Performance &amp; history</button><button className="glass" onClick={()=>go('Index')}>Index progression</button></>}
         {page === 'Settings' && <><p>Feedback on this device</p><button className="glass" onClick={() => { save({ sound: !user.sound }); ping() }}>Sound · {user.sound ? 'On' : 'Off'}</button>{typeof navigator.vibrate==='function'&&<button className="glass" onClick={()=>{save({haptics:!user.haptics});if(!user.haptics)navigator.vibrate(24)}}>Vibration · {user.haptics?'On':'Off'}</button>}</>}
         {page === 'Index' && <><p>{collection?.cards.length ?? 0} shows discovered{collection ? ` · ${collection.lockedCount} to find` : ''}</p>{collection?.cards.map(c => <div className="item row" key={c.animeId}><span>{c.label}<br /><small>{c.next ?? 'Complete'}</small></span><b className="gold">{rankName[c.rank]}</b></div>)}{!collection?.cards.length && <div className="item row">Name a show in a match to add it here<SunMoon /></div>}{!!collection?.characters.length && <><h2>Characters · {collection.characters.length}</h2>{collection.characters.map(c => <div className="item" key={c.id}>{c.label}</div>)}</>}</>}
         {page === 'Account' && <AccountPanel/>}
         {page === 'Friends' && <FriendsPage account={()=>go('Account')}/>}
-        {page === 'Stats' && <><RecordPage/><StatsMore/></>}
+        {page === 'Stats' && <><div className="stats-jump">{[['iq','Anime IQ'],['goals','Challenges'],['matches','History']].map(([id,label])=><button key={id} onClick={()=>document.getElementById(id!)?.focus()}>{label}</button>)}</div><RecordPage/><StatsMore/></>}
       </section>}</main></div>
 }
 const lobbyNotes: Record<string, string> = { pool_empty: 'No pictures match this room.', prepare_timeout: 'A player’s pictures did not load in time. Ready up to try again.', boss_unavailable: 'No boss is available.', revenge_unavailable: 'Revenge needs shows you missed in an earlier match. Play a couple of matches in another mode first.', daily_blocked: 'A spoiler filter blocks today’s pictures.' }

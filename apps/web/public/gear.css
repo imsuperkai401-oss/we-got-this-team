@@ -1,0 +1,72 @@
+/* Inventory tiers are always named alongside their colour. */
+.identity [data-rarity="common"] { --tier: #bdd2e6; }
+.identity [data-rarity="uncommon"] { --tier: #83edc5; }
+.identity [data-rarity="rare"] { --tier: #83e7ff; }
+.identity [data-rarity="epic"] { --tier: #d5b4ff; }
+.identity [data-rarity="legendary"] { --tier: #ffd18d; }
+
+.identity .gear-info {
+  margin-top: 8px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #c8dbef;
+}
+.identity > .gear-info { margin-top: -6px; }
+.identity .wardrobe .gear-info { margin: 0 0 12px; }
+.identity .gear-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.identity .gear-line strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--tier);
+  margin-right: auto;
+  font-size: 11px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.identity .gear-line strong::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+  margin-left: 2px;
+}
+.identity .gear-goal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  margin-top: 6px;
+  align-items: baseline;
+}
+.identity .gear-goal b {
+  color: var(--tier);
+  font-variant-numeric: tabular-nums;
+}
+.identity .gear-goal progress {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  appearance: none;
+  background: #ffffff1f;
+  accent-color: var(--tier);
+}
+.identity .gear-goal progress::-webkit-progress-bar { background: transparent; }
+.identity .gear-goal progress::-webkit-progress-value { background: var(--tier); }
+.identity .gear-goal progress::-moz-progress-bar { background: var(--tier); }
+.identity .wardrobe button[data-rarity] { box-shadow: inset 0 -2px var(--tier); }
+.identity .wardrobe button:focus-visible { outline: 2px solid #ffd3ae; outline-offset: 3px; }
+.identity .wardrobe summary { overflow-wrap: anywhere; }
+.identity .gear-reset { color: var(--gold); font-size: 14px; }
+.identity .gear-reset button { margin-top: 8px; min-height: 44px; width: 100%; }
+.identity :is(button, select, input, summary) { scroll-margin-top: 128px; }

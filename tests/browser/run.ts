@@ -51,7 +51,8 @@ const p95 = (xs: number[]) => Math.round([...xs].sort((a, b) => a - b)[Math.min(
 const p50 = (xs: number[]) => Math.round([...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)]! * 10) / 10
 
 const keyboard = async () => {
-  const app = await serve({}, { webRoot: out })
+  // Both pages are read one after the other, so the answer must stay up for longer than that takes.
+  const app = await serve({ revealMs: 3_000 }, { webRoot: out })
   try {
     const [a, b] = await versus(app.url, { ...duel, seriesId: 'attack-on-titan', categories: ['scenes'], count: 1 }), k = a.page.keyboard
     await a.until("room.phase === 'active'")

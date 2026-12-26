@@ -49,6 +49,8 @@ export const createApi = (x: Context) => {
       console.error('A permanent change failed', e.message); throw lostStorage()
     }
   }
+  /** During a deploy two servers overlap, and an account may have been made or its password changed on the other one a moment ago. */
+  const latest = async () => { try { await mirror?.latest() } catch (e) { console.error('Could not read the latest accounts', e instanceof Error ? e.message : ''); throw lostStorage() } }
   const newUsername = (v: unknown) => { const u = cleanUsername(v); if (!u) throw new HttpError(400, 'bad_username', 'Usernames need 3 to 20 letters, numbers or single underscores'); return u }
   const newPassword = async (v: unknown, username: string) => {
     const wrong = passwordProblem(v, username) ?? (x.sitePassword && sameSecret(String(v), x.sitePassword) ? 'Do not reuse the game password. Everyone here knows it' : null)
@@ -120,6 +122,7 @@ export const createApi = (x: Context) => {
         const body = await readJson(req), username = cleanUsername(body?.username) ?? ''
         // Counted per name as well, so many addresses cannot share the guessing of one password.
         limit(`login:@${username}`, 10, quarter)
+        await latest()
         const row = accounts.named(username)
         if (typeof body?.password !== 'string' || body.password.length > 200 || !await checkPassword(body.password, row?.password ?? null) || !row) throw wrongLogin()
         const guest = x.guestOf(req), merging = body?.mergeGuest === true && guest && guest.id !== row.player && !store.isAccount(guest.id)
@@ -138,6 +141,7 @@ export const createApi = (x: Context) => {
         limit(`recover:${x.address(req)}`, 10, quarter)
         const body = await readJson(req), username = cleanUsername(body?.username) ?? ''
         limit(`recover:@${username}`, 6, quarter)
+        await latest()
         const row = accounts.named(username), given = hashRecovery(body?.code)
         if (!sameHash(given, row?.recovery ?? hashRecovery('nobody')) || !row) throw new HttpError(403, 'wrong_recovery', 'That username or recovery code is not right')
         const password = await newPassword(body?.password, username), recoveryCode = newRecoveryCode()

@@ -1,6 +1,6 @@
 import { Emblem } from './Emblem.tsx'
 import type { Equipped, Inventory, Slot, Progress } from '../../../packages/contracts/index.ts'
-import { cosmetics, defaultLook, feats } from '../../../packages/rules/progression.ts'
+import { cosmetics, defaultLook } from '../../../packages/rules/progression.ts'
 import { enterAgain, client, keepPlayer } from './live.ts'
 import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -59,6 +59,27 @@ export function Title({ id, gear }: { id: string; gear?: Equipped }) {
     </span>
   )
 }
+function GearInfo({ item }: { item?: Inventory['items'][number] }) {
+  if (!item) return null
+  const { rarity, requirement, progress, owned, unlock, name } = item
+  return (
+    <div className="gear-info" data-rarity={rarity} aria-live="polite" aria-atomic="true">
+      <div className="gear-line">
+        <strong>{rarity}</strong>
+        {owned ? <Check size={13} aria-hidden /> : <LockKeyhole size={13} aria-hidden />}
+        {owned ? 'Owned' : 'Preview only'}
+      </div>
+      {unlock.by !== 'starter' && (
+        <div className="gear-goal">
+          <span>{requirement}</span>
+          <b>{progress.have} / {progress.goal}</b>
+          <progress aria-label={name + ' unlock progress'} max={progress.goal} value={progress.have} />
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function Identity({ done }: { done: () => void }) {
   const { user } = useLive()
   const [look, setLook] = useState(() => parse(user.avatarId)),
@@ -96,11 +117,11 @@ export function Identity({ done }: { done: () => void }) {
   const update = (slot: number, value: number) => setLook((old) => old.map((v, i) => (i === slot ? value : v)))
   const id = code(look)
   const choose = (slot: Slot, value: string | null) => {
-    equip({ ...gear, [slot]: value })
+    equip((current) => ({ ...current, [slot]: value }))
     if (slot === 'title') update(2, value && /^title-\d$/.test(value) ? Number(value.slice(-1)) : 6)
     if (slot === 'frame') update(3, value && /^frame-\d$/.test(value) ? Number(value.slice(-1)) : 0)
   }
-  const unlockText = (id: string) => feats.find((f) => f.id === id)?.about ?? 'Locked'
+  const itemFor = (value: string | null) => inventory?.items.find((item) => item.id === value)
   const locked = inventory?.items.filter((c) => !c.owned && gear[c.slot] === c.id) ?? []
   async function commit() {
     if (!name.trim() || saving || locked.length || (!inventory && !message)) return
@@ -130,9 +151,9 @@ export function Identity({ done }: { done: () => void }) {
   }
   function picker(slot: Slot, caption: string, value: string) {
     return (
-      <label>
-        {caption}
-        <select aria-label={caption} value={value} onChange={(e) => choose(slot, e.target.value || null)}>
+      <div>
+        <label htmlFor={slot + '-picker'}>{caption}</label>
+        <select id={slot + '-picker'} aria-label={caption} value={value} onChange={(e) => choose(slot, e.target.value || null)}>
           {(slot === 'title' || slot === 'badge') && <option value="">None</option>}
           {(
             inventory?.items ??
@@ -146,7 +167,8 @@ export function Identity({ done }: { done: () => void }) {
               </option>
             ))}
         </select>
-      </label>
+        <GearInfo item={itemFor(value)} />
+      </div>
     )
   }
   const currentTitle =
@@ -197,6 +219,7 @@ export function Identity({ done }: { done: () => void }) {
           </button>
         ))}
       </fieldset>
+      <GearInfo item={itemFor('avatar-' + look[0])} />
       <fieldset>
         <legend>Accent</legend>
         {colors.map((h, i) => (
@@ -236,17 +259,7 @@ export function Identity({ done }: { done: () => void }) {
               <summary>
                 {slot === 'badge' ? 'Badge' : 'Banner'} <b>{label(gear[slot]) ?? 'None'}</b>
               </summary>
-              {locked
-                .filter((c) => c.slot === slot)
-                .map((c) => (
-                  <p key={c.id} className="gear-note">
-                    {c.unlock.by === 'achievement'
-                      ? unlockText(c.unlock.achievement)
-                      : c.unlock.by === 'level'
-                        ? 'Unlocks at level ' + c.unlock.level
-                        : ''}
-                  </p>
-                ))}
+              <GearInfo item={itemFor(gear[slot])} />
               <div className={slot + '-grid'}>
                 {slot === 'badge' && (
                   <button type="button" aria-pressed={!gear.badge} onClick={() => choose('badge', null)}>
@@ -259,7 +272,8 @@ export function Identity({ done }: { done: () => void }) {
                     <button
                       key={c.id}
                       type="button"
-                      title={c.name}
+                      title={c.name + ' · ' + c.rarity}
+                      data-rarity={c.rarity}
                       aria-label={c.name + (c.owned ? '' : ' · Preview')}
                       className={slot === 'banner' ? sky(c.id) : ''}
                       aria-pressed={c.id === gear[slot]}
@@ -275,16 +289,14 @@ export function Identity({ done }: { done: () => void }) {
         </>
       )}
       {picker('title', 'Player title', currentTitle)}
-      {locked.map((c) => (
-        <span key={c.id} className="gold">
-          {c.name} ·{' '}
-          {c.unlock.by === 'level'
-            ? 'Level ' + c.unlock.level
-            : c.unlock.by === 'achievement'
-              ? unlockText(c.unlock.achievement)
-              : 'Locked'}
-        </span>
-      ))}
+      {locked.length > 0 && inventory && (
+        <div className="gear-reset" role="status">
+          <span>Unlock {locked.map((item) => item.name).join(', ')} before saving.</span>
+          <button type="button" className="glass" onClick={() => {
+            for (const item of locked) choose(item.slot, inventory.equipped[item.slot])
+          }}>Clear locked previews</button>
+        </div>
+      )}
       {message && <span role="status">{message}</span>}
       <button
         className="primary"

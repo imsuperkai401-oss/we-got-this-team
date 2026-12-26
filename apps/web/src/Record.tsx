@@ -5,12 +5,15 @@ import { matchStats } from '../../../packages/client/events.ts'
 import type {
   Progress,
   History,
+  MatchSummary,
+  MatchBreakdown,
   MatchReview,
   Rewards,
   LiveMatch,
   Room,
 } from '../../../packages/contracts/index.ts'
-import { client, enterAgain } from './live.ts'
+import { ChevronDown } from 'lucide-react'
+import { client, enterAgain, social } from './live.ts'
 import { modeName } from './modes.ts'
 import { Portrait, Title, sky } from './Identity.tsx'
 
@@ -227,12 +230,94 @@ export function Review({ review, id }: { review: MatchReview; id: string }) {
   )
 }
 const size = 20
-const pageOfHistory = (before?: number) =>
-  client.get<History>(
-    '/api/v1/me/history?limit=' + (size + 1) + (before === undefined ? '' : '&before=' + before),
+type Entry = History['matches'][number] | MatchSummary
+type Page = { matches: Entry[]; next: string | number | null }
+async function pageOfHistory(cursor?: string | number): Promise<Page> {
+  if (typeof cursor !== 'number') {
+    const page = await social.matches({ limit: size, cursor })
+    if (cursor || page.matches.length) return page
+  }
+  // Older saves can contain history rows without any detailed matches.
+  const { matches } = await client.get<History>(
+    '/api/v1/me/history?limit=' + (size + 1) + (cursor === undefined ? '' : '&before=' + cursor),
   )
+  return { matches: matches.slice(0, size), next: matches.length > size ? matches[size - 1]!.finishedAt : null }
+}
+
+function MatchDetails({ match: g, playerId }: { match: Entry; playerId: string }) {
+  const [detail, setDetail] = useState<MatchBreakdown>()
+  const [error, setError] = useState(false)
+  const [attempt, retry] = useState(0)
+  const archived = !('detail' in g) || !g.detail
+  useEffect(() => {
+    if (archived) return
+    let gone = false
+    social.breakdown(g.matchId).then(d => { if (!gone) setDetail(d) })
+      .catch(() => { if (!gone) setError(true) })
+    return () => { gone = true }
+  }, [g.matchId, archived, attempt])
+  return <div className="duel-detail">
+    <Metrics items={[
+      ['Correct', g.correct + ' / ' + g.answered],
+      ['Fastest correct', seconds(g.fastestMs)],
+      ['Avg. correct', seconds(g.averageMs)],
+      ['Speed points', 'speedPoints' in g && g.speedPoints !== null ? signed(g.speedPoints) : '—'],
+    ]} />
+    {archived ? <p className="note">Only the summary is available for this match.</p>
+      : error ? <button className="glass" onClick={() => { setError(false); retry(n => n + 1) }}>Retry breakdown</button>
+      : !detail ? <p role="status">Loading breakdown…</p>
+      : <>
+        {detail.rewards && <div className="duel-xp">Match rewards <strong>+{detail.rewards.xp} XP</strong></div>}
+        {([['Difficulty', detail.difficulty], ['Genre', detail.genres]] as const).map(([title, entries]) =>
+          Object.keys(entries).length > 0 && <div className="duel-slices" key={title}>
+            <div><span>{title}</span><span>Correct</span><span>Unaided</span></div>
+            {Object.entries(entries).map(([name, x]) => <div key={name}>
+              <span>{name.replaceAll('-', ' ')}</span><span>{x.correct}/{x.answered}</span><span>{x.unaided}</span>
+            </div>)}
+          </div>)}
+        {detail.review && detail.review.questions.length > 0 && <Review review={detail.review} id={playerId} />}
+      </>}
+  </div>
+}
+
+function MatchRow({ match: g, playerId }: { match: Entry; playerId: string }) {
+  const [open, toggle] = useState(false)
+  const date = new Date(g.finishedAt)
+  return <div className="duel-log">
+    <button className="row item history-entry" aria-expanded={open} onClick={() => toggle(!open)}>
+      <span>
+        {g.rival?.name ?? 'Rival'}
+        <time dateTime={date.toISOString()}>{date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+        <span className="alias">
+          {modeName(g.mode)} · {g.result} · {'xp' in g ? g.xp + ' XP' : g.vs === 'bot' ? 'Bot' : 'Player'}
+        </span>
+      </span>
+      <b className={g.result === 'win' ? 'ice' : g.result === 'loss' ? 'gold' : ''}>
+        {g.score} {g.rival && ' / ' + g.rival.score}
+      </b>
+      <ChevronDown size={16} aria-hidden="true" />
+    </button>
+    {open && <MatchDetails match={g} playerId={playerId} />}
+  </div>
+}
+
+function Challenges({ group, label }: { group: Progress['weekly'] | Progress['daily']; label: string }) {
+  const reset = new Date(group.resetsAt)
+  const complete = group.challenges.filter(c => c.done).length
+  return <details className="challenge-set">
+    <summary>{label} challenges <span>{complete}/{group.challenges.length}</span></summary>
+    <time dateTime={reset.toISOString()}>Resets {reset.toLocaleString(undefined, {
+      weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+    })}</time>
+    {group.challenges.map(c => <div key={c.id} className="challenge-line">
+      <strong>{c.name}</strong><span className="gold">{c.xp} XP</span>
+      <progress aria-label={c.name} max={c.goal} value={c.progress} />
+      <span className="ice">{c.done ? 'Complete' : c.progress + ' / ' + c.goal}</span>
+    </div>)}
+  </details>
+}
 export function RecordPage() {
-  const [more, hasMore] = useState(false),
+  const [cursor, updateCursor] = useState<Page['next']>(null),
     [loading, wait] = useState(false),
     [pageError, error] = useState(false)
   async function older() {
@@ -240,11 +325,10 @@ export function RecordPage() {
     wait(true)
     error(false)
     try {
-      const page = await pageOfHistory(history?.matches.at(-1)?.finishedAt)
+      const page = await pageOfHistory(cursor ?? undefined)
       const seen = new Set(history?.matches.map((m) => m.matchId))
-      const extra = page.matches.filter((m) => !seen.has(m.matchId)).slice(0, size)
-      load({ matches: [...(history?.matches ?? []), ...extra] })
-      hasMore(page.matches.length > size && extra.length > 0)
+      load({ matches: [...(history?.matches ?? []), ...page.matches.filter(m => !seen.has(m.matchId))] })
+      updateCursor(page.next)
     } catch {
       error(true)
     } finally {
@@ -252,7 +336,7 @@ export function RecordPage() {
     }
   }
   const [data, set] = useState<Progress>(),
-    [history, load] = useState<History>(),
+    [history, load] = useState<Pick<Page, 'matches'>>(),
     [failed, fail] = useState(false)
   useEffect(() => {
     let off = false
@@ -263,8 +347,8 @@ export function RecordPage() {
           pageOfHistory()
             .then((x) => {
               if (!off) {
-                load({ matches: x.matches.slice(0, size) })
-                hasMore(x.matches.length > size)
+                load(x)
+                updateCursor(x.next)
               }
             })
             .catch(() => {
@@ -300,16 +384,9 @@ export function RecordPage() {
         ]}
       />
       <Genres data={data.genres} />
-      <details>
-        <summary>Daily challenges</summary>
-        {data.daily.challenges.map((c) => (
-          <p key={c.id} className="quest">
-            <b>{c.name}</b> <span className="gold">{c.xp} XP</span>
-            <progress aria-label={c.name} max={c.goal} value={c.progress} />
-            <small>{c.done ? 'Complete' : c.progress + ' / ' + c.goal}</small>
-          </p>
-        ))}
-      </details>
+      <h3 id="goals" tabIndex={-1}>Challenges</h3>
+      <Challenges group={data.daily} label="Daily" />
+      <Challenges group={data.weekly} label="Weekly" />
       <details>
         <summary>
           Achievements · {data.achievements.filter((c) => c.earnedAt !== null).length}/
@@ -328,7 +405,7 @@ export function RecordPage() {
           </p>
         ))}
       </details>
-      <h3>Match history</h3>
+      <h3 id="matches" tabIndex={-1}>Match history</h3>
       {!history ? (
         pageError ? null : (
           <p>Loading…</p>
@@ -337,28 +414,11 @@ export function RecordPage() {
         <p>Finish a duel to start your history.</p>
       ) : (
         history.matches.map((g) => (
-          <div className="row item history-entry" key={g.matchId}>
-            <span>
-              {g.rival?.name ?? 'Rival'}
-              <time dateTime={new Date(g.finishedAt).toISOString()}>
-                {new Date(g.finishedAt).toLocaleDateString(undefined, {
-                  month: 'short',
-                  day: 'numeric',
-                  year: 'numeric',
-                })}
-              </time>
-              <span className="alias">
-                {modeName(g.mode)} · {g.result} · {g.xp} XP
-              </span>
-            </span>
-            <b>
-              {g.score} {g.rival && ' / ' + g.rival.score}
-            </b>
-          </div>
+          <MatchRow key={g.matchId} match={g} playerId={data.playerId} />
         ))
       )}
       {pageError && <p role="alert">Couldn’t load matches. Try again.</p>}
-      {(more || pageError) && (
+      {(cursor !== null || pageError) && (
         <button className="glass older" onClick={older} disabled={loading}>
           {loading ? 'Loading…' : pageError ? 'Retry history' : 'Load older matches'}
         </button>

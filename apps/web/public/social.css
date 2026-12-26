@@ -1,0 +1,98 @@
+/* Social pages share the duel colours and compact touch controls. */
+.social-links,.stats-jump,.invite-actions {display:flex;gap:6px;margin:18px 0}
+.social-links button,.stats-jump button,.invite-actions button,.friend-button {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;border:1px solid #86d9fa44;background:#57c6ff10;
+  border-radius:13px;padding:0 12px;color:#b9f8ff;font-size:14px;font-weight:600;
+}
+.social-links button,.stats-jump button,.invite-actions button {flex:1;padding:0 4px}
+.social-links button:last-child {flex:1.28}
+.social-ui,.social-invite,.panel.recovery-sheet {text-align:left;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.social-ui h3,.social-cap,.social-cap span,.social-ui .find-player button,.panel.recovery-sheet button {
+  display:flex;align-items:center;gap:8px
+}
+.social-ui h3 {margin:24px 0 5px;font-size:18px}
+.social-ui h3 svg {width:19px;color:var(--ice)}
+.social-ui h3 small {margin-left:auto;color:var(--ice)}
+.social-cover,.duel-record {
+  background:linear-gradient(90deg,#061629ee,#0719305c),url('/banner-moonrise.webp') center/cover;
+  border:1px solid #88dfff38;border-radius:18px;margin-top:18px;
+  padding:18px 14px;
+}
+.social-cover,.friend-id {display:flex;align-items:center;gap:12px;min-width:0}
+.social-cover>div,.friend-id>div {min-width:0}
+.social-cover strong,.friend-id strong {display:block;line-height:1.3;color:#fff;font-size:17px}
+.social-cover strong {font-size:21px;margin:3px 0}
+.social-cover span,.friend-id>div {font-size:13px;color:#c2d7ea;line-height:1.45}
+.social-cover small,.social-cap {font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice);font-weight:bold}
+.social-ui :is(.avatar,.portrait),.social-invite :is(.avatar,.portrait) {flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover}
+.social-cover :is(.avatar,.portrait),.duel-players :is(.avatar,.portrait) {height:58px;width:58px}
+.panel .social-ui p,.panel.recovery-sheet p {font-size:14px;line-height:1.55}
+.panel .social-ui [role=status],.recovery-sheet [role=status]:not(:empty) {
+  border-left:2px solid var(--ice);padding:8px 12px;background:#8eeaff09;color:#defaff;font-size:14px;margin-top:12px
+}
+.panel .social-ui .segments button {font-size:14px;min-height:44px}
+.social-ui form,.social-ui .privacy-row {font-size:14px;color:#daecff}
+.social-ui form label {font-weight:600}
+.social-ui input:not([type=checkbox]),.social-ui select {
+  background:#03132894;color:white;border:1px solid #addcff42;border-radius:12px;padding:12px;max-width:100%;
+}
+.social-ui input[type=checkbox] {flex:none;width:22px;height:22px;accent-color:var(--ice);margin:0}
+.social-ui input::placeholder {color:#9db5cf}
+.social-ui select {min-height:44px;font-size:16px;width:100%;color:var(--ice);text-overflow:ellipsis}
+.social-ui select option {background:#081c32;color:white}
+.social-ui .privacy-row {display:grid;gap:6px;margin:16px 0}
+.social-ui summary {min-height:46px;cursor:pointer;padding-block:14px}
+.social-ui .danger summary,.social-ui .danger button {color:#ffbcaa}
+.panel.recovery-sheet {color:white;background:#081c32;max-width:min(92vw,430px);max-height:90dvh}
+.recovery-sheet::backdrop {background:#010919cc;backdrop-filter:blur(8px)}
+.panel.recovery-sheet h2 {margin-top:12px}
+.panel.recovery-sheet button {justify-content:center;font-size:17px}
+.panel.recovery-sheet .code {font:600 clamp(14px,4.4vw,20px)/1.6 monospace;text-align:center;letter-spacing:0;user-select:all;background:#031329;padding:14px 0;border-radius:12px;white-space:normal}
+.social-ui .find-player {display:flex;gap:8px;align-items:flex-end;margin:12px 0}
+.social-ui .find-player>div {min-width:0}
+.social-ui .find-player button.glass {width:auto;min-height:46px;justify-content:center;padding:0 12px;border-radius:12px}
+.friend-line {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid #93cef426}
+.friend-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.friend-actions .friend-button:first-child,.invite-actions button:first-child {
+  background:var(--ice);border-color:transparent;color:#06172a
+}
+.friend-button:disabled {opacity:.6}
+.presence {display:flex;align-items:center;gap:5px;font-size:12px}
+.presence:before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.presence[data-online=true] {color:#92f7cb}
+.social-ui .item.row {font-size:14px;gap:12px;color:#c4daee}
+.social-ui .item.row b {text-align:right;color:white}
+.social-ui .item.row .friend-button {margin-left:6px}
+.duel-record {text-align:center;background:linear-gradient(#05132869,#051328e0),url('/banner-nebula.webp') center/cover}
+.duel-record .social-cap,.duel-record h3 {justify-content:center}
+.duel-record h3 {font-size:21px;margin:12px 0;display:block}
+.duel-record>span {color:#c4d9eb;font-size:13px}
+.duel-players {display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;align-items:center;margin-top:16px}
+.duel-players>span:not(.portrait) {font-size:23px;font-style:italic;font-weight:900;color:#ffcca8}
+.duel-bar {background:#70839760;display:flex;justify-content:space-between;border-radius:8px;overflow:hidden;margin:14px 0 10px}
+.duel-bar i {height:6px;background:var(--ice);transform-origin:left}
+.duel-bar i+i {background:#ffbd99;transform-origin:right}
+.banner.social-invite {
+  width:min(92vw,390px);top:max(14px,env(safe-area-inset-top));padding:18px;
+  background:linear-gradient(112deg,#112e49,#081729);box-shadow:0 14px 60px #010813ac;
+  border:1px solid #8deaff72;border-radius:20px;
+}
+.social-invite .social-cap span {margin-left:auto;letter-spacing:0;text-transform:none;color:#ffd3ae;font-size:14px}
+.social-invite .friend-id {margin:16px 0}
+.social-invite .invite-actions {margin:0}
+#iq,#matches,#goals {scroll-margin-top:16px}
+@media (prefers-reduced-motion:no-preference) {
+  .duel-bar i {animation:social-fill .42s ease-out}
+  .friend-line,.social-invite .friend-id {animation:social-in .2s ease-out}
+  @keyframes social-fill {from{transform:scaleX(0)}}
+  @keyframes social-in {from{opacity:.85;transform:translateY(4px)}}
+}
+@media(max-width:375px){
+  .social-links button,.stats-jump button {font-size:12px;gap:4px}
+  .friend-line .friend-actions {margin-left:0}
+  .social-ui .find-player button.glass {padding-inline:8px;gap:4px}
+  .social-ui .find-player input {padding-inline:8px}
+  .social-ui .item.row {font-size:13px}
+}
+.banner.social-invite::before {content:none}

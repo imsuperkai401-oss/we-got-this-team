@@ -64,7 +64,10 @@ const savedPlayer = () => { try { return localStorage.getItem('aniqSave') ?? und
 export const keepPlayer = () => client.get<SaveReply>('/api/v1/me/save').then(s => { if (s.save) localStorage.setItem('aniqSave', s.save); else if (state.account) localStorage.removeItem('aniqSave') }).catch(() => {})
 /** An account's name and look live on the server, so every device shows the same ones. */
 const adopt = (name: string, avatarId: string) => { if (name === state.user.name && avatarId === state.user.avatarId) return; const user = { ...state.user, name, avatarId }; patch({ user }); keep('aniq1', user) }
-export const enterAgain = async (limit?: number) => { const g = await client.guest(state.user.name, state.user.avatarId, savedPlayer(), limit); if (g.username) adopt(g.name, g.avatarId); return g }
+const introduce = async (limit?: number) => { const g = await client.guest(state.user.name, state.user.avatarId, savedPlayer(), limit); if (g.username) adopt(g.name, g.avatarId); return g }
+let entering: ReturnType<typeof introduce> | null = null
+/** Several parts of a page may ask at once. On a first visit each separate request would make another guest. */
+export const enterAgain = (limit?: number) => entering ??= introduce(limit).finally(() => { entering = null })
 client.subscribe(m => {
   if (m.type !== 'snapshot') return
   const room = m.room
@@ -160,6 +163,8 @@ export const boot = async () => {
 }
 // ---- accounts and friends ----
 let stopListening: (() => void) | null = null
+/** How far this phone's clock is ahead of the server's. */
+let ahead = 0
 const stopEvents = () => { stopListening?.(); stopListening = null }
 const refresh = () => patch({ socialTick: state.socialTick + 1 })
 /** Both players of an accepted invitation arrive here, once each. */
@@ -178,7 +183,9 @@ const takeSeat = (code: string) => {
 const listen = () => {
   if (stopListening) return
   stopListening = social.listen(e => {
-    if (e.type === 'invite') patch({ incoming: e.invite })
+    if (e.type === 'hello') { ahead = Date.now() - e.serverAt; refresh() }
+    // Counted down with this phone's clock, so its end is given in that clock too.
+    else if (e.type === 'invite') patch({ incoming: { ...e.invite, expiresAt: e.invite.expiresAt + ahead } })
     else if (e.type === 'invite_closed') { if (state.incoming?.id === e.inviteId) patch({ incoming: null }); refresh() }
     else if (e.type === 'matched') takeSeat(e.code)
     else if (e.type === 'signed_out') { stopEvents(); patch({ account: null, incoming: null }); refresh() }

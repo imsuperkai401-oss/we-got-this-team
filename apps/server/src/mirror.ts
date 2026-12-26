@@ -230,6 +230,8 @@ export class Mirror {
       return r
     })
   }
+  /** Reads what the other server wrote just now, for questions whose answer must not be out of date. */
+  latest(): Promise<void> { return this.ready ? this.inTurn(() => this.catchUp()) : Promise.reject(new StorageError('Permanent storage is not ready')) }
   /** Fetches rows that are not loaded at start. */
   async fetch(tbl: string, keys: string[][]) {
     if (!this.ready || !keys.length) return
